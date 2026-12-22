@@ -4,36 +4,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMG NETWORK</title>
+<title>SMG NETWORK | Christmas</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07110d;color:white;font-family:Tahoma,Arial}
-header{background:#10251a;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:2px solid #35a961}
-.logo{font-size:25px;color:#55ef91;font-weight:bold}
-nav{display:flex;flex-wrap:wrap;gap:5px}
-button{background:#1eaa5b;color:white;border:0;padding:12px 16px;border-radius:9px;cursor:pointer;font-weight:bold}
-button:hover{background:#39d77c}
-.hero{text-align:center;padding:70px 15px;background:radial-gradient(ellipse,#19532e,#07110d 75%)}
-.hero h1{font-size:40px;color:#55ef91}
-.hero p{line-height:2;color:#d0dfd4}
-section{max-width:1100px;margin:auto;padding:35px 5%}
-h2{text-align:center;color:#55ef91}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.card,.panel{background:#12251a;border:1px solid #2c6240;border-radius:13px;padding:20px;text-align:center;margin:10px 0}
+body{margin:0;background:#07150f;color:white;font-family:Tahoma,Arial;overflow-x:hidden}
+header{background:#10291c;padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid #e33b45}
+.logo{font-size:25px;color:#54ef91;font-weight:bold}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+button{background:#19894b;color:white;border:1px solid #50d982;padding:11px 15px;border-radius:9px;cursor:pointer;font-weight:bold}
+button:hover{background:#d52e42}
+.hero{text-align:center;padding:65px 12px;background:radial-gradient(ellipse,#174d30,#07150f 75%);border-bottom:2px solid #c52e3b}
+.hero h1{font-size:40px;color:#61f49b;text-shadow:0 0 18px #27bd6a}
+.hero p{line-height:2;color:#e2f5e8}
+section{max-width:1100px;margin:auto;padding:30px 5%}
+h2{text-align:center;color:#5bed91}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
+.card,.panel{background:#122b1d;border:1px solid #287748;border-radius:14px;padding:18px;text-align:center;margin:8px 0;box-shadow:0 4px 16px #0005}
 .card h3{color:#65ee99}
-.price{color:#ffd66b;font-size:19px;font-weight:bold;margin:15px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#091710;color:white;border:1px solid #376348;border-radius:8px;font-family:Tahoma}
+.price{color:#ffdc76;font-size:19px;font-weight:bold;margin:12px}
+.rankIcon{font-size:48px;margin:8px;filter:drop-shadow(0 0 8px #54d98b)}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#091710;color:white;border:1px solid #39704d;border-radius:8px;font-family:Tahoma}
 textarea{min-height:100px}
 .hidden{display:none!important}
-.member{background:#183324;padding:13px;border-radius:8px;margin:8px 0}
-.notice{background:#382c12;border:1px solid #80621e;padding:13px;border-radius:9px;color:#ffe09a;line-height:2;font-size:13px}
-footer{text-align:center;background:#10251a;padding:30px;margin-top:30px;color:#abc5b3}
+.member{background:#183c29;padding:13px;border-radius:8px;margin:8px 0}
+.notice{background:#392d12;border:1px solid #80621e;padding:13px;border-radius:9px;color:#ffe09a;line-height:2;font-size:13px}
+footer{text-align:center;background:#10251a;padding:30px;margin-top:30px}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;z-index:10;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh);opacity:.2}}
+#santa{position:fixed;top:90px;left:-220px;font-size:65px;z-index:20;display:none;pointer-events:none;white-space:nowrap;animation:santafly 12s linear}
+@keyframes santafly{from{left:-220px}to{left:110vw}}
+.gift{position:fixed;top:-60px;font-size:36px;z-index:19;animation:giftfall 4s linear forwards;cursor:pointer}
+@keyframes giftfall{to{transform:translateY(110vh) rotate(360deg)}}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
+<div id="santa">🎅🛷</div>
+
 <header>
-<div class="logo">⚔ SMG NETWORK</div>
+<div class="logo">🎄 SMG NETWORK</div>
 <nav>
 <button onclick="go('home')">خانه</button>
 <button onclick="go('shop')">فروشگاه</button>
@@ -44,34 +54,34 @@ footer{text-align:center;background:#10251a;padding:30px;margin-top:30px;color:#
 
 <div id="home">
 <div class="hero">
-<h1>SMG NETWORK</h1>
-<h3>به دنیای حرفه‌ای ماینکرفت خوش آمدید!</h3>
-<p>⚔ رقابت | 💎 رنک ویژه | 🛡 مدیریت حرفه‌ای</p>
+<h1>🎄 SMG CHRISTMAS 🎄</h1>
+<h3>کریسمس مبارک از طرف خانواده SMG!</h3>
+<p>🎅 برف و شادی و جایزه‌های ویژه در انتظار شماست!</p>
 <p>آی‌پی سرور: به‌زودی اعلام می‌شود</p>
-<button onclick="go('shop')">ورود به فروشگاه</button>
+<button onclick="go('shop')">🎁 فروشگاه کریسمسی</button>
 </div>
 <section>
-<h2>چرا SMG NETWORK؟</h2>
+<h2>❄ جشن کریسمس SMG ❄</h2>
 <div class="cards">
-<div class="card"><h3>⚔ رقابت</h3><p>تجربه هیجان‌انگیز</p></div>
-<div class="card"><h3>💎 رنک ویژه</h3><p>ارتقای جایگاه شما</p></div>
-<div class="card"><h3>🛡 پشتیبانی</h3><p>ارتباط با مدیریت</p></div>
+<div class="card"><div class="rankIcon">🎅</div><h3>بابانوئل</h3><p>منتظر سورپرایزهایش باش!</p></div>
+<div class="card"><div class="rankIcon">🎁</div><h3>کادوهای مخفی</h3><p>شاید یک کادو از آسمان بیفتد!</p></div>
+<div class="card"><div class="rankIcon">💎</div><h3>رنک‌های ویژه</h3><p>رنک مورد علاقه‌ات را انتخاب کن.</p></div>
 </div>
 </section>
 </div>
 
 <section id="shop" class="hidden">
-<h2>💎 فروشگاه رنک‌ها</h2>
+<h2>🎁 فروشگاه رنک‌های SMG</h2>
 <div class="cards" id="ranks"></div>
 </section>
 
 <section id="team" class="hidden">
-<h2>🛡 تیم مدیریت</h2>
+<h2>🛡 تیم مدیریت SMG</h2>
 <div id="members"></div>
 </section>
 
 <section id="support" class="hidden">
-<h2>🎫 پشتیبانی و ثبت تیکت</h2>
+<h2>🎫 پشتیبانی و تیکت</h2>
 <div class="panel">
 <input id="tname" placeholder="نام کاربری">
 <input id="ttitle" placeholder="موضوع تیکت">
@@ -79,26 +89,23 @@ footer{text-align:center;background:#10251a;padding:30px;margin-top:30px;color:#
 <button onclick="sendTicket()">ارسال تیکت</button>
 <p id="ticketStatus"></p>
 </div>
-<div class="notice">این نسخه آزمایشی است. تیکت‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند و برای دریافت آنلاین تیکت بازیکنان به پایگاه داده و سرور نیاز داریم.</div>
+<div class="notice">تیکت‌ها در این نسخه آزمایشی فقط در همین مرورگر ذخیره می‌شوند. برای تیکت آنلاین بین همه بازیکنان، سرور و پایگاه داده لازم است.</div>
 </section>
 
 <section id="owner" class="hidden">
 <h2>👑 پنل OWNER</h2>
 <div class="panel">
 <input id="ownerPass" type="password" placeholder="رمز پنل">
-<button onclick="loginOwner()">ورود به پنل</button>
+<button onclick="loginOwner()">ورود</button>
 <p id="loginStatus"></p>
 </div>
 <div id="ownerContent" class="hidden">
-<h3>📨 تیکت‌های دریافتی</h3>
+<h3>📨 تیکت‌ها</h3>
 <div id="ticketList"></div>
 <h3>👥 مدیریت اعضا</h3>
 <input id="newName" placeholder="نام عضو جدید">
 <select id="newRole">
-<option>ADMIN</option>
-<option>MOD</option>
-<option>HELPER</option>
-<option>SUPPORT</option>
+<option>ADMIN</option><option>MOD</option><option>HELPER</option><option>SUPPORT</option>
 </select>
 <button onclick="addMember()">افزودن عضو</button>
 <div id="managerList"></div>
@@ -106,28 +113,28 @@ footer{text-align:center;background:#10251a;padding:30px;margin-top:30px;color:#
 </section>
 
 <footer>
-<div class="logo">SMG NETWORK</div>
-<p>با عشق برای جامعه ماینکرفت ❤️</p>
+<div class="logo">🎄 SMG NETWORK 🎄</div>
+<p>کریسمس مبارک ❤️</p>
 <button onclick="go('owner')">ورود OWNER</button>
 </footer>
 
 <script>
 const ranks=[
-["GOLD",50000],
-["EMERALD",95000],
-["DIAMOND",150000],
-["AIR",170000],
-["NETHERAITE",200000],
-["VIP",260000],
-["MVP",380000],
-["LEGEND",450000],
-["HERO",560000],
-["TAITAN",860000],
-["KNG",970000],
-["SMG",1100000],
-["GOD",1260000],
-["SPAWNSER",3560000],
-["HERO BRAIN",5000000]
+["GOLD",50000,"🥇"],
+["EMERALD",95000,"💚"],
+["DIAMOND",150000,"💎"],
+["AIR",170000,"🌪️"],
+["NETHERAITE",200000,"🟣"],
+["VIP",260000,"👑"],
+["MVP",380000,"⭐"],
+["LEGEND",450000,"🔥"],
+["HERO",560000,"🦸"],
+["TAITAN",860000,"⚡"],
+["KNG",970000,"👑"],
+["SMG",1100000,"🛡️"],
+["GOD",1260000,"🌟"],
+["SPAWNSER",3560000,"🏆"],
+["HERO BRAIN",5000000,"🧠"]
 ];
 
 const originalTeam=[
@@ -153,9 +160,10 @@ window.scrollTo(0,0);
 
 document.getElementById("ranks").innerHTML=ranks.map(r=>`
 <div class="card">
-<h3>💎 ${r[0]}</h3>
+<div class="rankIcon">${r[2]}</div>
+<h3>${r[0]}</h3>
 <div class="price">${r[1].toLocaleString("en-US")} تومان</div>
-<button onclick="buy('${r[0]}')">درخواست خرید</button>
+<button onclick="buy('${r[0]}')">🎁 درخواست خرید</button>
 </div>`).join("");
 
 function buy(rank){
@@ -179,20 +187,11 @@ function sendTicket(){
 let name=document.getElementById("tname").value.trim();
 let title=document.getElementById("ttitle").value.trim();
 let message=document.getElementById("tmessage").value.trim();
-if(!name||!title||!message){
-alert("همه قسمت‌ها را پر کن");
-return;
-}
+if(!name||!title||!message){alert("همه قسمت‌ها را پر کن");return;}
 let tickets=JSON.parse(localStorage.getItem("smg_tickets")||"[]");
-tickets.push({
-name:name,
-title:title,
-message:message,
-reply:"",
-date:new Date().toLocaleString("fa-IR")
-});
+tickets.push({name,title,message,reply:"",date:new Date().toLocaleString("fa-IR")});
 localStorage.setItem("smg_tickets",JSON.stringify(tickets));
-document.getElementById("ticketStatus").innerText="تیکت ذخیره شد.";
+document.getElementById("ticketStatus").innerText="تیکت ذخیره شد!";
 document.getElementById("tname").value="";
 document.getElementById("ttitle").value="";
 document.getElementById("tmessage").value="";
@@ -202,10 +201,7 @@ function loginOwner(){
 let pass=document.getElementById("ownerPass").value;
 let saved=localStorage.getItem("smg_owner_password");
 if(!saved){
-if(pass.length<6){
-alert("رمز حداقل ۶ حرف باشد");
-return;
-}
+if(pass.length<6){alert("رمز حداقل ۶ حرف باشد");return;}
 localStorage.setItem("smg_owner_password",pass);
 saved=pass;
 alert("رمز اولیه ثبت شد");
@@ -226,9 +222,7 @@ document.getElementById("ticketList").innerHTML=tickets.length?
 tickets.map((t,i)=>`
 <div class="panel">
 <h3>${t.title}</h3>
-<p>نام: ${t.name}</p>
-<p>${t.message}</p>
-<p>تاریخ: ${t.date}</p>
+<p>${t.name}</p><p>${t.message}</p>
 <p>پاسخ: ${t.reply||"بدون پاسخ"}</p>
 <textarea id="reply${i}" placeholder="پاسخ OWNER"></textarea>
 <button onclick="replyTicket(${i})">ثبت پاسخ</button>
@@ -250,24 +244,61 @@ let team=getTeam();
 team.push([name,role]);
 localStorage.setItem("smg_team",JSON.stringify(team));
 document.getElementById("newName").value="";
-showTeam();
-showManagers();
+showTeam();showManagers();
 }
 
 function showManagers(){
 document.getElementById("managerList").innerHTML=getTeam().map((m,i)=>`
 <div class="member">${m[0]} — ${m[1]}
-<button onclick="removeMember(${i})">حذف</button></div>
-`).join("");
+<button onclick="removeMember(${i})">حذف</button></div>`).join("");
 }
 
 function removeMember(i){
 let team=getTeam();
 team.splice(i,1);
 localStorage.setItem("smg_team",JSON.stringify(team));
-showTeam();
-showManagers();
+showTeam();showManagers();
 }
+
+/* برف کریسمسی */
+function snow(){
+let s=document.createElement("div");
+s.className="snow";
+s.textContent=["❄","❅","✻","❆"][Math.floor(Math.random()*4)];
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(10+Math.random()*18)+"px";
+s.style.animationDuration=(5+Math.random()*7)+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),12000);
+}
+setInterval(snow,250);
+
+/* ورود گاه‌به‌گاه بابانوئل و کادو */
+function christmasSurprise(){
+let santa=document.getElementById("santa");
+santa.style.display="block";
+santa.style.animation="none";
+void santa.offsetWidth;
+santa.style.animation="santafly 12s linear";
+setTimeout(()=>{
+santa.style.display="none";
+},12000);
+
+setTimeout(()=>{
+let gift=document.createElement("div");
+gift.className="gift";
+gift.textContent="🎁";
+gift.style.left=(10+Math.random()*80)+"vw";
+gift.onclick=()=>{
+alert("🎄 کریسمس مبارک! یک کادوی مجازی از طرف SMG دریافت کردی ❤️");
+gift.remove();
+};
+document.body.appendChild(gift);
+setTimeout(()=>gift.remove(),4500);
+},3500);
+}
+setTimeout(christmasSurprise,12000);
+setInterval(christmasSurprise,60000);
 </script>
 </body>
 </html>
