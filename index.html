@@ -35,8 +35,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .flake{
  position:absolute;top:-30px;color:#fff;text-shadow:0 1px 3px #789;
- animation:fall linear infinite;
- opacity:.75;will-change:transform
+ animation:fall linear infinite;opacity:.75;will-change:transform
 }
 @keyframes fall{to{transform:translate3d(12px,110vh,0) rotate(360deg)}}
 
@@ -113,8 +112,7 @@ main{min-width:0}
  padding:13px 16px;border:1px solid #ffffff65;border-radius:15px;
  background:linear-gradient(110deg,#ffffff20,#ffffff0b);
  box-shadow:0 8px 25px #061b1260,inset 0 1px 0 #ffffff55;
- position:relative;overflow:hidden;
- animation:serverBreath 3s ease-in-out infinite
+ position:relative;overflow:hidden;animation:serverBreath 3s ease-in-out infinite
 }
 .server-announcement:after{
  content:"";position:absolute;top:-80%;bottom:-80%;left:-35%;width:30%;
@@ -178,10 +176,9 @@ main{min-width:0}
  border-color:#a9d8bd
 }
 .rankArt{
- height:105px;display:grid;place-items:center;border-radius:13px;
+ height:112px;display:grid;place-items:center;border-radius:13px;
  background:radial-gradient(circle at 50% 25%,#fff 0,#eaf8ef 48%,#c9e8d5 100%);
- font-size:51px;filter:drop-shadow(0 7px 8px #183d2a30);
- perspective:500px;overflow:hidden;position:relative;
+ overflow:hidden;position:relative;
  box-shadow:inset 0 0 22px #ffffffa8,0 5px 12px #16452a12;
  transition:transform .35s ease,box-shadow .35s ease
 }
@@ -190,22 +187,19 @@ main{min-width:0}
  font-size:17px;opacity:.65;animation:starSpin 5s linear infinite
 }
 @keyframes starSpin{to{transform:rotate(360deg)}}
-.rankArt img{
- width:100%;height:100%;object-fit:contain;padding:5px;
- filter:drop-shadow(0 8px 7px #183d2a40);
- animation:rankFloat 4s ease-in-out infinite;
- transition:transform .25s,filter .25s
+.rankBadge{
+ width:94px;height:94px;overflow:visible;
+ filter:drop-shadow(0 9px 7px #182c2360);
+ animation:badgeFloat 4s ease-in-out infinite;
+ transform-origin:50% 55%;
 }
-.rank:nth-child(even) .rankArt img{animation-delay:-1.7s}
-@keyframes rankFloat{
- 0%,100%{transform:translateY(0) rotate(-1deg)}
- 50%{transform:translateY(-5px) rotate(1deg)}
+.rank:nth-child(even) .rankBadge{animation-delay:-2s}
+@keyframes badgeFloat{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-6px) rotate(2deg)}
 }
 .rank:hover .rankArt{transform:perspective(500px) rotateX(5deg) rotateY(-5deg);box-shadow:inset 0 0 25px #fff,0 10px 20px #16452a22}
-.rank:hover .rankArt img{
- transform:translateY(-6px) rotateY(-7deg) scale(1.07);
- filter:drop-shadow(0 13px 9px #183d2a55)
-}
+.rank:hover .rankBadge{transform:translateY(-5px) rotateY(12deg) scale(1.12);filter:drop-shadow(0 14px 10px #182c2377)}
 .rank h3{font-size:13px;margin:10px 0 4px}
 .price{font-weight:900;color:var(--green);font-size:13px}
 
@@ -293,7 +287,8 @@ footer:before{
  .cards{grid-template-columns:1fr}
  .rankGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .rank{padding:8px}
- .rankArt{height:78px;font-size:40px}
+ .rankArt{height:88px}
+ .rankBadge{width:78px;height:78px}
  .rank:hover{transform:translateY(-3px) scale(1.01)}
  header{padding:12px}
  .logo{font-size:20px}
@@ -302,20 +297,15 @@ footer:before{
  .server-announcement{max-width:100%;padding:11px 12px}
  .server-announcement small{font-size:12px}
 }
-
-/* بهینه‌سازی لگ و انیمیشن‌های سبک */
 .card,.rank,.panel,.stat,.member,.btn,.menu button{
  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
 .card:hover,.rank:hover,.stat:hover{will-change:transform}
-.rankArt img{animation-duration:6s}
-.newsIcon{animation-duration:4.5s}
 .server-announcement{backdrop-filter:none}
 .flake{filter:none;text-shadow:0 1px 3px #789}
 #santa{backface-visibility:hidden}
 @media(max-width:600px){
  .flake{opacity:.55}
- .rankArt img{animation-duration:8s}
  .card:hover,.rank:hover,.stat:hover{transform:translate3d(0,-2px,0)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -474,22 +464,6 @@ footer:before{
 
 const OWNER_PASSWORD="parsa009400";
 
-let originalRankImages=[];
-async function loadOriginalRankImages(){
- try{
-  const response=await fetch("https://raw.githubusercontent.com/poriyaa154-lgtm/SMGworking/ad9558a29b401564ce14a9b2ce288f04a0db3d4d/index.html",{cache:"force-cache"});
-  if(!response.ok)throw new Error("image source unavailable");
-  const source=await response.text();
-  const block=source.match(/const\s+rankImages\s*=\s*\[([\s\S]*?)\]\s*;/);
-  if(!block)throw new Error("rank image list not found");
-  originalRankImages=Array.from(block[1].matchAll(/['"](data:image\/webp;base64,[^'"]+)['"]/g),m=>m[1]);
-  if(originalRankImages.length!==15)throw new Error("wrong image count");
-  renderRanks();
- }catch(error){
-  console.warn("تصاویر اصلی رنک‌ها بارگذاری نشدند؛ نمایش جایگزین فعال است.",error);
- }
-}
-
 const ranks=[
  ["GOLD",50000,"🥇"],
  ["EMERALD",95000,"💚"],
@@ -507,6 +481,69 @@ const ranks=[
  ["SPAWNSER",3560000,"💠"],
  ["HERO BRAIN",5000000,"🧠"]
 ];
+
+const medalColors=[
+ ["#fff0a8","#d99b18","#8a4c08"],
+ ["#c9ffe1","#12a66b","#075a3a"],
+ ["#f3ffff","#62d7f4","#1676b7"],
+ ["#f5fbff","#8aa9bd","#435e78"],
+ ["#e8c5ff","#9a45d4","#4a176e"],
+ ["#fff1c2","#e9a928","#9c5710"],
+ ["#fff4a8","#f4bd21","#a66b08"],
+ ["#ffd1a8","#ed6428","#922b1b"],
+ ["#e5f4ff","#5a9eea","#1c397f"],
+ ["#fff5b0","#e6a51a","#75420b"],
+ ["#ffe0f4","#e24e9a","#78215b"],
+ ["#d9faff","#23b7d0","#075b83"],
+ ["#fff2a5","#f5ca36","#9e6c0b"],
+ ["#d9fff8","#3ac5ad","#086b61"],
+ ["#f0e2ff","#a66be8","#4c287e"]
+];
+
+const medalSymbols=["G","E","D","A","N","V","M","L","H","T","K","S","G","SP","HB"];
+
+function rankMedal(i){
+ const c=medalColors[i];
+ const id="medalGradient"+i;
+ const symbol=medalSymbols[i];
+ const shape=i%3===0
+  ? '<path d="M50 5 L88 27 L88 69 L50 94 L12 69 L12 27Z"/>'
+  : i%3===1
+  ? '<path d="M50 5 C69 5 88 20 88 42 C88 67 70 87 50 95 C30 87 12 67 12 42 C12 20 31 5 50 5Z"/>'
+  : '<path d="M50 5 L88 19 L82 64 L50 94 L18 64 L12 19Z"/>';
+ return `
+ <svg class="rankBadge" viewBox="0 0 100 100" role="img" aria-label="مدال ${symbol}">
+  <defs>
+   <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="${c[0]}"/>
+    <stop offset="48%" stop-color="${c[1]}"/>
+    <stop offset="100%" stop-color="${c[2]}"/>
+   </linearGradient>
+   <linearGradient id="${id}shine" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+    <stop offset="45%" stop-color="#fff" stop-opacity=".08"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity=".45"/>
+   </linearGradient>
+   <filter id="${id}shadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+    <feOffset dy="3"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+   </filter>
+  </defs>
+  <g filter="url(#${id}shadow)">
+   <path d="M30 72 L24 98 L42 88 L50 98 L56 76Z" fill="${c[2]}" stroke="${c[1]}" stroke-width="2"/>
+   <path d="M70 72 L76 98 L58 88 L50 98 L44 76Z" fill="${c[2]}" stroke="${c[1]}" stroke-width="2"/>
+   <g fill="url(#${id})" stroke="${c[2]}" stroke-width="3" stroke-linejoin="round">${shape}</g>
+   <g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2">${i%3===0?'<path d="M50 12 L81 30 L81 66 L50 86 L19 66 L19 30Z"/>':'<circle cx="50" cy="48" r="34"/>'}</g>
+   <path d="M50 12 L79 29 L50 48 L21 29Z" fill="url(#${id}shine)" opacity=".8"/>
+   <circle cx="50" cy="48" r="23" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+   <text x="50" y="57" text-anchor="middle" font-family="Vazirmatn,Arial" font-size="${symbol.length>1?17:27}" font-weight="900" fill="#fff" stroke="${c[2]}" stroke-width="1.2" paint-order="stroke">${symbol}</text>
+   <path d="M28 20 L31 13 L34 20 L41 23 L34 26 L31 33 L28 26 L21 23Z" fill="#fff" opacity=".9"/>
+   <circle cx="73" cy="68" r="3" fill="#fff" opacity=".9"/>
+  </g>
+ </svg>`;
+}
 
 const defaultTeam=[
  ["P_A_R_S_A","OWNER"],
@@ -564,9 +601,7 @@ function showPage(id,button){
 function renderRanks(){
  document.getElementById("rankGrid").innerHTML=ranks.map((r,i)=>`
  <article class="rank">
-  <div class="rankArt">
-   ${originalRankImages[i]?`<img src="${originalRankImages[i]}" alt="${escapeHTML(r[0])}" loading="lazy">`:r[2]}
-  </div>
+  <div class="rankArt">${rankMedal(i)}</div>
   <h3>${escapeHTML(r[0])}</h3>
   <div class="price">${money(r[1])}</div>
   <button class="btn" style="width:100%;margin-top:10px" onclick="buyRank(${i})">درخواست خرید</button>
@@ -724,7 +759,6 @@ function makeSnow(){
 renderRanks();
 renderTeam();
 makeSnow();
-loadOriginalRankImages();
 </script>
 </body>
 </html>
