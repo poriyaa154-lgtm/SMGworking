@@ -59,7 +59,8 @@ header:after{
 .logo span{color:#f2c76b}
 @keyframes logoGlow{to{text-shadow:0 0 7px #fff,0 0 22px #f4d27b}}
 .headnote{font-size:12px;color:#d4e7dc}
-.status{background:#d9f7e7;color:#087b50;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
+.status{background:#d9f7e7;color:#087b50;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap;animation:statusGlow 2.5s ease-in-out infinite alternate}
+@keyframes statusGlow{to{box-shadow:0 0 17px #9ff0bd99;transform:translateY(-1px)}}
 .garland{
  height:7px;background:repeating-linear-gradient(90deg,#d9aa48 0 8px,#b72f42 8px 16px,#16865b 16px 24px);
  border-radius:10px;margin:0 7px 13px;position:relative;box-shadow:0 3px 12px #d9aa4840
@@ -72,8 +73,9 @@ header:after{
 @keyframes lightsBlink{50%{opacity:.35;filter:hue-rotate(35deg)}}
 
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr) 230px;gap:16px;align-items:start}
-.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
 .panel{padding:15px;animation:appear .7s ease both}
+.panel:hover{box-shadow:0 17px 38px #087b501c;border-color:#c5e8d2}
 .panel h3{margin:0 0 13px;font-size:15px}
 .menu button{
  width:100%;text-align:right;padding:11px 12px;border-radius:12px;
@@ -84,6 +86,7 @@ header:after{
  background:#e8f5ed;color:var(--green);transform:translateX(-3px);
  box-shadow:inset 0 0 0 1px #c5e8d2,0 5px 12px #087b5010
 }
+.menu button:active{transform:scale(.97)}
 main{min-width:0}
 .hero{
  padding:26px;border-radius:22px;
@@ -104,8 +107,31 @@ main{min-width:0}
 }
 @keyframes heroStars{to{opacity:.35;transform:translateY(8px) scale(1.12)}}
 @keyframes treeSway{to{transform:rotate(7deg) translateY(-5px)}}
-.hero h1{font-size:27px;margin:0 0 8px}
+.hero h1{font-size:27px;margin:0 0 8px;animation:titleShine 3.5s ease-in-out infinite alternate}
 .hero p{margin:0;color:#e0f1e7;font-size:14px}
+@keyframes titleShine{to{text-shadow:0 0 14px #fff8,0 0 28px #f4d27b88;transform:translateY(-2px)}}
+
+/* اعلامیه آی‌پی سرور */
+.server-announcement{
+ display:flex;align-items:center;gap:12px;max-width:440px;margin-top:19px;
+ padding:13px 16px;border:1px solid #ffffff65;border-radius:15px;
+ background:linear-gradient(110deg,#ffffff20,#ffffff0b);
+ box-shadow:0 8px 25px #061b1260,inset 0 1px 0 #ffffff55;
+ backdrop-filter:blur(8px);position:relative;overflow:hidden;
+ animation:serverBreath 3s ease-in-out infinite
+}
+.server-announcement:after{
+ content:"";position:absolute;top:-80%;bottom:-80%;left:-35%;width:30%;
+ background:#ffffff30;transform:rotate(25deg);animation:serverSweep 4s ease-in-out infinite
+}
+.server-announcement strong,.server-announcement small{display:block}
+.server-announcement strong{font-size:12px;color:#ffe6a4}
+.server-announcement small{font-size:14px;font-weight:900;color:#fff;margin-top:2px}
+.server-pulse{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#ffcf65;box-shadow:0 0 0 0 #ffcf6580;animation:pulseDot 1.5s infinite}
+.server-spark{margin-right:auto;color:#ffe6a4;font-size:23px;animation:starSpin 5s linear infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 10px #ffcf6500}100%{box-shadow:0 0 0 0 #ffcf6500}}
+@keyframes serverBreath{50%{transform:translateY(-3px);box-shadow:0 13px 30px #061b126e,inset 0 1px 0 #ffffff55}}
+@keyframes serverSweep{0%,30%{left:-40%}75%,100%{left:130%}}
 
 .section{display:none;animation:appear .35s ease}
 .section.active{display:block}
@@ -116,11 +142,17 @@ main{min-width:0}
 .sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
 .sectionTitle h2{font-size:19px;margin:0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{padding:16px;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-3px);box-shadow:0 15px 30px #087b5017}
+.card{padding:16px;position:relative;overflow:hidden}
+.card:before{
+ content:"";position:absolute;inset:0 auto 0 -130%;width:65%;
+ background:linear-gradient(100deg,transparent,#e8fff477,transparent);
+ transform:skewX(-18deg);pointer-events:none;transition:left .8s
+}
+.card:hover:before{left:150%}
+.card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 15px 30px #087b5017;border-color:#b9dfc8}
 .card h3{margin:5px 0;font-size:15px}
 .card p{color:var(--muted);font-size:13px;line-height:1.9}
-.newsIcon{font-size:29px;display:inline-block;animation:iconFloat 3s ease-in-out infinite}
+.newsIcon{font-size:29px;display:inline-block;animation:iconFloat 3s ease-in-out infinite;filter:drop-shadow(0 5px 7px #087b5030)}
 @keyframes iconFloat{50%{transform:translateY(-7px) rotate(5deg)}}
 
 .rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -154,7 +186,8 @@ main{min-width:0}
  background:radial-gradient(circle at 50% 25%,#fff 0,#eaf8ef 48%,#c9e8d5 100%);
  font-size:51px;filter:drop-shadow(0 7px 8px #183d2a30);
  perspective:500px;overflow:hidden;position:relative;
- box-shadow:inset 0 0 22px #ffffffa8,0 5px 12px #16452a12
+ box-shadow:inset 0 0 22px #ffffffa8,0 5px 12px #16452a12;
+ transition:transform .35s ease,box-shadow .35s ease
 }
 .rankArt:after{
  content:"✦";position:absolute;top:7px;right:10px;color:#d9a83e;
@@ -172,6 +205,7 @@ main{min-width:0}
  0%,100%{transform:translateY(0) rotate(-1deg)}
  50%{transform:translateY(-5px) rotate(1deg)}
 }
+.rank:hover .rankArt{transform:perspective(500px) rotateX(5deg) rotateY(-5deg);box-shadow:inset 0 0 25px #fff,0 10px 20px #16452a22}
 .rank:hover .rankArt img{
  transform:translateY(-6px) rotateY(-7deg) scale(1.07);
  filter:drop-shadow(0 13px 9px #183d2a55)
@@ -208,7 +242,6 @@ label{font-size:13px;font-weight:800}
 }
 .member:hover{background:#f5faf6;padding-right:8px;padding-left:8px}
 .member:last-child{border-bottom:0}
-.member small{display:block;color:var(--muted);margin-top:3px}
 .tag{font-size:10px;background:#e8f5ed;color:var(--green);padding:5px 9px;border-radius:20px;white-space:nowrap}
 .stat{
  padding:13px;background:#f1f7f3;border:1px solid #e3eee7;
@@ -223,13 +256,14 @@ label{font-size:13px;font-weight:800}
 }
 .ticketItem{border:1px solid var(--line);padding:13px;border-radius:13px;margin:10px 0;animation:appear .45s both}
 .ticketItem p{overflow-wrap:anywhere}
-footer{text-align:center;color:#839188;padding:23px;font-size:12px}
+footer{text-align:center;color:#839188;padding:23px;font-size:12px;animation:footerGlow 4s ease-in-out infinite alternate}
 footer:before{
  content:"✧  ❄  ✧  ❄  ✧";display:block;color:#c69a43;
  letter-spacing:8px;margin-bottom:8px;animation:heroStars 2s infinite alternate
 }
+@keyframes footerGlow{to{text-shadow:0 0 12px #0eaa6b44}}
 
-/* بابانوئل کلاسیک */
+/* بابانوئل */
 #santa{
  position:fixed;left:-210px;top:82px;z-index:90;width:155px;
  display:block;pointer-events:none;
@@ -271,6 +305,8 @@ footer:before{
  .logo{font-size:20px}
  .headnote{display:none}
  #santa{width:112px;top:70px}
+ .server-announcement{max-width:100%;padding:11px 12px}
+ .server-announcement small{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -307,6 +343,15 @@ footer:before{
 <section class="hero">
  <h1>به SMG خوش آمدید! 🎄</h1>
  <p>جشن زمستانی SMG شروع شده؛ رنک مورد علاقه‌ات را پیدا کن و همراه ما باش. ✨</p>
+
+ <div class="server-announcement">
+  <span class="server-pulse"></span>
+  <div>
+   <strong>وضعیت سرور</strong>
+   <small>آی‌پی سرور به‌زودی اعلام می‌شود!</small>
+  </div>
+  <span class="server-spark">✦</span>
+ </div>
 </section>
 
 <section id="home" class="section active">
@@ -390,7 +435,6 @@ footer:before{
 <footer>© SMG NETWORK — تمامی حقوق محفوظ است. 🎄</footer>
 </div>
 
-<!-- بابانوئل کلاسیک -->
 <div id="santa" aria-hidden="true">
 <svg viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
  <path d="M22 116 Q80 132 165 118 L198 124 Q188 139 157 137 L35 134 Q14 132 22 116Z" fill="#8b4b22" stroke="#603318" stroke-width="4"/>
@@ -419,10 +463,9 @@ footer:before{
 <script>
 "use strict";
 
-/* رمز جدید OWNER */
 const OWNER_PASSWORD="parsa009400";
 
-/* بارگذاری تصاویر اصلی رنک‌ها از نسخه قدیمی */
+/* تصاویر اصلی رنک‌ها از نسخه قدیمی */
 let originalRankImages=[];
 async function loadOriginalRankImages(){
  try{
