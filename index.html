@@ -1,66 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMG NETWORK</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
-:root{--blue:#00d9ff;--purple:#985cff;--bg:#070914;--panel:#111a31}
+:root{
+ --blue:#078bc9;
+ --purple:#8055d9;
+ --bg:#f4f8fc;
+ --panel:#fff;
+ --text:#172338;
+ --muted:#64748b;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Vazirmatn,sans-serif;background:radial-gradient(ellipse at 15% 10%,#18245a,transparent 35%),radial-gradient(ellipse at 85% 40%,#251044,transparent 35%),var(--bg);color:#f4f7ff;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#273456 1px,transparent 1px),linear-gradient(90deg,#273456 1px,transparent 1px);background-size:45px 45px;z-index:-1}
+body{
+ margin:0;font-family:Vazirmatn,sans-serif;
+ background:linear-gradient(135deg,#f5fbff,#f6f1ff);
+ color:var(--text);overflow-x:hidden;
+}
 button,input,textarea{font-family:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:13px 7%;background:#090d1bee;border-bottom:1px solid #26345b;backdrop-filter:blur(15px)}
-.logo{font-size:23px;font-weight:900;color:var(--blue);text-shadow:0 0 15px #00d9ff88}
+header{
+ position:sticky;top:0;z-index:50;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:13px 7%;background:#ffffffed;
+ border-bottom:1px solid #dce6f0;
+ box-shadow:0 4px 20px #17324d0c;
+ backdrop-filter:blur(15px)
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
 nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#dce8ff;text-decoration:none;font-size:14px}
+nav a{color:#263b55;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--blue)}
-.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
-.hero{min-height:530px;padding:90px 20px 80px;display:flex;align-items:center;justify-content:center;text-align:center}
+.menu-btn{display:none;background:none;color:#172338;border:0;font-size:25px}
+.hero{
+ min-height:530px;padding:90px 20px 80px;
+ display:flex;align-items:center;justify-content:center;text-align:center
+}
 .hero-content{max-width:800px}
-.tag{display:inline-block;padding:8px 18px;border:1px solid #00d9ff66;border-radius:50px;color:var(--blue);background:#00d9ff12;font-size:13px;margin-bottom:20px}
-.hero h1{font-size:clamp(38px,8vw,76px);line-height:1.2;margin:0 0 20px;font-weight:900;background:linear-gradient(90deg,#fff,#00d9ff,#a878ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #00d9ff33)}
-.hero p{color:#9ca9c5;font-size:17px;line-height:2}
+.tag{
+ display:inline-block;padding:8px 18px;border:1px solid #078bc966;
+ border-radius:50px;color:var(--blue);background:#078bc912;
+ font-size:13px;margin-bottom:20px
+}
+.hero h1{
+ font-size:clamp(38px,8vw,76px);line-height:1.2;margin:0 0 20px;
+ font-weight:900;background:linear-gradient(90deg,#172338,#078bc9,#8055d9);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);font-size:17px;line-height:2}
 .buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.btn{border:0;border-radius:12px;padding:13px 25px;font-weight:800;transition:.25s;text-decoration:none;display:inline-block}
-.primary{background:linear-gradient(100deg,var(--blue),#6d7cff);color:#07101d;box-shadow:0 0 25px #00d9ff44}
-.secondary{background:#171f38;color:white;border:1px solid #40517c}
-.btn:hover{transform:translateY(-4px);filter:brightness(1.15)}
+.btn{
+ border:0;border-radius:12px;padding:13px 25px;font-weight:800;
+ transition:.25s;text-decoration:none;display:inline-block
+}
+.primary{background:linear-gradient(100deg,#08a2dc,#7962e8);color:white}
+.secondary{background:#edf3f9;color:#243b55;border:1px solid #d5e1ed}
+.btn:hover{transform:translateY(-4px)}
 section{padding:65px 7%}
 .section-title{text-align:center;margin-bottom:35px}
 .section-title h2{font-size:30px;margin:0 0 10px}
-.section-title p{color:#9ca9c5}
-.glow-line{width:80px;height:3px;background:var(--blue);margin:15px auto;box-shadow:0 0 15px var(--blue);border-radius:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:900px;margin:-25px auto 30px;padding:0 15px}
-.stat{background:#111a31;border:1px solid #263d69;border-radius:16px;padding:20px;text-align:center}
+.section-title p{color:var(--muted)}
+.glow-line{width:80px;height:3px;background:var(--blue);margin:15px auto;border-radius:10px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+ max-width:900px;margin:-25px auto 30px;padding:0 15px
+}
+.stat,.rank,.member,.panel{
+ background:#fff;border:1px solid #dce6f0;
+ box-shadow:0 8px 26px #17324d0b
+}
+.stat{border-radius:16px;padding:20px;text-align:center}
 .stat strong{display:block;color:var(--blue);font-size:28px}
-.stat span{color:#9ca9c5;font-size:13px}
+.stat span{color:var(--muted);font-size:13px}
 .rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
-.rank{position:relative;overflow:hidden;text-align:center;padding:23px 15px;background:linear-gradient(145deg,#151d36,#0c1121);border:1px solid #29395f;border-radius:18px;transition:.3s}
-.rank:before{content:"";position:absolute;width:150px;height:150px;top:-90px;right:-60px;background:var(--rank-color);filter:blur(70px);opacity:.25}
-.rank:hover{transform:translateY(-8px);border-color:var(--rank-color);box-shadow:0 10px 30px #0008,0 0 18px #00d9ff22}
-.rank-icon{width:75px;height:75px;border-radius:20px;margin:0 auto 15px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#24365c,#10182e);border:1px solid #ffffff20;box-shadow:0 0 22px #00d9ff33}
+.rank{
+ position:relative;overflow:hidden;text-align:center;padding:23px 15px;
+ border-radius:18px;transition:.3s
+}
+.rank:before{
+ content:"";position:absolute;width:150px;height:150px;top:-90px;right:-60px;
+ background:var(--rank-color);filter:blur(70px);opacity:.16
+}
+.rank:hover{transform:translateY(-8px);border-color:var(--rank-color)}
+.rank-icon{
+ width:85px;height:85px;border-radius:20px;margin:0 auto 15px;
+ display:grid;place-items:center;font-size:42px;
+ background:linear-gradient(145deg,#edf7ff,#f4efff);
+ border:1px solid #dce6f0
+}
 .rank h3{font-size:19px;margin:8px 0;color:var(--rank-color)}
-.price{font-size:18px;font-weight:900;color:white;margin:12px 0}
-.rank small{color:#9ca9c5}
-.buy{width:100%;padding:11px;border:0;border-radius:10px;margin-top:15px;color:#07101c;font-weight:900;background:linear-gradient(90deg,var(--blue),#9b7cff);transition:.2s}
-.buy:hover{filter:brightness(1.2);transform:scale(1.03)}
+.price{font-size:18px;font-weight:900;color:#172338;margin:12px 0}
+.rank small{color:var(--muted)}
+.buy{
+ width:100%;padding:11px;border:0;border-radius:10px;margin-top:15px;
+ color:white;font-weight:900;background:linear-gradient(90deg,#078bc9,#8964e8)
+}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.member{background:linear-gradient(145deg,#151d36,#0c1121);border:1px solid #29395f;border-radius:16px;padding:22px;text-align:center}
-.avatar{width:65px;height:65px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#00d9ff,#805cff);color:#07101d;font-weight:900}
+.member{border-radius:16px;padding:22px;text-align:center}
+.avatar{
+ width:65px;height:65px;margin:0 auto 12px;border-radius:50%;
+ display:grid;place-items:center;font-size:28px;
+ background:linear-gradient(135deg,#00a9dc,#805cff);color:white;font-weight:900
+}
 .member h3{margin:8px 0}
 .role{color:var(--blue);font-size:13px;font-weight:800}
-.panel{max-width:700px;margin:auto;padding:25px;background:#111a31;border:1px solid #29395f;border-radius:18px}
-input,textarea{width:100%;padding:13px;margin:8px 0 15px;border-radius:10px;border:1px solid #34456d;background:#080e20;color:white;outline:none}
+.panel{max-width:700px;margin:auto;padding:25px;border-radius:18px}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0 15px;border-radius:10px;
+ border:1px solid #ccd9e7;background:#f8fbff;color:#172338;outline:none
+}
+input:focus,textarea:focus{border-color:var(--blue)}
 textarea{min-height:110px;resize:vertical}
-.panel button{padding:12px 20px;border:0;border-radius:10px;background:var(--blue);color:#07101d;font-weight:900}
-.ticket{background:#0b1226;border:1px solid #29395f;border-radius:12px;padding:15px;margin-top:12px;overflow-wrap:anywhere}
-.ticket p{color:#9ca9c5;line-height:1.8}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #26345b;color:#9ca9c5}
-.snow{position:fixed;top:-15px;color:white;pointer-events:none;z-index:100;font-size:12px;animation:fall linear forwards}
+.panel button,.ticket button{
+ padding:11px 16px;border:0;border-radius:10px;
+ background:var(--blue);color:white;font-weight:900;margin:4px
+}
+.ticket{
+ background:#f5f9fd;border:1px solid #dce6f0;
+ border-radius:12px;padding:15px;margin-top:12px;overflow-wrap:anywhere
+}
+.ticket p{color:#60738b;line-height:1.8}
+.admin-btn{background:#8055d9!important}
+.delete-btn{background:#e34b58!important}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #dce6f0;color:#64748b}
+.snow{position:fixed;top:-15px;color:#62b8e9;pointer-events:none;z-index:100;font-size:12px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) translateX(50px);opacity:0}}
 .gift{position:fixed;z-index:101;top:-100px;left:15%;font-size:48px;pointer-events:none;animation:giftFall 5s ease-in forwards}
 @keyframes giftFall{to{transform:translateY(120vh) rotate(600deg)}}
@@ -68,10 +136,17 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #26345b;color:#9
 @keyframes santaRide{0%{left:-180px}100%{left:110%}}
 .hidden{display:none!important}
 @media(max-width:700px){
-header{padding:12px 5%}.menu-btn{display:block}
-nav{display:none;position:absolute;top:60px;right:0;left:0;background:#090d1b;padding:20px;flex-direction:column;border-bottom:1px solid #26345b}
-nav.open{display:flex}.hero{min-height:470px;padding-top:75px}
-section{padding:50px 5%}.stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-size:22px}.stat span{font-size:11px}
+ header{padding:12px 5%}.menu-btn{display:block}
+ nav{
+  display:none;position:absolute;top:60px;right:0;left:0;
+  background:white;padding:20px;flex-direction:column;
+  border-bottom:1px solid #dce6f0
+ }
+ nav.open{display:flex}
+ .hero{min-height:470px;padding-top:75px}
+ section{padding:50px 5%}
+ .stats{gap:8px}.stat{padding:14px 5px}
+ .stat strong{font-size:22px}.stat span{font-size:11px}
 }
 </style>
 </head>
@@ -109,17 +184,26 @@ section{padding:50px 5%}.stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-
 </div>
 
 <section id="shop">
- <div class="section-title"><h2>💎 فروشگاه رنک‌ها</h2><div class="glow-line"></div><p>رنک مورد علاقه‌ات رو انتخاب کن</p></div>
+ <div class="section-title">
+  <h2>💎 فروشگاه رنک‌ها</h2><div class="glow-line"></div>
+  <p>رنک مورد علاقه‌ات رو انتخاب کن</p>
+ </div>
  <div class="rank-grid" id="rankGrid"></div>
 </section>
 
 <section id="team">
- <div class="section-title"><h2>👑 تیم مدیریت</h2><div class="glow-line"></div><p>اعضای تیم SMG NETWORK</p></div>
+ <div class="section-title">
+  <h2>👑 تیم مدیریت</h2><div class="glow-line"></div>
+  <p>اعضای تیم SMG NETWORK</p>
+ </div>
  <div class="team-grid" id="teamGrid"></div>
 </section>
 
 <section id="ticket">
- <div class="section-title"><h2>🎫 پشتیبانی و تیکت</h2><div class="glow-line"></div><p>برای خرید یا ارتباط با مدیریت پیام بفرست</p></div>
+ <div class="section-title">
+  <h2>🎫 پشتیبانی و تیکت</h2><div class="glow-line"></div>
+  <p>برای خرید یا ارتباط با مدیریت پیام بفرست</p>
+ </div>
  <div class="panel">
   <form id="ticketForm">
    <label>نام شما</label>
@@ -135,7 +219,10 @@ section{padding:50px 5%}.stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-
 </section>
 
 <section id="owner">
- <div class="section-title"><h2>🔐 پنل OWNER</h2><div class="glow-line"></div><p>مدیریت اعضا و مشاهده تیکت‌ها</p></div>
+ <div class="section-title">
+  <h2>🔐 پنل OWNER</h2><div class="glow-line"></div>
+  <p>مدیریت اعضا و مشاهده تیکت‌ها</p>
+ </div>
  <div class="panel">
   <div id="loginArea">
    <h3>ورود به پنل مدیریت</h3>
@@ -169,21 +256,21 @@ section{padding:50px 5%}.stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-
 
 <script>
 const ranks=[
- ["GOLD",50000,"🥇","#ffd447"],
- ["EMERALD",95000,"💚","#24e69a"],
- ["DIAMOND",150000,"💎","#42dcff"],
- ["AIR",170000,"🌪️","#a5e8ff"],
- ["NETHERAITE",200000,"🔥","#a47bff"],
- ["VIP",260000,"👑","#ffcf4d"],
- ["MVP",380000,"⚡","#ff69d4"],
- ["LEGEND",450000,"🏆","#ff9d43"],
- ["HERO",560000,"🦸","#ff5555"],
- ["TAITAN",860000,"🔱","#a17cff"],
- ["KNG",970000,"👑","#ffe36a"],
- ["SMG",1100000,"⚔️","#00eaff"],
- ["GOD",1260000,"🌟","#fff2a3"],
- ["SPAWNSER",3560000,"💠","#d28cff"],
- ["HERO BRAIN",5000000,"🧠","#ff70b7"]
+ ["GOLD",50000,"🥇","#d9a500"],
+ ["EMERALD",95000,"💚","#24b77a"],
+ ["DIAMOND",150000,"💎","#20a9d4"],
+ ["AIR",170000,"🌪️","#65b9dc"],
+ ["NETHERAITE",200000,"🔥","#8c65c9"],
+ ["VIP",260000,"👑","#d5a32c"],
+ ["MVP",380000,"⚡","#d45ca9"],
+ ["LEGEND",450000,"🏆","#d77c32"],
+ ["HERO",560000,"🦸","#d94b4b"],
+ ["TAITAN",860000,"🔱","#8863d0"],
+ ["KNG",970000,"👑","#c6a52b"],
+ ["SMG",1100000,"⚔️","#149db9"],
+ ["GOD",1260000,"🌟","#c4a53b"],
+ ["SPAWNSER",3560000,"💠","#a16acb"],
+ ["HERO BRAIN",5000000,"🧠","#d45a9e"]
 ];
 
 const defaultTeam=[
@@ -206,8 +293,12 @@ let tickets=JSON.parse(localStorage.getItem("smgTickets")||"[]");
 function toggleMenu(){document.getElementById("nav").classList.toggle("open")}
 function closeMenu(){document.getElementById("nav").classList.remove("open")}
 function saveTeam(){localStorage.setItem("smgTeam",JSON.stringify(team))}
+function saveTickets(){localStorage.setItem("smgTickets",JSON.stringify(tickets))}
+
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function renderRanks(){
@@ -241,13 +332,13 @@ function renderTeam(){
 document.getElementById("ticketForm").addEventListener("submit",e=>{
  e.preventDefault();
  const t={
-  name:document.getElementById("ticketName").value,
-  subject:document.getElementById("ticketSubject").value,
-  message:document.getElementById("ticketMessage").value,
+  name:document.getElementById("ticketName").value.trim(),
+  subject:document.getElementById("ticketSubject").value.trim(),
+  message:document.getElementById("ticketMessage").value.trim(),
   date:new Date().toLocaleString("fa-IR")
  };
  tickets.push(t);
- localStorage.setItem("smgTickets",JSON.stringify(tickets));
+ saveTickets();
  document.getElementById("ticketResult").innerHTML=
  '<div class="ticket">✅ تیکت در این مرورگر ثبت شد.</div>';
  e.target.reset();
@@ -283,6 +374,9 @@ function addMember(){
  let name=document.getElementById("newMemberName").value.trim();
  let role=document.getElementById("newMemberRole").value.trim();
  if(!name||!role){alert("نام و سمت را وارد کن");return}
+ if(team.some(m=>m[0].toLowerCase()===name.toLowerCase())){
+  alert("این بازیکن از قبل در تیم است!");return;
+ }
  team.push([name,role]);
  saveTeam();
  document.getElementById("newMemberName").value="";
@@ -302,25 +396,49 @@ function removeMember(i){
 function deleteTicket(i){
  if(!confirm("این تیکت حذف شود؟"))return;
  tickets.splice(i,1);
- localStorage.setItem("smgTickets",JSON.stringify(tickets));
+ saveTickets();
  renderManagement();
+}
+
+/* 👑 ادمین کردن صاحب تیکت */
+function promoteTicketUser(i){
+ const t=tickets[i];
+ if(!t||!t.name)return;
+
+ const exists=team.some(
+  m=>m[0].trim().toLowerCase()===t.name.trim().toLowerCase()
+ );
+
+ if(exists){
+  alert("این بازیکن از قبل عضو تیم است!");
+  return;
+ }
+
+ if(!confirm("آیا "+t.name+" را به عنوان ADMIN اضافه می‌کنی؟"))return;
+
+ team.push([t.name.trim(),"ADMIN"]);
+ saveTeam();
+ renderManagement();
+ renderTeam();
+ alert(t.name+" با موفقیت ADMIN شد! 👑");
 }
 
 function renderManagement(){
  document.getElementById("manageTeam").innerHTML=team.map((m,i)=>`
  <div class="ticket">
-  ${escapeHTML(m[0])} — ${escapeHTML(m[1])}
-  <button onclick="removeMember(${i})">حذف</button>
+  <b>${escapeHTML(m[0])}</b> — ${escapeHTML(m[1])}
+  <button class="delete-btn" onclick="removeMember(${i})">حذف عضو</button>
  </div>`).join("");
 
  document.getElementById("allTickets").innerHTML=tickets.length?
  tickets.map((t,i)=>`
  <div class="ticket">
-  <b>${escapeHTML(t.name)}</b>
+  <b>👤 ${escapeHTML(t.name)}</b>
   <p>موضوع: ${escapeHTML(t.subject)}</p>
   <p>${escapeHTML(t.message)}</p>
   <small>${escapeHTML(t.date)}</small><br>
-  <button onclick="deleteTicket(${i})">حذف تیکت</button>
+  <button class="admin-btn" onclick="promoteTicketUser(${i})">👑 ادمین کردن</button>
+  <button class="delete-btn" onclick="deleteTicket(${i})">حذف تیکت</button>
  </div>`).join(""):"<p>هنوز تیکتی ثبت نشده است.</p>";
 }
 
@@ -338,7 +456,7 @@ function makeSnow(){
 }
 setInterval(makeSnow,250);
 
-/* بابانوئل و هدیه‌های تصادفی */
+/* بابانوئل و هدیه */
 function santaVisit(){
  const s=document.createElement("div");
  s.className="santa";
@@ -354,12 +472,8 @@ function giftDrop(){
  document.body.appendChild(g);
  setTimeout(()=>g.remove(),5500);
 }
-setInterval(()=>{
- if(Math.random()<0.45)santaVisit();
-},30000);
-setInterval(()=>{
- if(Math.random()<0.6)giftDrop();
-},12000);
+setInterval(()=>{if(Math.random()<0.45)santaVisit()},30000);
+setInterval(()=>{if(Math.random()<0.6)giftDrop()},12000);
 
 renderRanks();
 renderTeam();
