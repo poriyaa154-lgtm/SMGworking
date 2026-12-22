@@ -33,46 +33,4 @@ function renderManagement(){document.getElementById('manageTeam').innerHTML=team
 function makeSnow(){let s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*14)+'px';let d=5+Math.random()*7;s.style.animationDuration=d+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),d*1000)}setInterval(makeSnow,650);
 function dropGift(){let g=document.createElement('button');g.className='gift';g.innerHTML='<svg viewBox="0 0 50 50"><rect x="5" y="17" width="40" height="29" rx="4" fill="#d92e3e"/><rect x="3" y="12" width="44" height="9" rx="3" fill="#f2c94c"/><path d="M25 13V46" stroke="#f2c94c" stroke-width="6"/><path d="M25 13C2 14 8 -1 19 5Q25 8 25 13M25 13C48 14 42 -1 31 5Q25 8 25 13" fill="none" stroke="#f2c94c" stroke-width="5"/></svg>';g.setAttribute('aria-label','باز کردن هدیه');g.style.left=(10+Math.random()*80)+'vw';g.onclick=()=>openSurprise();document.body.appendChild(g);setTimeout(()=>g.remove(),4200)}setInterval(()=>{if(Math.random()>.25)dropGift()},12500);
 function openSurprise(){let a=[['هدیه کریسمسی!','یک آرزوی قشنگ برای تمام بازیکنان SMG!'],['جایزه ویژه!','امیدواریم همیشه در SMG بدرخشی!'],['سورپرایز بابانوئل!','امروز روز خوش‌شانسی توئه!'],['هدیه زمستانی!','یک ماجراجویی تازه در انتظارته!']][Math.floor(Math.random()*4)];document.getElementById('surpriseTitle').textContent=a[0];document.getElementById('surpriseText').textContent=a[1];document.getElementById('surprise').style.display='grid'}function closeSurprise(){document.getElementById('surprise').style.display='none'}renderRanks();renderTeam();
-</script></body></html>document.getElementById('ticketForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const name = document.getElementById('ticketName').value.trim();
-  const subject = document.getElementById('ticketSubject').value.trim();
-  const message = document.getElementById('ticketMessage').value.trim();
-
-  if (!name || !subject || !message) {
-    alert('لطفاً تمام قسمت‌ها را پر کن.');
-    return;
-  }
-
-  const date = new Date().toLocaleString('fa-IR');
-
-  const title = 'SMG Ticket | ' + subject + ' | ' + name;
-
-  const body =
-    'نام بازیکن: ' + name +
-    '\n\nموضوع: ' + subject +
-    '\n\nپیام:\n' + message +
-    '\n\nزمان ارسال: ' + date +
-    '\n\nارسال‌شده از سایت SMG NETWORK';
-
-  const url = 'https://github.com/poriyaa154-lgtm/SMGworking/issues/new?' +
-    new URLSearchParams({
-      title: title,
-      body: body
-    }).toString();
-
-  document.getElementById('ticketResult').innerHTML = `
-    <div class="ticket">
-      <b>تیکت آماده ثبت است!</b>
-      <p>برای ثبت نهایی، دکمه سبز Submit new issue را بزن.</p>
-      <a href="${url}" target="_blank" rel="noopener"
-      style="display:inline-block;background:var(--blue);color:white;padding:10px 15px;border-radius:9px;text-decoration:none;font-weight:800">
-      ثبت تیکت در GitHub
-      </a>
-    </div>
-  `;
-
-  window.open(url, '_blank');
-  this.reset();
-});
+</script></body></html>
