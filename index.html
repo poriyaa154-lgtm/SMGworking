@@ -25,9 +25,7 @@ body{
  radial-gradient(ellipse at 88% 12%,#ffe1e7 0,transparent 27%),
  linear-gradient(135deg,#f7fbf8,#edf5f0 48%,#fff7f0);
  background-size:150% 150%;
- animation:ambientBg 18s ease-in-out infinite alternate;
 }
-@keyframes ambientBg{to{background-position:100% 80%}}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
@@ -36,12 +34,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #app{max-width:1600px;margin:auto;padding:18px;position:relative;z-index:1}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .flake{
- position:absolute;top:-30px;color:#fff;text-shadow:0 1px 5px #789;
- animation:fall linear infinite,snowWobble 3s ease-in-out infinite;
- opacity:.85;filter:drop-shadow(0 0 4px #fff)
+ position:absolute;top:-30px;color:#fff;text-shadow:0 1px 3px #789;
+ animation:fall linear infinite;
+ opacity:.75;will-change:transform
 }
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-@keyframes snowWobble{0%,100%{margin-left:-8px}50%{margin-left:10px}}
+@keyframes fall{to{transform:translate3d(12px,110vh,0) rotate(360deg)}}
 
 header{
  display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -111,13 +108,12 @@ main{min-width:0}
 .hero p{margin:0;color:#e0f1e7;font-size:14px}
 @keyframes titleShine{to{text-shadow:0 0 14px #fff8,0 0 28px #f4d27b88;transform:translateY(-2px)}}
 
-/* اعلامیه آی‌پی سرور */
 .server-announcement{
  display:flex;align-items:center;gap:12px;max-width:440px;margin-top:19px;
  padding:13px 16px;border:1px solid #ffffff65;border-radius:15px;
  background:linear-gradient(110deg,#ffffff20,#ffffff0b);
  box-shadow:0 8px 25px #061b1260,inset 0 1px 0 #ffffff55;
- backdrop-filter:blur(8px);position:relative;overflow:hidden;
+ position:relative;overflow:hidden;
  animation:serverBreath 3s ease-in-out infinite
 }
 .server-announcement:after{
@@ -263,23 +259,21 @@ footer:before{
 }
 @keyframes footerGlow{to{text-shadow:0 0 12px #0eaa6b44}}
 
-/* بابانوئل */
 #santa{
  position:fixed;left:-210px;top:82px;z-index:90;width:155px;
  display:block;pointer-events:none;
- animation:classicSantaFly 20s linear infinite,santaBob 1.9s ease-in-out infinite alternate;
+ animation:classicSantaFly 25s linear infinite;
  filter:drop-shadow(0 8px 10px #0003);will-change:transform
 }
 #santa svg{display:block;width:100%;height:auto;overflow:visible}
 @keyframes classicSantaFly{
- 0%{transform:translateX(0) translateY(0)}
- 20%{transform:translateX(20vw) translateY(-18px)}
- 40%{transform:translateX(40vw) translateY(5px)}
- 60%{transform:translateX(60vw) translateY(-15px)}
- 80%{transform:translateX(80vw) translateY(5px)}
- 100%{transform:translateX(calc(100vw + 240px)) translateY(-5px)}
+ 0%{transform:translate3d(0,0,0)}
+ 20%{transform:translate3d(20vw,-14px,0)}
+ 40%{transform:translate3d(40vw,5px,0)}
+ 60%{transform:translate3d(60vw,-12px,0)}
+ 80%{transform:translate3d(80vw,4px,0)}
+ 100%{transform:translate3d(calc(100vw + 240px),-4px,0)}
 }
-@keyframes santaBob{from{margin-top:-5px}to{margin-top:8px}}
 
 @media(max-width:850px){
  .layout{grid-template-columns:170px minmax(0,1fr)}
@@ -307,6 +301,22 @@ footer:before{
  #santa{width:112px;top:70px}
  .server-announcement{max-width:100%;padding:11px 12px}
  .server-announcement small{font-size:12px}
+}
+
+/* بهینه‌سازی لگ و انیمیشن‌های سبک */
+.card,.rank,.panel,.stat,.member,.btn,.menu button{
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover,.rank:hover,.stat:hover{will-change:transform}
+.rankArt img{animation-duration:6s}
+.newsIcon{animation-duration:4.5s}
+.server-announcement{backdrop-filter:none}
+.flake{filter:none;text-shadow:0 1px 3px #789}
+#santa{backface-visibility:hidden}
+@media(max-width:600px){
+ .flake{opacity:.55}
+ .rankArt img{animation-duration:8s}
+ .card:hover,.rank:hover,.stat:hover{transform:translate3d(0,-2px,0)}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -343,7 +353,6 @@ footer:before{
 <section class="hero">
  <h1>به SMG خوش آمدید! 🎄</h1>
  <p>جشن زمستانی SMG شروع شده؛ رنک مورد علاقه‌ات را پیدا کن و همراه ما باش. ✨</p>
-
  <div class="server-announcement">
   <span class="server-pulse"></span>
   <div>
@@ -465,7 +474,6 @@ footer:before{
 
 const OWNER_PASSWORD="parsa009400";
 
-/* تصاویر اصلی رنک‌ها از نسخه قدیمی */
 let originalRankImages=[];
 async function loadOriginalRankImages(){
  try{
@@ -701,14 +709,14 @@ function exportTickets(){
 
 function makeSnow(){
  const box=document.getElementById("snow");
- for(let i=0;i<55;i++){
+ for(let i=0;i<24;i++){
   const f=document.createElement("span");
   f.className="flake";
   f.textContent=["❄","✦","·","❅"][i%4];
   f.style.left=Math.random()*100+"%";
   f.style.fontSize=(8+Math.random()*15)+"px";
-  f.style.animationDuration=(9+Math.random()*13)+"s,"+(2+Math.random()*3)+"s";
-  f.style.animationDelay=(-Math.random()*20)+"s,0s";
+  f.style.animationDuration=(12+Math.random()*12)+"s";
+  f.style.animationDelay=(-Math.random()*24)+"s";
   box.appendChild(f);
  }
 }
