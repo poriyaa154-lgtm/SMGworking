@@ -4,22 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMG NETWORK | Minecraft</title>
+<title>SMG NETWORK</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#078dcc;--purple:#8055d9;--ink:#17243a;--muted:#718096;--line:#e3eaf2}
+:root{--blue:#078dcc;--purple:#8055d9;--ink:#17243a;--muted:#718096;--line:#e5eaf0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f7faff;color:var(--ink);font-family:Vazirmatn,sans-serif;overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font-family:Vazirmatn,sans-serif;overflow-x:hidden}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);padding:13px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:23px;color:var(--blue)}
+header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
 nav{display:flex;gap:22px}
-nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
-nav a:hover{color:var(--blue)}
+nav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
 .menu{display:none;border:0;background:#edf5fc;padding:9px 14px;border-radius:9px}
-.hero{min-height:500px;display:grid;place-items:center;text-align:center;padding:75px 20px;background:radial-gradient(ellipse at 50% 0%,#dff5ff 0,transparent 65%),linear-gradient(180deg,#f9fcff,#f4f7ff)}
+.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:radial-gradient(ellipse at 50% 0%,#e8f8ff,transparent 65%),#fff}
 .hero-inner{max-width:850px}
 .tag{display:inline-block;padding:8px 18px;border:1px solid #80c9e8;border-radius:30px;color:#087eaf;background:#e5f7ff;font-size:13px}
 h1{font-size:clamp(42px,8vw,78px);margin:20px 0 10px;line-height:1.2;font-weight:900;background:linear-gradient(90deg,#17243a,#078dcc,#895de0);background-clip:text;color:transparent}
@@ -33,16 +32,17 @@ section{padding:65px 7%}
 .heading h2{font-size:29px;margin:0}
 .heading p{color:var(--muted)}
 .underline{width:75px;height:4px;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--purple));margin:14px auto}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:850px;margin:-20px auto 30px;padding:0 15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:850px;margin:-15px auto 30px;padding:0 15px}
 .stat,.rank,.member,.panel{background:white;border:1px solid var(--line);box-shadow:0 8px 30px #233b560b}
 .stat{padding:20px;border-radius:16px;text-align:center}
 .stat strong{display:block;font-size:26px;color:var(--blue)}
 .stat span{font-size:13px;color:var(--muted)}
 .rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.rank{position:relative;text-align:center;padding:22px 15px;border-radius:19px;overflow:hidden;transition:.25s}
-.rank:hover{transform:translateY(-7px);border-color:var(--c);box-shadow:0 14px 35px color-mix(in srgb,var(--c) 20%,transparent)}
-.rank:before{content:"";position:absolute;width:150px;height:150px;background:var(--c);filter:blur(75px);opacity:.18;top:-90px;left:20%}
-.rank-art{width:115px;height:115px;display:block;margin:0 auto 12px;filter:drop-shadow(0 8px 9px #17243a30);position:relative}
+.rank{position:relative;text-align:center;padding:17px 15px;border-radius:19px;overflow:hidden;transition:.25s}
+.rank:hover{transform:translateY(-7px);border-color:var(--c);box-shadow:0 14px 35px #17243a18}
+.rank:before{content:"";position:absolute;width:150px;height:150px;background:var(--c);filter:blur(75px);opacity:.2;top:-90px;left:20%}
+.rank-art{width:125px;height:125px;display:grid;place-items:center;margin:0 auto 12px;position:relative;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fff 0%,var(--c) 22%,#18243b 75%);border:4px solid var(--c);box-shadow:inset 0 0 0 4px #ffffff40,0 9px 18px #17243a35}
+.rank-art span{font-size:53px;font-weight:900;color:white;text-shadow:0 3px 0 #17243a,0 6px 12px #0008}
 .rank h3{font-size:19px;color:var(--c);margin:7px 0}
 .price{font-size:18px;font-weight:900;margin:10px}
 .rank small{color:var(--muted)}
@@ -64,43 +64,39 @@ textarea{min-height:110px;resize:vertical}
 .delete-btn{background:#df4c58!important}
 .hidden{display:none!important}
 footer{text-align:center;padding:35px;background:white;border-top:1px solid var(--line);color:var(--muted)}
-/* بابانوئل */
-#santa{position:fixed;z-index:90;top:95px;left:-180px;width:145px;pointer-events:none;animation:santaFly 19s linear infinite}
+#santa{position:fixed;z-index:90;top:90px;left:-180px;width:145px;pointer-events:none;animation:santaFly 19s linear infinite}
 #santa svg{width:100%;filter:drop-shadow(0 5px 7px #17243a30)}
-@keyframes santaFly{0%{transform:translateX(0) translateY(0)}20%{transform:translateX(25vw) translateY(25px)}45%{transform:translateX(55vw) translateY(-12px)}70%{transform:translateX(85vw) translateY(22px)}100%{transform:translateX(calc(100vw + 200px)) translateY(0)}}
-.snow{position:fixed;top:-15px;z-index:80;color:#8bcbe8;pointer-events:none;animation:fall linear forwards;text-shadow:0 0 5px white}
+@keyframes santaFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(30vw) translateY(25px)}50%{transform:translateX(60vw) translateY(-12px)}75%{transform:translateX(90vw) translateY(22px)}100%{transform:translateX(calc(100vw + 200px)) translateY(0)}}
+.snow{position:fixed;top:-15px;z-index:80;color:#8bcbe8;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
-.gift{position:fixed;z-index:100;width:43px;height:43px;border:0;background:none;padding:0;font-size:35px;animation:giftDrop 4s ease-in forwards;filter:drop-shadow(0 4px 5px #243b5640)}
+.gift{position:fixed;z-index:100;width:43px;height:43px;border:0;background:none;padding:0;animation:giftDrop 4s ease-in forwards;filter:drop-shadow(0 4px 5px #243b5640)}
+.gift svg{width:42px;height:42px}
 @keyframes giftDrop{0%{top:-60px;transform:rotate(0)}75%{top:75vh;transform:rotate(300deg)}100%{top:78vh;transform:rotate(360deg)}}
 #surprise{position:fixed;inset:0;z-index:150;display:none;place-items:center;background:#14243b99;padding:20px}
 .surprise-box{background:white;border-radius:22px;padding:35px;text-align:center;max-width:340px;box-shadow:0 20px 70px #0004}
 .surprise-box h2{color:#078dcc}
 .surprise-box button{border:0;border-radius:10px;padding:11px 25px;background:#078dcc;color:white;font-weight:900}
 @media(max-width:700px){
- header{padding:12px 5%}.menu{display:block}
- nav{display:none;position:absolute;top:60px;right:0;left:0;background:white;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
- nav.open{display:flex}
- section{padding:48px 5%}
- .hero{min-height:430px;padding:60px 15px}
- .stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-size:21px}
- #santa{width:105px;top:85px}
+header{padding:12px 5%}.menu{display:block}
+nav{display:none;position:absolute;top:60px;right:0;left:0;background:white;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+nav.open{display:flex}section{padding:48px 5%}
+.hero{min-height:430px;padding:60px 15px}
+.stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-size:21px}
+#santa{width:105px;top:85px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">SMG NETWORK</div>
- <button class="menu" onclick="toggleMenu()">منو</button>
- <nav id="nav">
-  <a href="#home">خانه</a><a href="#shop">فروشگاه</a>
-  <a href="#team">مدیریت</a><a href="#ticket">پشتیبانی</a>
-  <a href="#owner">پنل OWNER</a>
- </nav>
+<div class="logo">SMG NETWORK</div>
+<button class="menu" onclick="toggleMenu()">منو</button>
+<nav id="nav">
+<a href="#home">خانه</a><a href="#shop">فروشگاه</a><a href="#team">مدیریت</a><a href="#ticket">پشتیبانی</a><a href="#owner">پنل OWNER</a>
+</nav>
 </header>
 
-<div id="santa" aria-label="بابانوئل">
+<div id="santa">
 <svg viewBox="0 0 180 115" xmlns="http://www.w3.org/2000/svg">
 <path d="M25 75 Q5 30 65 30 Q105 10 135 55 L155 75Z" fill="#d92e3e"/>
 <path d="M25 75 Q85 90 155 75 L160 88 Q80 105 20 88Z" fill="white"/>
@@ -110,89 +106,88 @@ footer{text-align:center;padding:35px;background:white;border-top:1px solid var(
 <path d="M54 57 Q75 95 105 62 Q100 95 76 91 Q58 85 54 57" fill="white"/>
 <circle cx="66" cy="47" r="3" fill="#26364a"/><circle cx="85" cy="47" r="3" fill="#26364a"/>
 <path d="M67 57 Q76 64 87 57" stroke="#a44" fill="none" stroke-width="3"/>
-<path d="M22 70 L5 88 L23 96 L43 80" fill="#d92e3e"/>
-<path d="M135 70 L165 89 L150 100 L125 83" fill="#d92e3e"/>
+<path d="M22 70 L5 88 L23 96 L43 80M135 70 L165 89 L150 100 L125 83" fill="#d92e3e"/>
 <path d="M20 92 Q80 105 160 92 L155 105 Q80 120 25 105Z" fill="#222d40"/>
 </svg>
 </div>
 
 <main>
 <section class="hero" id="home">
- <div class="hero-inner">
-  <span class="tag">فصل کریسمس در SMG NETWORK</span>
-  <h1>SMG NETWORK</h1>
-  <p>به دنیای متفاوت ماینکرفت خوش آمدی!<br>رنک خودت رو انتخاب کن و به خانواده SMG بپیوند.</p>
-  <div class="buttons">
-   <a class="btn primary" href="#shop">ورود به فروشگاه</a>
-   <a class="btn secondary" href="#team">تیم مدیریت</a>
-  </div>
- </div>
+<div class="hero-inner">
+<span class="tag">فصل کریسمس در SMG NETWORK</span>
+<h1>SMG NETWORK</h1>
+<p>به دنیای متفاوت ماینکرفت خوش آمدی!<br>رنک خودت رو انتخاب کن و به خانواده SMG بپیوند.</p>
+<div class="buttons">
+<a class="btn primary" href="#shop">ورود به فروشگاه</a>
+<a class="btn secondary" href="#team">تیم مدیریت</a>
+</div>
+</div>
 </section>
 
 <div class="stats">
- <div class="stat"><strong>15</strong><span>رنک ویژه</span></div>
- <div class="stat"><strong>SMG</strong><span>دنیای ماینکرفت</span></div>
- <div class="stat"><strong>VIP</strong><span>ویژه بازیکنان</span></div>
+<div class="stat"><strong>15</strong><span>رنک ویژه</span></div>
+<div class="stat"><strong>SMG</strong><span>دنیای ماینکرفت</span></div>
+<div class="stat"><strong>VIP</strong><span>ویژه بازیکنان</span></div>
 </div>
 
 <section id="shop">
- <div class="heading"><h2>فروشگاه رنک‌ها</h2><div class="underline"></div><p>نشان اختصاصی خودت رو انتخاب کن</p></div>
- <div class="rank-grid" id="rankGrid"></div>
+<div class="heading"><h2>فروشگاه رنک‌ها</h2><div class="underline"></div><p>نشان اختصاصی خودت رو انتخاب کن</p></div>
+<div class="rank-grid" id="rankGrid"></div>
 </section>
 
 <section id="team">
- <div class="heading"><h2>تیم مدیریت</h2><div class="underline"></div><p>اعضای رسمی SMG NETWORK</p></div>
- <div class="team-grid" id="teamGrid"></div>
+<div class="heading"><h2>تیم مدیریت</h2><div class="underline"></div><p>اعضای رسمی SMG NETWORK</p></div>
+<div class="team-grid" id="teamGrid"></div>
 </section>
 
 <section id="ticket">
- <div class="heading"><h2>پشتیبانی و تیکت</h2><div class="underline"></div><p>برای خرید یا ارتباط با مدیریت پیام بفرست</p></div>
- <div class="panel">
-  <form id="ticketForm">
-   <label>نام داخل بازی</label><input id="ticketName" required maxlength="40" placeholder="نام بازیکن">
-   <label>موضوع</label><input id="ticketSubject" required maxlength="80" placeholder="موضوع تیکت">
-   <label>پیام</label><textarea id="ticketMessage" required maxlength="1500" placeholder="پیامت رو بنویس..."></textarea>
-   <button type="submit">ارسال تیکت</button>
-  </form>
-  <div id="ticketResult" aria-live="polite"></div>
- </div>
+<div class="heading"><h2>پشتیبانی و تیکت</h2><div class="underline"></div><p>برای خرید یا ارتباط با مدیریت پیام بفرست</p></div>
+<div class="panel">
+<form id="ticketForm">
+<label>نام داخل بازی</label><input id="ticketName" required maxlength="40" placeholder="نام بازیکن">
+<label>موضوع</label><input id="ticketSubject" required maxlength="80" placeholder="موضوع تیکت">
+<label>پیام</label><textarea id="ticketMessage" required maxlength="1500" placeholder="پیامت رو بنویس..."></textarea>
+<button type="submit">ارسال تیکت</button>
+</form>
+<div id="ticketResult" aria-live="polite"></div>
+</div>
 </section>
 
 <section id="owner">
- <div class="heading"><h2>پنل OWNER</h2><div class="underline"></div><p>مدیریت اعضا و تیکت‌ها</p></div>
- <div class="panel">
-  <div id="loginArea">
-   <h3>ورود مدیریت</h3>
-   <input id="ownerPassword" type="password" placeholder="رمز OWNER">
-   <button onclick="ownerLogin()">ورود</button>
-   <p id="loginMessage"></p>
-  </div>
-  <div id="ownerPanel" class="hidden">
-   <h3>خوش آمدی OWNER</h3><button onclick="logout()">خروج</button>
-   <hr><h3>افزودن عضو تیم</h3>
-   <input id="newMemberName" placeholder="نام بازیکن">
-   <input id="newMemberRole" placeholder="سمت بازیکن">
-   <button onclick="addMember()">افزودن عضو</button>
-   <h3>اعضای تیم</h3><div id="manageTeam"></div>
-   <hr><h3>تیکت‌های دریافتی</h3><div id="allTickets"></div>
-  </div>
- </div>
+<div class="heading"><h2>پنل OWNER</h2><div class="underline"></div><p>مدیریت اعضا و تیکت‌ها</p></div>
+<div class="panel">
+<div id="loginArea">
+<h3>ورود مدیریت</h3>
+<input id="ownerPassword" type="password" placeholder="رمز OWNER">
+<button onclick="ownerLogin()">ورود</button>
+<p id="loginMessage"></p>
+</div>
+<div id="ownerPanel" class="hidden">
+<h3>خوش آمدی OWNER</h3><button onclick="logout()">خروج</button>
+<hr><h3>افزودن عضو تیم</h3>
+<input id="newMemberName" placeholder="نام بازیکن">
+<input id="newMemberRole" placeholder="سمت بازیکن">
+<button onclick="addMember()">افزودن عضو</button>
+<h3>اعضای تیم</h3><div id="manageTeam"></div>
+<hr><h3>تیکت‌های دریافتی</h3><div id="allTickets"></div>
+</div>
+</div>
 </section>
 </main>
 
 <div id="surprise">
- <div class="surprise-box">
-  <div style="font-size:55px">🎄</div>
-  <h2 id="surpriseTitle">سورپرایز کریسمسی!</h2>
-  <p id="surpriseText">یک هدیه مخصوص از طرف SMG!</p>
-  <button onclick="closeSurprise()">باحاله!</button>
- </div>
+<div class="surprise-box">
+<div style="font-size:48px">❄</div>
+<h2 id="surpriseTitle">سورپرایز کریسمسی!</h2>
+<p id="surpriseText">یک هدیه مخصوص از طرف SMG!</p>
+<button onclick="closeSurprise()">باحاله!</button>
+</div>
 </div>
 
 <footer>
- <div class="logo">SMG NETWORK</div>
- <p>ساخته شده برای بازیکنان SMG</p>
- <p>© SMG NETWORK</p>
+<div class="logo">SMG NETWORK</div>
+<p>ساخته شده برای بازیکنان SMG</p>
+<p>© SMG NETWORK</p>
 </footer>
 
 <script>
@@ -217,180 +212,147 @@ const defaultTeam=[
 ];
 
 function loadJSON(key,fallback){
- try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}
+try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}
 }
 let team=loadJSON("smgTeam",defaultTeam);
 let tickets=loadJSON("smgTickets",[]);
 
 function safeSave(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));return true}
- catch(e){alert("ذخیره‌سازی مرورگر ممکن نیست.");return false}
+try{localStorage.setItem(key,JSON.stringify(value));return true}
+catch(e){alert("ذخیره‌سازی مرورگر ممکن نیست.");return false}
 }
 function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function toggleMenu(){document.getElementById("nav").classList.toggle("open")}
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
 
-/* نشان‌های اختصاصی و متفاوت رنک‌ها */
-function rankArt(name,color,i){
- const designs=[
- '<path d="M50 5 62 32 94 36 70 58 77 91 50 74 23 91 30 58 6 36 38 32Z"/>',
- '<path d="M50 5 87 29 76 76 50 96 24 76 13 29Z"/><path d="M50 5v91M13 29h74M24 76h52" fill="none" stroke="white" stroke-width="3"/>',
- '<path d="M50 4 90 40 50 96 10 40Z"/><path d="M10 40h80M50 4 35 40l15 56 15-56Z" fill="none" stroke="white" stroke-width="3"/>',
- '<path d="M12 60 Q32 15 50 55 T88 55 L77 85 50 72 23 85Z"/>',
- '<path d="m50 4 13 25 28 5-20 21 5 31-26-15-26 15 5-31-20-21 28-5Z"/>',
- '<path d="M50 7 80 23 90 55 72 86 28 86 10 55 20 23Z"/><circle cx="50" cy="50" r="22" fill="none" stroke="white" stroke-width="4"/>',
- '<path d="M50 5 94 50 50 95 6 50Z"/><path d="M50 5v90M6 50h88" stroke="white" stroke-width="3" fill="none"/>',
- '<path d="M12 20h76l-8 65H20Z"/><path d="M12 20 50 5 88 20 50 38Z"/>',
- '<path d="M50 5 95 82H5Z"/><path d="M50 5v77M5 82h90" fill="none" stroke="white" stroke-width="3"/>',
- '<path d="M50 5 63 32 94 40 72 61 77 94 50 77 23 94 28 61 6 40 37 32Z"/><circle cx="50" cy="50" r="12" fill="white"/>',
- '<path d="M50 4 90 28 90 72 50 96 10 72 10 28Z"/><path d="M10 28 50 50 90 28M50 50v46" fill="none" stroke="white" stroke-width="4"/>',
- '<path d="M50 5 95 50 50 95 5 50Z"/><path d="M25 50 50 25 75 50 50 75Z" fill="none" stroke="white" stroke-width="4"/>',
- '<path d="M50 5 63 35 95 38 70 60 78 92 50 75 22 92 30 60 5 38 37 35Z"/><circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3"/>',
- '<path d="M50 5 86 25 86 75 50 95 14 75 14 25Z"/><path d="M50 5v90M14 25l72 50M86 25 14 75" fill="none" stroke="white" stroke-width="3"/>',
- '<path d="M50 4 62 27 88 27 74 50 88 73 62 73 50 96 38 73 12 73 26 50 12 27 38 27Z"/>'
- ];
- let shape=designs[i%designs.length];
- let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
- <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white"/><stop offset=".35" stop-color="${color}"/><stop offset="1" stop-color="#18263e"/></linearGradient></defs>
- <circle cx="50" cy="50" r="47" fill="#17243a" stroke="${color}" stroke-width="3"/>
- <circle cx="50" cy="50" r="39" fill="none" stroke="white" stroke-opacity=".5" stroke-width="2"/>
- <g fill="url(#metal)" stroke="white" stroke-width="2">${shape}</g>
- <circle cx="50" cy="50" r="5" fill="white"/>
- </svg>`;
- return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
-}
-
 function renderRanks(){
- document.getElementById("rankGrid").innerHTML=ranks.map((r,i)=>`
- <article class="rank" style="--c:${r[2]}">
- <img class="rank-art" src="${rankArt(r[0],r[2],i)}" alt="نشان ${r[0]}">
- <h3>${r[0]}</h3><div class="price">${r[1].toLocaleString("fa-IR")} تومان</div>
- <small>رنک ویژه SMG NETWORK</small>
- <button class="buy" onclick="buyRank(${i})">درخواست خرید</button>
- </article>`).join("");
+document.getElementById("rankGrid").innerHTML=ranks.map((r,i)=>`
+<article class="rank" style="--c:${r[2]}">
+<div class="rank-art"><span>${["★","◆","♦","✦","♜","♛","✧","♕","⚔","♜","♔","✪","♕","⬟","✺"][i]}</span></div>
+<h3>${r[0]}</h3>
+<div class="price">${r[1].toLocaleString("fa-IR")} تومان</div>
+<small>رنک ویژه SMG NETWORK</small>
+<button class="buy" onclick="buyRank(${i})">درخواست خرید</button>
+</article>`).join("");
 }
 function buyRank(i){
- document.getElementById("ticketSubject").value="درخواست خرید رنک "+ranks[i][0];
- document.getElementById("ticketMessage").value="سلام، درخواست خرید رنک "+ranks[i][0]+" به قیمت "+ranks[i][1].toLocaleString("fa-IR")+" تومان را دارم.";
- document.getElementById("ticket").scrollIntoView({behavior:"smooth"});
+document.getElementById("ticketSubject").value="درخواست خرید رنک "+ranks[i][0];
+document.getElementById("ticketMessage").value="سلام، درخواست خرید رنک "+ranks[i][0]+" به قیمت "+ranks[i][1].toLocaleString("fa-IR")+" تومان را دارم.";
+document.getElementById("ticket").scrollIntoView({behavior:"smooth"});
 }
 function renderTeam(){
- document.getElementById("teamGrid").innerHTML=team.map(m=>`
- <div class="member"><div class="avatar">${esc(m[0].charAt(0).toUpperCase())}</div>
- <h3>${esc(m[0])}</h3><div class="role">${esc(m[1])}</div></div>`).join("");
+document.getElementById("teamGrid").innerHTML=team.map(m=>`
+<div class="member"><div class="avatar">${esc(m[0].charAt(0).toUpperCase())}</div>
+<h3>${esc(m[0])}</h3><div class="role">${esc(m[1])}</div></div>`).join("");
 }
 document.getElementById("ticketForm").addEventListener("submit",e=>{
- e.preventDefault();
- let t={
- name:document.getElementById("ticketName").value.trim(),
- subject:document.getElementById("ticketSubject").value.trim(),
- message:document.getElementById("ticketMessage").value.trim(),
- date:new Date().toLocaleString("fa-IR")
- };
- if(!t.name||!t.subject||!t.message)return;
- tickets.push(t);
- if(!safeSave("smgTickets",tickets)){tickets.pop();return}
- document.getElementById("ticketResult").innerHTML='<div class="ticket">تیکت در این مرورگر ثبت شد.</div>';
- e.target.reset();
+e.preventDefault();
+let t={
+name:document.getElementById("ticketName").value.trim(),
+subject:document.getElementById("ticketSubject").value.trim(),
+message:document.getElementById("ticketMessage").value.trim(),
+date:new Date().toLocaleString("fa-IR")
+};
+if(!t.name||!t.subject||!t.message)return;
+tickets.push(t);
+if(!safeSave("smgTickets",tickets)){tickets.pop();return}
+document.getElementById("ticketResult").innerHTML='<div class="ticket">تیکت در این مرورگر ثبت شد.</div>';
+e.target.reset();
 });
 
 function ownerLogin(){
- let old=localStorage.getItem("smgOwnerPass");
- let entered=document.getElementById("ownerPassword").value;
- if(!old){
-  if(entered.length<4){document.getElementById("loginMessage").textContent="رمز حداقل ۴ حرف باشد.";return}
-  localStorage.setItem("smgOwnerPass",entered);old=entered;
- }
- if(entered===old){
-  document.getElementById("loginArea").classList.add("hidden");
-  document.getElementById("ownerPanel").classList.remove("hidden");
-  renderManagement();
- }else document.getElementById("loginMessage").textContent="رمز اشتباه است!";
+let old=localStorage.getItem("smgOwnerPass");
+let entered=document.getElementById("ownerPassword").value;
+if(!old){
+if(entered.length<4){document.getElementById("loginMessage").textContent="رمز حداقل ۴ حرف باشد.";return}
+localStorage.setItem("smgOwnerPass",entered);old=entered;
+}
+if(entered===old){
+document.getElementById("loginArea").classList.add("hidden");
+document.getElementById("ownerPanel").classList.remove("hidden");
+renderManagement();
+}else document.getElementById("loginMessage").textContent="رمز اشتباه است!";
 }
 function logout(){
- document.getElementById("ownerPanel").classList.add("hidden");
- document.getElementById("loginArea").classList.remove("hidden");
- document.getElementById("ownerPassword").value="";
+document.getElementById("ownerPanel").classList.add("hidden");
+document.getElementById("loginArea").classList.remove("hidden");
+document.getElementById("ownerPassword").value="";
 }
 function addMember(){
- let n=document.getElementById("newMemberName").value.trim();
- let r=document.getElementById("newMemberRole").value.trim();
- if(!n||!r){alert("نام و سمت را وارد کن.");return}
- if(team.some(m=>m[0].toLowerCase()===n.toLowerCase())){alert("این عضو وجود دارد.");return}
- team.push([n,r]);
- if(!safeSave("smgTeam",team)){team.pop();return}
- document.getElementById("newMemberName").value="";
- document.getElementById("newMemberRole").value="";
- renderManagement();renderTeam();
+let n=document.getElementById("newMemberName").value.trim();
+let r=document.getElementById("newMemberRole").value.trim();
+if(!n||!r){alert("نام و سمت را وارد کن.");return}
+if(team.some(m=>m[0].toLowerCase()===n.toLowerCase())){alert("این عضو وجود دارد.");return}
+team.push([n,r]);
+if(!safeSave("smgTeam",team)){team.pop();return}
+document.getElementById("newMemberName").value="";
+document.getElementById("newMemberRole").value="";
+renderManagement();renderTeam();
 }
 function removeMember(i){
- if(!confirm("این عضو حذف شود؟"))return;
- let old=team.splice(i,1);
- if(!safeSave("smgTeam",team)){team.splice(i,0,...old);return}
- renderManagement();renderTeam();
+if(!confirm("این عضو حذف شود؟"))return;
+let old=team.splice(i,1);
+if(!safeSave("smgTeam",team)){team.splice(i,0,...old);return}
+renderManagement();renderTeam();
 }
 function promoteTicketUser(i){
- let t=tickets[i];if(!t)return;
- if(team.some(m=>m[0].toLowerCase()===t.name.toLowerCase())){alert("این بازیکن عضو تیم است.");return}
- if(!confirm("بازیکن "+t.name+" به ADMIN تبدیل شود؟"))return;
- team.push([t.name,"ADMIN"]);
- if(!safeSave("smgTeam",team)){team.pop();return}
- renderManagement();renderTeam();
- alert("بازیکن به تیم اضافه شد.");
+let t=tickets[i];if(!t)return;
+if(team.some(m=>m[0].toLowerCase()===t.name.toLowerCase())){alert("این بازیکن عضو تیم است.");return}
+if(!confirm("بازیکن "+t.name+" به ADMIN تبدیل شود؟"))return;
+team.push([t.name,"ADMIN"]);
+if(!safeSave("smgTeam",team)){team.pop();return}
+renderManagement();renderTeam();alert("بازیکن به تیم اضافه شد.");
 }
 function deleteTicket(i){
- if(!confirm("تیکت حذف شود؟"))return;
- let old=tickets.splice(i,1);
- if(!safeSave("smgTickets",tickets)){tickets.splice(i,0,...old);return}
- renderManagement();
+if(!confirm("تیکت حذف شود؟"))return;
+let old=tickets.splice(i,1);
+if(!safeSave("smgTickets",tickets)){tickets.splice(i,0,...old);return}
+renderManagement();
 }
 function renderManagement(){
- document.getElementById("manageTeam").innerHTML=team.map((m,i)=>`
- <div class="ticket"><b>${esc(m[0])}</b> — ${esc(m[1])}
- <button class="delete-btn" onclick="removeMember(${i})">حذف</button></div>`).join("");
- document.getElementById("allTickets").innerHTML=tickets.length?tickets.map((t,i)=>`
- <div class="ticket"><b>${esc(t.name)}</b>
- <p>موضوع: ${esc(t.subject)}</p><p>${esc(t.message)}</p><small>${esc(t.date)}</small><br>
- <button class="admin-btn" onclick="promoteTicketUser(${i})">ادمین کردن</button>
- <button class="delete-btn" onclick="deleteTicket(${i})">حذف تیکت</button></div>`).join(""):"<p>هنوز تیکتی ثبت نشده است.</p>";
+document.getElementById("manageTeam").innerHTML=team.map((m,i)=>`
+<div class="ticket"><b>${esc(m[0])}</b> — ${esc(m[1])}
+<button class="delete-btn" onclick="removeMember(${i})">حذف</button></div>`).join("");
+document.getElementById("allTickets").innerHTML=tickets.length?tickets.map((t,i)=>`
+<div class="ticket"><b>${esc(t.name)}</b>
+<p>موضوع: ${esc(t.subject)}</p><p>${esc(t.message)}</p><small>${esc(t.date)}</small><br>
+<button class="admin-btn" onclick="promoteTicketUser(${i})">ادمین کردن</button>
+<button class="delete-btn" onclick="deleteTicket(${i})">حذف تیکت</button></div>`).join(""):"<p>هنوز تیکتی ثبت نشده است.</p>";
 }
 
-/* برف ملایم */
 function makeSnow(){
- let s=document.createElement("div");s.className="snow";s.textContent="❄";
- s.style.left=Math.random()*100+"vw";
- s.style.fontSize=(10+Math.random()*14)+"px";
- let duration=5+Math.random()*7;s.style.animationDuration=duration+"s";
- document.body.appendChild(s);setTimeout(()=>s.remove(),duration*1000);
+let s=document.createElement("div");s.className="snow";s.textContent="❄";
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(10+Math.random()*14)+"px";
+let duration=5+Math.random()*7;s.style.animationDuration=duration+"s";
+document.body.appendChild(s);setTimeout(()=>s.remove(),duration*1000);
 }
-setInterval(makeSnow,450);
+setInterval(makeSnow,650);
 
-/* هدیه‌های گاه‌به‌گاه بابانوئل */
-const gifts=["🎁","🎀","🎄"];
 function dropGift(){
- let g=document.createElement("button");g.className="gift";
- g.textContent=gifts[Math.floor(Math.random()*gifts.length)];
- g.style.left=(10+Math.random()*80)+"vw";
- g.setAttribute("aria-label","باز کردن هدیه");
- g.onclick=()=>openSurprise();
- document.body.appendChild(g);
- setTimeout(()=>g.remove(),4200);
+let g=document.createElement("button");g.className="gift";
+g.innerHTML='<svg viewBox="0 0 50 50"><rect x="5" y="17" width="40" height="29" rx="4" fill="#d92e3e"/><rect x="3" y="12" width="44" height="9" rx="3" fill="#f2c94c"/><path d="M25 13V46" stroke="#f2c94c" stroke-width="6"/><path d="M25 13C2 14 8 -1 19 5Q25 8 25 13M25 13C48 14 42 -1 31 5Q25 8 25 13" fill="none" stroke="#f2c94c" stroke-width="5"/></svg>';
+g.setAttribute("aria-label","باز کردن هدیه");
+g.style.left=(10+Math.random()*80)+"vw";
+g.onclick=()=>openSurprise();
+document.body.appendChild(g);
+setTimeout(()=>g.remove(),4200);
 }
 setInterval(()=>{if(Math.random()>.25)dropGift()},12500);
 
 function openSurprise(){
- let surprises=[
- ["هدیه کریسمسی!","یک آرزوی قشنگ برای تمام بازیکنان SMG!"],
- ["جایزه ویژه!","امیدواریم همیشه در SMG بدرخشی!"],
- ["سورپرایز بابانوئل!","امروز روز خوش‌شانسی توئه!"],
- ["هدیه زمستانی!","یک ماجراجویی تازه در انتظارته!"]
- ];
- let x=surprises[Math.floor(Math.random()*surprises.length)];
- document.getElementById("surpriseTitle").textContent=x[0];
- document.getElementById("surpriseText").textContent=x[1];
- document.getElementById("surprise").style.display="grid";
+let surprises=[
+["هدیه کریسمسی!","یک آرزوی قشنگ برای تمام بازیکنان SMG!"],
+["جایزه ویژه!","امیدواریم همیشه در SMG بدرخشی!"],
+["سورپرایز بابانوئل!","امروز روز خوش‌شانسی توئه!"],
+["هدیه زمستانی!","یک ماجراجویی تازه در انتظارته!"]
+];
+let x=surprises[Math.floor(Math.random()*surprises.length)];
+document.getElementById("surpriseTitle").textContent=x[0];
+document.getElementById("surpriseText").textContent=x[1];
+document.getElementById("surprise").style.display="grid";
 }
 function closeSurprise(){document.getElementById("surprise").style.display="none"}
 renderRanks();renderTeam();
