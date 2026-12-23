@@ -59,29 +59,60 @@ main{min-width:0}.section{display:none;animation:appear .35s ease}.section.activ
 .card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);line-height:1.9}
 .newsIcon{font-size:30px;display:inline-block;animation:gift 3s infinite}
 
-/* MEDAL SHOP - CROWN / JEWEL 3D LOOK */
-.rankGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;padding:5px;border-radius:12px;text-align:center;border:2px solid var(--c);background:linear-gradient(145deg,#26394f 0%,#0b1929 48%,#030912 100%);box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent),0 5px 13px #000b,0 0 13px color-mix(in srgb,var(--c) 35%,transparent);transition:.3s;animation:rankIn .5s both}
-.rank:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 0 27px color-mix(in srgb,var(--c) 75%,transparent),inset 0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}
+/* RANK SHOP - THREE CLEAN COLUMNS */
+.rankGrid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:14px!important;
+ padding:8px 5px 14px;
+ align-items:stretch;
+}
+.rank{
+ --c:#e4b54e;
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ min-width:0;
+ padding:10px;
+ border-radius:15px;
+ text-align:center;
+ border:2px solid var(--c);
+ background:linear-gradient(145deg,#26394f 0%,#0b1929 48%,#030912 100%);
+ box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent),0 5px 13px #000b,0 0 13px color-mix(in srgb,var(--c) 35%,transparent);
+ transition:.3s;
+ animation:rankIn .5s both;
+}
+.rank:hover{transform:translateY(-5px);box-shadow:0 0 27px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}
 .rank:before{content:"";position:absolute;inset:-70% -30%;z-index:-1;background:linear-gradient(110deg,transparent 42%,#ffffff45 50%,transparent 58%);transform:translateX(-100%) rotate(18deg);transition:.8s}
 .rank:hover:before{transform:translateX(100%) rotate(18deg)}
 .rank:after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent)}
 @keyframes rankIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-.rankArt{height:112px;display:grid;place-items:center;position:relative;border-radius:9px;margin-bottom:4px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--c) 42%,#17283d),#081321 72%);border:1px solid color-mix(in srgb,var(--c) 80%,transparent);box-shadow:inset 0 0 25px #000c,0 0 15px color-mix(in srgb,var(--c) 35%,transparent)}
-.rankArt:before{content:"";position:absolute;width:92px;height:92px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 80%,transparent);box-shadow:0 0 18px var(--c),inset 0 0 18px color-mix(in srgb,var(--c) 50%,transparent);animation:ringPulse 3s infinite}
+.rankArt{
+ height:145px;
+ display:grid;
+ place-items:center;
+ position:relative;
+ border-radius:11px;
+ margin-bottom:8px;
+ overflow:hidden;
+ background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--c) 42%,#17283d),#081321 72%);
+ border:1px solid color-mix(in srgb,var(--c) 80%,transparent);
+ box-shadow:inset 0 0 25px #000c,0 0 15px color-mix(in srgb,var(--c) 35%,transparent);
+}
+.rankArt:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 80%,transparent);box-shadow:0 0 18px var(--c),inset 0 0 18px color-mix(in srgb,var(--c) 50%,transparent);animation:ringPulse 3s infinite}
 .rankArt:after{content:"✦  ✧  ✦";position:absolute;inset:5px 0 auto;color:#fff;font-size:10px;letter-spacing:12px;text-shadow:0 0 8px var(--c)}
 @keyframes ringPulse{50%{transform:scale(1.08);opacity:.55}}
-.rankBadge{width:108px;height:108px;position:relative;z-index:1;filter:drop-shadow(0 8px 3px #000) drop-shadow(0 0 9px var(--c));animation:medalFloat 3s ease-in-out infinite}
+.rankBadge{width:132px;height:132px;max-width:95%;position:relative;z-index:1;filter:drop-shadow(0 8px 3px #000) drop-shadow(0 0 9px var(--c));animation:medalFloat 3s ease-in-out infinite}
 .rank:nth-child(even) .rankBadge{animation-delay:-1.5s}
 @keyframes medalFloat{50%{transform:translateY(-4px) rotate(2deg)}}
-.rank h3{font-size:12px;margin:4px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
-.price{font-size:9px;font-weight:900;margin:4px 0 6px;color:#f2f7ff}.price span{color:var(--gold)}
+.rank h3{font-size:13px;margin:8px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
+.price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#f2f7ff}.price span{color:var(--gold)}
 .btn{padding:8px 12px;border-radius:8px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s}
 .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .btn.secondary{background:#153348;color:#9beaff;border:1px solid #28617a}
 .btn.danger{background:#491d2a;color:#ff9eaa;border:1px solid #8e3446}
 .btn.gold{background:linear-gradient(110deg,#8e5d16,#e9bd57);color:#211605}
-.rank .btn{border:1px solid color-mix(in srgb,var(--c) 70%,white);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 80%,white),color-mix(in srgb,var(--c) 60%,#111));color:white;box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent);padding:6px 8px;font-size:10px}
+.rank .btn{border:1px solid color-mix(in srgb,var(--c) 70%,white);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 80%,white),color-mix(in srgb,var(--c) 60%,#111));color:white;box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent);padding:9px 8px;font-size:11px;width:100%}
 input,textarea,select{width:100%;padding:11px 12px;border:1px solid #31546b;border-radius:9px;margin:6px 0 12px;background:#071522;color:white}
 input:focus,textarea:focus,select:focus{outline:2px solid #27c7ed}
 textarea{min-height:110px;resize:vertical}label{font-size:12px;font-weight:800}
@@ -95,10 +126,72 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 #santa{position:fixed;left:-180px;top:80px;z-index:60;width:120px;pointer-events:none;animation:santaFly 25s linear infinite;filter:drop-shadow(0 8px 10px #0008)}
 #santa svg{width:100%}
 @keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
-@media(min-width:701px){.layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px!important;gap:10px}.layout>*{direction:rtl}.layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block!important}.rankGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
-@media(max-width:1100px) and (min-width:701px){#app{padding:7px}.layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px!important;gap:7px}.panel{padding:8px}.rankGrid{gap:4px}.rank{padding:4px}.rankArt{height:91px}.rankBadge{width:88px;height:88px}.rank h3{font-size:10px}.price{font-size:8px}.topbar{gap:5px;padding:6px}.brand{min-width:110px}.brandText{font-size:19px}.topnav button{font-size:9px;padding:7px 5px}}
-@media(max-width:700px) and (orientation:landscape){#app{padding:6px}.layout{direction:ltr;grid-template-columns:145px minmax(0,1fr) 170px!important;gap:7px}.layout>*{direction:rtl}.panel{padding:8px}.rankGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px}.rank{padding:4px}.rankArt{height:82px}.rankBadge{width:80px;height:80px}.rank h3{font-size:9px}.price{font-size:8px}.topbar{padding:6px}.brand{min-width:100px}.brandText{font-size:18px}.topnav button{font-size:9px;padding:7px 5px}.hero{min-height:100px;padding:12px}.hero h1{font-size:27px}}
-@media(max-width:700px) and (orientation:portrait){.layout{grid-template-columns:1fr;direction:rtl}.layout>.menu,.layout>main,.layout>.rightPanel{grid-column:1}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.menu .panelTitle,.promo{grid-column:1/-1}.menu button{font-size:11px;text-align:center;justify-content:center;padding:9px 4px}.rightPanel{display:block}.cards{grid-template-columns:1fr}.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rankArt{height:105px}.rankBadge{width:100px;height:100px}.topnav{display:none}}
+
+/* DESKTOP */
+@media(min-width:701px){
+ .layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px!important;gap:10px}
+ .layout>*{direction:rtl}
+ .layout>.menu{grid-column:1}
+ .layout>main{grid-column:2}
+ .layout>.rightPanel{grid-column:3;display:block!important}
+ .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+
+/* SMALL DESKTOP / TABLET */
+@media(max-width:1100px) and (min-width:701px){
+ #app{padding:7px}
+ .layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px!important;gap:7px}
+ .panel{padding:8px}
+ .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .rank{padding:7px}
+ .rankArt{height:115px}
+ .rankBadge{width:105px;height:105px}
+ .rank h3{font-size:11px}
+ .price{font-size:9px}
+ .topbar{gap:5px;padding:6px}
+ .brand{min-width:110px}
+ .brandText{font-size:19px}
+ .topnav button{font-size:9px;padding:7px 5px}
+}
+
+/* MOBILE LANDSCAPE */
+@media(max-width:700px) and (orientation:landscape){
+ #app{padding:6px}
+ .layout{direction:ltr;grid-template-columns:145px minmax(0,1fr) 170px!important;gap:7px}
+ .layout>*{direction:rtl}
+ .panel{padding:8px}
+ .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ .rank{padding:6px}
+ .rankArt{height:105px}
+ .rankBadge{width:95px;height:95px}
+ .rank h3{font-size:10px}
+ .price{font-size:9px}
+ .topbar{padding:6px}
+ .brand{min-width:100px}
+ .brandText{font-size:18px}
+ .topnav button{font-size:9px;padding:7px 5px}
+ .hero{min-height:100px;padding:12px}
+ .hero h1{font-size:27px}
+}
+
+/* MOBILE PORTRAIT */
+@media(max-width:700px) and (orientation:portrait){
+ .layout{grid-template-columns:1fr;direction:rtl}
+ .layout>.menu,.layout>main,.layout>.rightPanel{grid-column:1}
+ .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menu .panelTitle,.promo{grid-column:1/-1}
+ .menu button{font-size:11px;text-align:center;justify-content:center;padding:9px 4px}
+ .rightPanel{display:block}
+ .cards{grid-template-columns:1fr}
+ .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:5px 2px 12px}
+ .rank{padding:5px;border-radius:11px}
+ .rankArt{height:95px}
+ .rankBadge{width:88px;height:88px}
+ .rank h3{font-size:10px;margin:6px 0}
+ .price{font-size:8px;margin:5px 0}
+ .rank .btn{font-size:9px;padding:7px 3px}
+ .topnav{display:none}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -195,7 +288,7 @@ function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return tru
 let team=readStore("smgTeam",defaultTeam),tickets=readStore("smgTickets",[]),ownerLoggedIn=false;
 function money(n){return Number(n).toLocaleString("en-US")+" تومان"}
 
-/* Elaborate 3D-style jeweled crown medals */
+/* 3D CROWN AND JEWEL MEDALS */
 function rankMedal(i){
  const p=palettes[i],id="medal"+i,s=symbols[i];
  const wing=`
