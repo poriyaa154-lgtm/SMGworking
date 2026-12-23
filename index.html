@@ -8,225 +8,108 @@
 <title>SMG NETWORK</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#050914;--panel:#0b1524;--line:#31556d;
- --cyan:#42dfff;--gold:#ffce66;--muted:#a9bacb;
-}
+:root{--bg:#050914;--panel:#0b1524;--line:#31556d;--cyan:#42dfff;--gold:#ffce66;--muted:#a9bacb}
 *{box-sizing:border-box}
-body{
- margin:0;background:#050914;color:#f4f8ff;
- font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;
- background-image:radial-gradient(ellipse at 50% 0%,#183b53 0,transparent 50%),linear-gradient(130deg,#050914,#0a1422 55%,#050914)
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+body{margin:0;background:#050914;color:#f4f8ff;font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% 0%,#183b53 0,transparent 50%),linear-gradient(130deg,#050914,#0a1422 55%,#050914)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
 #app{max-width:1700px;margin:auto;padding:12px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .flake{position:absolute;top:-30px;color:white;text-shadow:0 0 8px white;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 
 /* MOBILE ROTATION */
-#rotateGuide{
- display:none;position:fixed;inset:0;z-index:9999;
- background:radial-gradient(circle at center,#153c53,#030811 75%);
- align-items:center;justify-content:center;text-align:center;padding:25px
-}
+#rotateGuide{display:none;position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at center,#153c53,#030811 75%);align-items:center;justify-content:center;text-align:center;padding:25px}
 .rotateBox{max-width:330px}
 .rotateIcon{font-size:76px;display:block;animation:turnPhone 2s infinite ease-in-out}
 @keyframes turnPhone{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
 .rotateBox h2{color:#ffcf66;font-size:23px}
 .rotateBox p{color:#d5e7f4;line-height:2;font-size:14px}
 .rotateBox small{color:#8da9bb}
-@media(max-width:700px) and (orientation:portrait){
- #rotateGuide{display:flex}
-}
+@media(max-width:700px) and (orientation:portrait){#rotateGuide{display:flex}}
 
 /* HEADER */
-.topbar{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- min-height:62px;padding:8px 14px;border:1px solid #34718a;
- border-radius:15px;background:linear-gradient(100deg,#071321,#102c40,#071321);
- box-shadow:0 0 24px #00bfff20;position:relative;overflow:hidden
-}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 14px;border:1px solid #34718a;border-radius:15px;background:linear-gradient(100deg,#071321,#102c40,#071321);box-shadow:0 0 24px #00bfff20;position:relative;overflow:hidden}
 .brand{display:flex;align-items:center;gap:9px;min-width:170px}
-.brandIcon{
- width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
- background:linear-gradient(145deg,#fff1ad,#d68c1c 55%,#59320b);
- border:2px solid #ffe18a;color:#422707;font-size:26px;
- box-shadow:0 0 18px #ffbd3e66
-}
+.brandIcon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1ad,#d68c1c 55%,#59320b);border:2px solid #ffe18a;color:#422707;font-size:26px;box-shadow:0 0 18px #ffbd3e66}
 .brandText{font-size:24px;font-weight:1000;text-shadow:0 0 12px #42cfff}
 .brandText small{display:block;color:#ffcc5e;font-size:10px;letter-spacing:4px;text-align:center}
 .topnav{display:flex;justify-content:center;align-items:center;gap:3px;flex:1;flex-wrap:wrap}
-.topnav button{
- color:#d5e8f4;background:transparent;padding:9px 11px;border-radius:9px;
- font-size:11px;font-weight:800;transition:.2s
-}
-.topnav button:hover,.topnav button.active{
- background:#12374e;color:white;box-shadow:inset 0 0 0 1px #42dfff
-}
-.userbox{
- display:flex;align-items:center;gap:9px;padding:7px 10px;
- border:1px solid #8a682e;border-radius:12px;background:#151c25
-}
-.userbox b{font-size:11px}
-.userbox small{display:block;color:#ff5968;font-size:9px}
-.userbox span{font-size:22px}
+.topnav button{color:#d5e8f4;background:transparent;padding:9px 11px;border-radius:9px;font-size:11px;font-weight:800;transition:.2s}
+.topnav button:hover,.topnav button.active{background:#12374e;color:white;box-shadow:inset 0 0 0 1px #42dfff}
+.userbox{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #8a682e;border-radius:12px;background:#151c25}
+.userbox b{font-size:11px}.userbox small{display:block;color:#ff5968;font-size:9px}.userbox span{font-size:22px}
 
 /* HERO */
-.hero{
- margin:11px 0 13px;min-height:145px;border:1px solid #397f9d;
- border-radius:16px;position:relative;overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 115%,#19728e 0,transparent 50%),
- linear-gradient(110deg,#061321,#103c55 48%,#071321);
- box-shadow:0 0 28px #00bfff22;
- display:flex;align-items:center;justify-content:center;text-align:center;padding:20px
-}
-.hero:before{
- content:"✦ ❄ ✧ ❄ ✦ ❄ ✧";position:absolute;inset:12px auto auto 15px;
- color:#ffffffa0;letter-spacing:8px;font-size:19px;animation:twinkle 2s infinite alternate
-}
+.hero{margin:11px 0 13px;min-height:145px;border:1px solid #397f9d;border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#19728e 0,transparent 50%),linear-gradient(110deg,#061321,#103c55 48%,#071321);box-shadow:0 0 28px #00bfff22;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hero:before{content:"✦ ❄ ✧ ❄ ✦ ❄ ✧";position:absolute;inset:12px auto auto 15px;color:#ffffffa0;letter-spacing:8px;font-size:19px;animation:twinkle 2s infinite alternate}
 .hero:after{content:"🎄";position:absolute;right:5%;bottom:-27px;font-size:85px;opacity:.35}
 .heroContent{position:relative;z-index:2}
 .hero h1{font-size:clamp(30px,5vw,53px);margin:0;color:#f5fbff;text-shadow:0 3px #153d56,0 0 20px #48dfff;font-weight:1000}
-.hero h1 span{color:#ffce61}
-.hero p{margin:4px;color:#d4eaf5;font-size:12px}
+.hero h1 span{color:#ffce61}.hero p{margin:4px;color:#d4eaf5;font-size:12px}
 .heroDecor{position:absolute;font-size:54px;filter:drop-shadow(0 0 10px #fff)}
-.heroDecor.left{left:8%;top:24px}
-.heroDecor.right{right:8%;top:24px}
-.heroBadge{
- display:inline-flex;align-items:center;gap:8px;margin-top:10px;
- padding:7px 15px;border:1px solid #ffffff55;border-radius:30px;
- background:#06121ebd;color:#ffe5a7;font-size:11px;font-weight:900
-}
+.heroDecor.left{left:8%;top:24px}.heroDecor.right{right:8%;top:24px}
+.heroBadge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 15px;border:1px solid #ffffff55;border-radius:30px;background:#06121ebd;color:#ffe5a7;font-size:11px;font-weight:900}
 .pulse{width:8px;height:8px;border-radius:50%;background:#ffcf66;box-shadow:0 0 12px #ffcf66;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
 @keyframes twinkle{to{opacity:.3;transform:translateY(5px)}}
 
-/* THREE COLUMN LAYOUT */
-.layout{
- display:grid;
- grid-template-columns:205px minmax(0,1fr) 220px;
- gap:12px;align-items:start
-}
-.panel{
- background:linear-gradient(150deg,#102235,#07121f);
- border:1px solid #2c566e;border-radius:15px;padding:12px;
- box-shadow:0 8px 25px #0006,inset 0 1px #ffffff0b
-}
+/* THREE COLUMNS: LEFT MENU / CENTER CONTENT / RIGHT INFO */
+.layout{display:grid;direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px;gap:12px;align-items:start}
+.layout>*{direction:rtl;min-width:0}
+.layout>.menu{grid-column:1}
+.layout>main{grid-column:2}
+.layout>.rightPanel{grid-column:3;display:block}
+.panel{background:linear-gradient(150deg,#102235,#07121f);border:1px solid #2c566e;border-radius:15px;padding:12px;box-shadow:0 8px 25px #0006,inset 0 1px #ffffff0b}
 .panelTitle{font-size:14px;font-weight:900;padding:2px 0 10px;border-bottom:1px solid #28465a;margin-bottom:8px}
-.menu button{
- width:100%;display:flex;justify-content:space-between;align-items:center;
- padding:10px;border:1px solid transparent;border-radius:9px;
- background:transparent;color:#c5d8e6;text-align:right;font-size:12px;
- margin:3px 0;transition:.2s
-}
-.menu button:hover,.menu button.active{
- color:white;background:linear-gradient(90deg,#0d354a,#11283a);
- border-color:#3ccbed;box-shadow:0 0 13px #00cfff20;transform:translateX(-2px)
-}
+.menu button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c5d8e6;text-align:right;font-size:12px;margin:3px 0;transition:.2s}
+.menu button:hover,.menu button.active{color:white;background:linear-gradient(90deg,#0d354a,#11283a);border-color:#3ccbed;box-shadow:0 0 13px #00cfff20;transform:translateX(-2px)}
 .promo{margin-top:14px;padding:12px;border:1px solid #35576b;border-radius:12px;text-align:center;background:#10273a}
 .promo .gift{font-size:38px;display:block;animation:gift 3s infinite}
 @keyframes gift{50%{transform:translateY(-5px) rotate(5deg)}}
-.promo b{font-size:12px}
-.promo p{font-size:10px;color:var(--muted);line-height:1.9}
+.promo b{font-size:12px}.promo p{font-size:10px;color:var(--muted);line-height:1.9}
 .promo button{width:100%;background:#087e54;color:white;border-radius:8px;padding:8px;font-size:11px;font-weight:900}
 main{min-width:0}
-.section{display:none;animation:appear .35s ease}
-.section.active{display:block}
+.section{display:none;animation:appear .35s ease}.section.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.sectionHead{
- display:flex;justify-content:space-between;align-items:center;gap:10px;
- padding:11px 13px;margin-bottom:10px;border:1px solid #2d5a71;
- border-radius:12px;background:linear-gradient(100deg,#0c1b2b,#102c40)
-}
-.sectionHead h2{margin:0;font-size:15px}
-.muted{font-size:10px;color:var(--muted)}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;margin-bottom:10px;border:1px solid #2d5a71;border-radius:12px;background:linear-gradient(100deg,#0c1b2b,#102c40)}
+.sectionHead h2{margin:0;font-size:15px}.muted{font-size:10px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{
- background:linear-gradient(145deg,#102235,#091521);
- border:1px solid #28546b;border-radius:14px;padding:14px;
- box-shadow:0 8px 22px #0005;transition:.25s
-}
+.card{background:linear-gradient(145deg,#102235,#091521);border:1px solid #28546b;border-radius:14px;padding:14px;box-shadow:0 8px 22px #0005;transition:.25s}
 .card:hover{border-color:#3ba7c7;transform:translateY(-2px)}
-.card h3{font-size:14px;margin:6px 0}
-.card p{font-size:12px;color:var(--muted);line-height:1.9}
+.card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);line-height:1.9}
 .newsIcon{font-size:30px;display:inline-block;animation:gift 3s infinite}
 
-/* RANKS */
+/* RANK SHOP */
 .rankGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.rank{
- --c:#e4b54e;
- position:relative;isolation:isolate;overflow:hidden;
- padding:7px;border-radius:13px;text-align:center;
- border:2px solid var(--c);
- background:linear-gradient(150deg,#17263a,#07111d 75%);
- box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 20%,transparent),0 0 13px color-mix(in srgb,var(--c) 35%,transparent);
- transition:.25s;animation:rankIn .5s both
-}
+.rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;padding:6px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(155deg,#1b2b40 0%,#091522 55%,#050b13 100%);box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 20%,transparent),0 0 13px color-mix(in srgb,var(--c) 35%,transparent);transition:.25s;animation:rankIn .5s both}
 .rank:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 0 23px color-mix(in srgb,var(--c) 55%,transparent)}
-.rank:before{
- content:"";position:absolute;inset:-70% -30%;z-index:-1;
- background:linear-gradient(110deg,transparent 44%,#ffffff24 50%,transparent 56%);
- transform:translateX(-80%) rotate(18deg);transition:.7s
-}
+.rank:before{content:"";position:absolute;inset:-70% -30%;z-index:-1;background:linear-gradient(110deg,transparent 44%,#ffffff24 50%,transparent 56%);transform:translateX(-80%) rotate(18deg);transition:.7s}
 .rank:hover:before{transform:translateX(80%) rotate(18deg)}
 @keyframes rankIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-.rankArt{
- height:120px;display:grid;place-items:center;position:relative;
- border-radius:9px;margin-bottom:5px;overflow:hidden;
- background:radial-gradient(ellipse at center,color-mix(in srgb,var(--c) 32%,#142438),#07111d 75%);
- box-shadow:inset 0 0 20px #0008
-}
-.rankArt:before{
- content:"";position:absolute;width:100px;height:100px;border-radius:50%;
- border:1px solid color-mix(in srgb,var(--c) 60%,transparent);
- box-shadow:0 0 20px color-mix(in srgb,var(--c) 35%,transparent),inset 0 0 13px color-mix(in srgb,var(--c) 25%,transparent)
-}
-.rankArt:after{
- content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:7px
-}
-.rankBadge{
- width:116px;height:116px;position:relative;z-index:1;
- filter:drop-shadow(0 5px 5px #000) drop-shadow(0 0 10px var(--c));
- animation:medalFloat 3s ease-in-out infinite
-}
+.rankArt{height:132px;display:grid;place-items:center;position:relative;border-radius:9px;margin-bottom:5px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--c) 42%,#17283d),#081321 72%);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:inset 0 0 24px #000b,0 0 13px color-mix(in srgb,var(--c) 22%,transparent)}
+.rankArt:before{content:"";position:absolute;width:112px;height:112px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 18px var(--c),inset 0 0 18px color-mix(in srgb,var(--c) 50%,transparent)}
+.rankArt:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff25;border-radius:7px;box-shadow:inset 0 0 12px #fff1}
+.rankBadge{width:128px;height:128px;position:relative;z-index:1;filter:drop-shadow(0 5px 3px #000) drop-shadow(0 0 8px var(--c));animation:medalFloat 3s ease-in-out infinite}
 .rank:nth-child(even) .rankBadge{animation-delay:-1.5s}
 @keyframes medalFloat{50%{transform:translateY(-4px) rotate(2deg)}}
-.rank h3{font-size:13px;margin:5px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere}
-.price{font-size:10px;font-weight:900;margin:5px 0 7px;color:#f2f7ff}
-.price span{color:var(--gold)}
-.btn{
- padding:8px 12px;border-radius:8px;font-size:11px;font-weight:900;
- background:linear-gradient(110deg,#087d55,#12c887);color:white;
- box-shadow:0 4px 12px #00bd7830;transition:.2s
-}
+.rank h3{font-size:13px;margin:5px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
+.price{font-size:10px;font-weight:900;margin:5px 0 7px;color:#f2f7ff}.price span{color:var(--gold)}
+.btn{padding:8px 12px;border-radius:8px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s}
 .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .btn.secondary{background:#153348;color:#9beaff;border:1px solid #28617a}
 .btn.danger{background:#491d2a;color:#ff9eaa;border:1px solid #8e3446}
 .btn.gold{background:linear-gradient(110deg,#8e5d16,#e9bd57);color:#211605}
-.rank .btn{
- border:1px solid color-mix(in srgb,var(--c) 70%,white);
- background:linear-gradient(180deg,color-mix(in srgb,var(--c) 80%,white),color-mix(in srgb,var(--c) 60%,#111));
- color:white;
- box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent)
-}
+.rank .btn{border:1px solid color-mix(in srgb,var(--c) 70%,white);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 80%,white),color-mix(in srgb,var(--c) 60%,#111));color:white;box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent)}
 
 /* FORMS / TEAM / OWNER */
-input,textarea,select{
- width:100%;padding:11px 12px;border:1px solid #31546b;
- border-radius:9px;margin:6px 0 12px;background:#071522;color:white
-}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #31546b;border-radius:9px;margin:6px 0 12px;background:#071522;color:white}
 input:focus,textarea:focus,select:focus{outline:2px solid #27c7ed}
-textarea{min-height:110px;resize:vertical}
-label{font-size:12px;font-weight:800}
+textarea{min-height:110px;resize:vertical}label{font-size:12px;font-weight:800}
 .member{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #244357;padding:10px 0;font-size:11px}
 .member:last-child{border-bottom:0}
 .tag{font-size:9px;background:#153b37;color:#7affc3;padding:5px 8px;border-radius:20px;white-space:nowrap}
 .stat{padding:11px;background:#10273a;border:1px solid #274b62;border-radius:11px;margin:8px 0}
-.stat b{font-size:12px;display:block}
-.stat small{font-size:10px;color:var(--muted)}
+.stat b{font-size:12px;display:block}.stat small{font-size:10px;color:var(--muted)}
 .notice{background:#382c16;color:#ffdfa0;border:1px solid #775a28;border-radius:11px;padding:11px;font-size:11px;line-height:1.9;margin-top:12px}
 .ticketItem{border:1px solid #31546b;padding:12px;border-radius:11px;margin:10px 0}
 .ticketItem p{font-size:12px;overflow-wrap:anywhere}
@@ -235,50 +118,41 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 #santa svg{width:100%}
 @keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
 
-/* RESPONSIVE: KEEP THE THREE COLUMNS */
+/* RESPONSIVE */
 @media(min-width:701px){
- .layout{grid-template-columns:205px minmax(0,1fr) 220px !important;gap:10px}
- .rightPanel{grid-column:auto !important;display:block !important}
- .rankGrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+ .layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px!important;gap:10px}
+ .layout>*{direction:rtl}
+ .layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block!important}
+ .rankGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 @media(max-width:1100px) and (min-width:701px){
  #app{padding:7px}
- .layout{grid-template-columns:155px minmax(0,1fr) 175px !important;gap:7px}
- .panel{padding:8px}
- .rankGrid{gap:6px}
- .rank{padding:5px}
- .rankArt{height:95px}
- .rankBadge{width:94px;height:94px}
- .rank h3{font-size:11px}
- .price{font-size:9px}
- .topbar{gap:5px;padding:6px}
- .brand{min-width:110px}
- .brandText{font-size:19px}
+ .layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px!important;gap:7px}
+ .panel{padding:8px}.rankGrid{gap:6px}.rank{padding:5px}
+ .rankArt{height:105px}.rankBadge{width:102px;height:102px}
+ .rank h3{font-size:11px}.price{font-size:9px}
+ .topbar{gap:5px;padding:6px}.brand{min-width:110px}.brandText{font-size:19px}
  .topnav button{font-size:9px;padding:7px 5px}
 }
 @media(max-width:700px) and (orientation:landscape){
  #app{padding:6px}
- .layout{grid-template-columns:145px minmax(0,1fr) 170px !important;gap:7px}
+ .layout{direction:ltr;grid-template-columns:145px minmax(0,1fr) 170px!important;gap:7px}
+ .layout>*{direction:rtl}
  .panel{padding:8px}
- .rankGrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:6px}
- .rankArt{height:90px}
- .rankBadge{width:88px;height:88px}
- .rank h3{font-size:10px}
- .price{font-size:9px}
- .topbar{padding:6px}
- .brand{min-width:100px}
- .brandText{font-size:18px}
+ .rankGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px}
+ .rankArt{height:94px}.rankBadge{width:92px;height:92px}
+ .rank h3{font-size:10px}.price{font-size:9px}
+ .topbar{padding:6px}.brand{min-width:100px}.brandText{font-size:18px}
  .topnav button{font-size:9px;padding:7px 5px}
- .hero{min-height:100px;padding:12px}
- .hero h1{font-size:27px}
+ .hero{min-height:100px;padding:12px}.hero h1{font-size:27px}
 }
 @media(max-width:700px) and (orientation:portrait){
- .layout{grid-template-columns:1fr}
+ .layout{grid-template-columns:1fr;direction:rtl}
+ .layout>.menu,.layout>main,.layout>.rightPanel{grid-column:1}
  .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .menu .panelTitle,.promo{grid-column:1/-1}
  .menu button{font-size:11px;text-align:center;justify-content:center;padding:9px 4px}
- .rightPanel{display:block}
- .cards{grid-template-columns:1fr}
+ .rightPanel{display:block}.cards{grid-template-columns:1fr}
  .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .topnav{display:none}
 }
@@ -286,7 +160,6 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 </style>
 </head>
 <body>
-
 <div id="rotateGuide">
  <div class="rotateBox">
   <span class="rotateIcon">📱</span>
@@ -295,14 +168,10 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
   <small>با چرخاندن گوشی، این پیام خودکار ناپدید می‌شود.</small>
  </div>
 </div>
-
 <div id="snow"></div>
 <div id="app">
 <header class="topbar">
- <div class="brand">
-  <div class="brandIcon">👑</div>
-  <div class="brandText">SMG<small>NETWORK</small></div>
- </div>
+ <div class="brand"><div class="brandIcon">👑</div><div class="brandText">SMG<small>NETWORK</small></div></div>
  <nav class="topnav">
   <button class="active" onclick="showPage('home',this)">⌂ صفحه اصلی</button>
   <button onclick="showPage('shop',this)">♜ فروشگاه</button>
@@ -316,11 +185,7 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 
 <div class="hero">
  <span class="heroDecor left">🎅</span><span class="heroDecor right">🎄</span>
- <div class="heroContent">
-  <h1>SMG <span>NETWORK</span></h1>
-  <p>PLAY • SHOP • ENJOY</p>
-  <div class="heroBadge"><span class="pulse"></span> به شبکه SMG خوش آمدید!</div>
- </div>
+ <div class="heroContent"><h1>SMG <span>NETWORK</span></h1><p>PLAY • SHOP • ENJOY</p><div class="heroBadge"><span class="pulse"></span> به شبکه SMG خوش آمدید!</div></div>
 </div>
 
 <div class="layout">
@@ -333,11 +198,7 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
  <button data-page="rules" onclick="showPage('rules',this)"><span>🛡 قوانین</span><span>›</span></button>
  <button data-page="contact" onclick="showPage('contact',this)"><span>✉ تماس با ما</span><span>›</span></button>
  <button data-page="owner" onclick="showPage('owner',this)"><span>🔐 پنل OWNER</span><span>›</span></button>
- <div class="promo">
-  <span class="gift">🎁</span><b>سرور ماینکرفت SMG</b>
-  <p>با بهترین امکانات و پشتیبانی در کنار شما هستیم!</p>
-  <button onclick="showPage('shop')">JOIN NOW</button>
- </div>
+ <div class="promo"><span class="gift">🎁</span><b>سرور ماینکرفت SMG</b><p>با بهترین امکانات و پشتیبانی در کنار شما هستیم!</p><button onclick="showPage('shop')">JOIN NOW</button></div>
 </aside>
 
 <main>
@@ -359,8 +220,7 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 </section>
 
 <section id="team" class="section">
- <div class="sectionHead"><h2>👑 تیم مدیریت سرور</h2></div>
- <div id="teamList" class="card"></div>
+ <div class="sectionHead"><h2>👑 تیم مدیریت سرور</h2></div><div id="teamList" class="card"></div>
 </section>
 
 <section id="ticket" class="section">
@@ -388,18 +248,15 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 <section id="owner" class="section">
  <div class="sectionHead"><h2>🔐 پنل OWNER</h2></div>
  <div class="card" id="ownerLogin">
-  <label for="ownerPassword">رمز ورود OWNER</label>
-  <input id="ownerPassword" type="password" placeholder="رمز ورود">
+  <label for="ownerPassword">رمز ورود OWNER</label><input id="ownerPassword" type="password" placeholder="رمز ورود">
   <button class="btn" onclick="loginOwner()">ورود به پنل</button>
  </div>
  <div id="ownerPanel" style="display:none">
   <div class="card">
    <div class="sectionHead"><h3>مدیریت اعضا</h3><button class="btn secondary" onclick="logoutOwner()">خروج</button></div>
    <label for="newMember">نام عضو</label><input id="newMember" placeholder="نام کاربری">
-   <label for="newRole">سمت</label>
-   <select id="newRole"><option>ADMIN</option><option>MOD</option><option>HELPER</option><option>TRIAL MOD</option><option>OWNER</option></select>
-   <button class="btn" onclick="addMember()">افزودن عضو</button>
-   <div id="ownerMembers"></div>
+   <label for="newRole">سمت</label><select id="newRole"><option>ADMIN</option><option>MOD</option><option>HELPER</option><option>TRIAL MOD</option><option>OWNER</option></select>
+   <button class="btn" onclick="addMember()">افزودن عضو</button><div id="ownerMembers"></div>
   </div>
   <div class="card" style="margin-top:12px">
    <div class="sectionHead"><h3>تیکت‌ها</h3><button class="btn secondary" onclick="exportTickets()">خروجی JSON</button></div>
@@ -410,8 +267,7 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 </main>
 
 <aside class="panel rightPanel">
- <div class="panelTitle">👑 تیم مدیریت سرور</div>
- <div id="teamMini"></div>
+ <div class="panelTitle">👑 تیم مدیریت سرور</div><div id="teamMini"></div>
  <div class="panelTitle" style="margin-top:16px">📢 آخرین اخبار</div>
  <div class="stat"><b>🎄 جشن کریسمس</b><small>اخبار و رویدادهای ویژه</small></div>
  <div class="stat"><b>🔷 آپدیت جدید سرور</b><small>به‌زودی اعلام می‌شود</small></div>
@@ -439,65 +295,38 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 "use strict";
 const OWNER_PASSWORD="parsa009400";
 const ranks=[
- ["GOLD",50000,"#e8ad35"],
- ["EMERALD",95000,"#16d77c"],
- ["DIAMOND",150000,"#36baff"],
- ["AIR",170000,"#a8e8ff"],
- ["NETHERAITE",200000,"#ed4357"],
- ["VIP",260000,"#d84bff"],
- ["MVP",380000,"#25c9ff"],
- ["LEGEND",450000,"#ffc44f"],
- ["HERO",560000,"#bd4aff"],
- ["TAITAN",860000,"#ff8c35"],
- ["KNG",970000,"#4c9eff"],
- ["SMG",1100000,"#ff405b"],
- ["GOD",1260000,"#f4cf67"],
- ["SPAWNSER",3560000,"#24d89b"],
- ["HERO BRAIN",5000000,"#d34cff"]
+ ["GOLD",50000,"#e8ad35"],["EMERALD",95000,"#16d77c"],["DIAMOND",150000,"#36baff"],["AIR",170000,"#a8e8ff"],["NETHERAITE",200000,"#ed4357"],
+ ["VIP",260000,"#d84bff"],["MVP",380000,"#25c9ff"],["LEGEND",450000,"#ffc44f"],["HERO",560000,"#bd4aff"],["TAITAN",860000,"#ff8c35"],
+ ["KNG",970000,"#4c9eff"],["SMG",1100000,"#ff405b"],["GOD",1260000,"#f4cf67"],["SPAWNSER",3560000,"#24d89b"],["HERO BRAIN",5000000,"#d34cff"]
 ];
 const defaultTeam=[
- ["P_A_R_S_A","OWNER"],["SAM88888SMG","CO_OWNER"],
- ["QQQQPPPP","JR OWNER"],["ARAZ","MANEGER"],
- ["ALIBAD123","SENIOR ADMIN"],["ALI2121","SENIOR ADMIN"],
- ["GORBA","ADMIN"],["RARAMANI","MOD"],
- ["ARYA GAMER","TRIAL MOD"],["EMAD","JR HELPER"],["AMIR HOSEIN","HELPER"]
+ ["P_A_R_S_A","OWNER"],["SAM88888SMG","CO_OWNER"],["QQQQPPPP","JR OWNER"],["ARAZ","MANEGER"],["ALIBAD123","SENIOR ADMIN"],["ALI2121","SENIOR ADMIN"],["GORBA","ADMIN"],["RARAMANI","MOD"],["ARYA GAMER","TRIAL MOD"],["EMAD","JR HELPER"],["AMIR HOSEIN","HELPER"]
 ];
 const palettes=[
- ["#fff1a8","#e5a323","#74410c"],["#c5ffe1","#17c77b","#075a3a"],
- ["#efffff","#63d9ff","#17619c"],["#f0fcff","#a9d8f4","#456c91"],
- ["#ffb3c0","#e52c4e","#710f29"],["#f7d2ff","#bd42e9","#5d167a"],
- ["#c8f7ff","#29aeea","#10528b"],["#fff0a8","#d99520","#79400c"],
- ["#efc5ff","#a33bd8","#51116e"],["#ffe0a2","#ee772d","#84310e"],
- ["#d7eaff","#3989d8","#183c7b"],["#ffb4bc","#ed293c","#6f0d1a"],
- ["#fff2b0","#d9a83b","#73501a"],["#c6fff0","#26bda0","#075e55"],
- ["#f0d4ff","#ad60e8","#4c176f"]
+ ["#fff1a8","#e5a323","#74410c"],["#c5ffe1","#17c77b","#075a3a"],["#efffff","#63d9ff","#17619c"],["#f0fcff","#a9d8f4","#456c91"],["#ffb3c0","#e52c4e","#710f29"],
+ ["#f7d2ff","#bd42e9","#5d167a"],["#c8f7ff","#29aeea","#10528b"],["#fff0a8","#d99520","#79400c"],["#efc5ff","#a33bd8","#51116e"],["#ffe0a2","#ee772d","#84310e"],
+ ["#d7eaff","#3989d8","#183c7b"],["#ffb4bc","#ed293c","#6f0d1a"],["#fff2b0","#d9a83b","#73501a"],["#c6fff0","#26bda0","#075e55"],["#f0d4ff","#ad60e8","#4c176f"]
 ];
 const symbols=["G","E","D","AIR","N","VIP","MVP","L","H","T","K","SMG","GOD","SP","HB"];
-
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function readStore(k,f){
- try{let v=JSON.parse(localStorage.getItem(k));return v===null?f:v}catch(e){return f}
-}
-function saveStore(k,v){
- try{localStorage.setItem(k,JSON.stringify(v));return true}
- catch(e){alert("ذخیره‌سازی در مرورگر ناموفق بود.");return false}
-}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function readStore(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v===null?f:v}catch(e){return f}}
+function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("ذخیره‌سازی در مرورگر ناموفق بود.");return false}}
 let team=readStore("smgTeam",defaultTeam);
 let tickets=readStore("smgTickets",[]);
 let ownerLoggedIn=false;
 function money(n){return Number(n).toLocaleString("en-US")+" تومان"}
 
-/* CUSTOM 3D RANK CRESTS */
+/* ORNATE 3D RANK MEDALS */
 function rankMedal(i){
  const p=palettes[i],id="m"+i,s=symbols[i];
  const wing=`
  <path d="M31 43 Q10 18 3 28 L13 41 L5 47 L21 48 L13 60 L29 62 L23 75 L42 69Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2"/>
  <path d="M69 43 Q90 18 97 28 L87 41 L95 47 L79 48 L87 60 L71 62 L77 75 L58 69Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2"/>
- <path d="M29 48 L17 39 M29 57 L17 53 M71 48 L83 39 M71 57 L83 53" stroke="#fff4c4" stroke-width="2" fill="none"/>`;
+ <path d="M29 48 L17 39 M29 57 L17 53 M71 48 L83 39 M71 57 L83 53" stroke="#fff4c4" stroke-width="2" fill="none"/>
+ <path d="M26 50 L8 34 M27 59 L10 53 M74 50 L92 34 M73 59 L90 53" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>`;
  const crown=`
  <path d="M28 37 L20 16 L39 27 L50 8 L61 27 L80 16 L72 37Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2"/>
+ <path d="M31 34 L23 20 L40 30 L50 13 L60 30 L77 20 L69 34Z" fill="#fff" opacity=".22"/>
  <circle cx="20" cy="15" r="4" fill="${p[0]}"/><circle cx="50" cy="7" r="4" fill="${p[0]}"/><circle cx="80" cy="15" r="4" fill="${p[0]}"/>`;
  const center=s.length>3?13:s.length>2?17:25;
  return `<svg class="rankBadge" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" aria-label="${s}">
@@ -505,6 +334,7 @@ function rankMedal(i){
  <linearGradient id="${id}gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9d6"/><stop offset=".3" stop-color="${p[0]}"/><stop offset=".68" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>
  <linearGradient id="${id}metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="${p[0]}"/><stop offset=".6" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>
  <linearGradient id="${id}gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="${p[0]}"/><stop offset=".6" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>
+ <radialGradient id="${id}shine"><stop stop-color="#fff"/><stop offset="1" stop-color="${p[0]}" stop-opacity="0"/></radialGradient>
  </defs>
  ${wing}
  <path d="M30 66 L24 103 L43 88 L50 107 L57 88 L76 103 L70 66Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2"/>
@@ -519,9 +349,9 @@ function rankMedal(i){
  <path d="M50 1 L54 9 L63 10 L56 16 L58 25 L50 20 L42 25 L44 16 L37 10 L46 9Z" fill="#fff2b6" stroke="${p[1]}" stroke-width="1"/>
  <circle cx="13" cy="47" r="3" fill="#fff"/><circle cx="87" cy="47" r="3" fill="#fff"/>
  <circle cx="18" cy="79" r="2" fill="#fff"/><circle cx="82" cy="79" r="2" fill="#fff"/>
+ <circle cx="50" cy="57" r="17" fill="url(#${id}shine)" opacity=".35"/>
  </svg>`;
 }
-
 function renderRanks(){
  document.getElementById("rankGrid").innerHTML=ranks.map((r,i)=>`
  <article class="rank" style="--c:${r[2]}">
@@ -537,10 +367,7 @@ function showPage(id,btn){
  el.classList.add("active");
  document.querySelectorAll(".menu button,.topnav button").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
- else{
-  const a=document.querySelector('[data-page="'+id+'"]');
-  if(a)a.classList.add("active");
- }
+ else{const a=document.querySelector('[data-page="'+id+'"]');if(a)a.classList.add("active")}
 }
 function buyRank(i){
  const r=ranks[i];
@@ -549,10 +376,8 @@ function buyRank(i){
  showPage("ticket");
 }
 function renderTeam(){
- document.getElementById("teamList").innerHTML=team.map(m=>`
- <div class="member"><b>👤 ${safe(m[0])}</b><span class="tag">${safe(m[1])}</span></div>`).join("");
- document.getElementById("teamMini").innerHTML=team.map(m=>`
- <div class="member"><span>👤 ${safe(m[0])}</span><span class="tag">${safe(m[1])}</span></div>`).join("");
+ document.getElementById("teamList").innerHTML=team.map(m=>`<div class="member"><b>👤 ${safe(m[0])}</b><span class="tag">${safe(m[1])}</span></div>`).join("");
+ document.getElementById("teamMini").innerHTML=team.map(m=>`<div class="member"><span>👤 ${safe(m[0])}</span><span class="tag">${safe(m[1])}</span></div>`).join("");
 }
 function sendTicket(){
  const name=document.getElementById("ticketName").value.trim();
@@ -600,8 +425,7 @@ function closeTicket(id){
 }
 function renderOwner(){
  if(!ownerLoggedIn)return;
- document.getElementById("ownerMembers").innerHTML=team.map((m,i)=>`
- <div class="member"><span>${safe(m[0])} — ${safe(m[1])}</span><button class="btn danger" onclick="removeMember(${i})">حذف</button></div>`).join("");
+ document.getElementById("ownerMembers").innerHTML=team.map((m,i)=>`<div class="member"><span>${safe(m[0])} — ${safe(m[1])}</span><button class="btn danger" onclick="removeMember(${i})">حذف</button></div>`).join("");
  document.getElementById("ownerTickets").innerHTML=tickets.length?tickets.map(t=>`
  <div class="ticketItem"><b>${safe(t.subject)}</b><p>فرستنده: ${safe(t.name)}</p><p>${safe(t.message)}</p>
  <small class="muted">${safe(t.date)} — ${safe(t.status)}</small>
@@ -613,8 +437,7 @@ function exportTickets(){
  if(!ownerLoggedIn)return;
  const blob=new Blob([JSON.stringify(tickets,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="SMG-tickets.json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+ a.href=url;a.download="SMG-tickets.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function makeSnow(){
  const box=document.getElementById("snow");
@@ -627,9 +450,7 @@ function makeSnow(){
   f.style.animationDelay=(-Math.random()*25)+"s";box.appendChild(f);
  }
 }
-renderRanks();
-renderTeam();
-makeSnow();
+renderRanks();renderTeam();makeSnow();
 </script>
 </body>
 </html>
