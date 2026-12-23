@@ -1,23 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eaf6ff">
-<meta name="description" content="SMG NETWORK؛ شبکه ماینکرفت با فروشگاه رنک‌های ویژه، تیم مدیریت و پشتیبانی بازیکنان.">
+<meta name="description" content="SMG NETWORK Minecraft Server">
 <meta name="google-site-verification" content="I4JS0QiN-6Dhio-04LZE6R_DVaQPHbq9kroUvI-2iC0">
-<title>SMG NETWORK | Minecraft Server</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>SMG NETWORK</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#edf7fd;--panel:#ffffffd9;--line:#b8d8e8;
 --blue:#087da8;--cyan:#32b9dc;--gold:#d79a20;
---dark:#19364b;--muted:#6b8495;--green:#079b69;
+--dark:#19364b;--muted:#6b8495;--line:#b8d8e8;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
 margin:0;color:var(--dark);font-family:Vazirmatn,Tahoma,sans-serif;
 background:radial-gradient(ellipse at 50% 0%,#dceefa,transparent 58%),linear-gradient(130deg,#f8fbff,#edf5fb);
@@ -26,21 +24,22 @@ overflow-x:hidden
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 #app{max-width:1750px;margin:auto;padding:12px}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #25bde5;outline-offset:3px}
-
-/* برف */
-#snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.flake{position:absolute;top:-30px;color:white;text-shadow:0 0 8px white;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.panel{
+background:linear-gradient(150deg,#ffffffed,#edf7fddf);
+backdrop-filter:blur(12px);border:1px solid var(--line);
+border-radius:18px;padding:14px;box-shadow:0 8px 25px #46657d19
+}
+.panelTitle{font-size:14px;font-weight:900;padding:3px 0 10px;border-bottom:1px solid #d6e5ee;margin-bottom:8px;color:#23465d}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #25bde5;outline-offset:3px}
 
 /* هدر */
 .topbar{
 display:flex;align-items:center;justify-content:space-between;gap:12px;
 min-height:65px;padding:8px 14px;border:1px solid #a9cddd;
 border-radius:18px;background:linear-gradient(100deg,#fff,#eaf5fc,#fff);
-box-shadow:0 5px 22px #547b9620;position:relative
+box-shadow:0 5px 22px #547b9620
 }
-.brand{display:flex;align-items:center;gap:9px;min-width:170px}
+.brand{display:flex;align-items:center;gap:9px}
 .brandIcon{
 width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
 background:linear-gradient(145deg,#fff1ad,#d68c1c 55%,#59320b);
@@ -49,12 +48,15 @@ box-shadow:0 0 18px #ffbd3e66
 }
 .brandText{font-size:24px;font-weight:1000;color:#174c69}
 .brandText small{display:block;color:#c78b19;font-size:10px;letter-spacing:4px;text-align:center}
-.topnav{display:flex;justify-content:center;align-items:center;gap:3px;flex:1;flex-wrap:wrap}
+.topnav{display:flex;justify-content:center;align-items:center;gap:4px;flex:1;flex-wrap:wrap}
 .topnav button{
-color:#31536a;background:transparent;padding:9px 10px;border-radius:9px;
-font-size:11px;font-weight:800;border:0;transition:.2s
+color:#31536a;background:transparent;padding:9px 10px;border-radius:11px;
+font-size:11px;font-weight:900;border:1px solid transparent;transition:.25s
 }
-.topnav button:hover,.topnav button.active{background:#d9f1fb;color:#075b7d;box-shadow:inset 0 0 0 1px #69c9e8}
+.topnav button:hover,.topnav button.active{
+background:linear-gradient(120deg,#e1f7ff,#fff);
+color:#075b7d;border-color:#69c9e8;box-shadow:0 4px 14px #4ba9ca22
+}
 .userbox{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #e2c47e;border-radius:12px;background:#fff}
 .userbox b{font-size:11px}.userbox small{display:block;color:#078a63;font-size:9px}
 .userbox span{font-size:22px}
@@ -63,77 +65,74 @@ font-size:11px;font-weight:800;border:0;transition:.2s
 /* چراغ‌های کریسمس */
 .christmasLights{height:13px;display:flex;justify-content:space-around;align-items:center;margin:0 12px 5px;position:relative}
 .christmasLights:before{content:"";position:absolute;top:3px;left:0;right:0;height:2px;background:#9ab7c5}
-.bulb{width:8px;height:11px;border-radius:50%;z-index:1;animation:bulbGlow 1.8s infinite alternate;box-shadow:0 0 9px currentColor}
+.bulb{width:8px;height:11px;border-radius:50%;z-index:1;animation:glow 1.8s infinite alternate;box-shadow:0 0 9px currentColor}
 .bulb:nth-child(4n+1){color:#ff394d;background:#ff394d}
-.bulb:nth-child(4n+2){color:#36e9a1;background:#36e9a1;animation-delay:.3s}
-.bulb:nth-child(4n+3){color:#4acfff;background:#4acfff;animation-delay:.6s}
-.bulb:nth-child(4n){color:#ffcf53;background:#ffcf53;animation-delay:.9s}
-@keyframes bulbGlow{to{opacity:.45;filter:brightness(.7)}}
+.bulb:nth-child(4n+2){color:#36e9a1;background:#36e9a1}
+.bulb:nth-child(4n+3){color:#4acfff;background:#4acfff}
+.bulb:nth-child(4n){color:#ffcf53;background:#ffcf53}
+@keyframes glow{to{opacity:.45}}
 
-/* بنر اصلی */
+/* بنر */
 .hero{
 margin:11px 0 13px;min-height:230px;border:1px solid #8fc9df;border-radius:22px;
-position:relative;overflow:hidden;background:
-radial-gradient(ellipse at 50% 115%,#a9e8f7,transparent 55%),
-radial-gradient(circle at 15% 20%,#fff,transparent 28%),
-linear-gradient(110deg,#e9f7ff,#ccecf8 48%,#f4fbff);
+position:relative;overflow:hidden;
+background:radial-gradient(ellipse at 50% 115%,#a9e8f7,transparent 55%),linear-gradient(110deg,#e9f7ff,#ccecf8 48%,#f4fbff);
 box-shadow:0 8px 28px #5aa9c522;display:flex;align-items:center;justify-content:center;
 text-align:center;padding:25px 18px
 }
-.hero:before{content:"✦ ❄ ✧ ❄ ✦ ❄ ✧";position:absolute;inset:12px auto auto 15px;color:#ffffffa0;letter-spacing:8px;font-size:19px;animation:twinkle 3s infinite alternate}
+.hero:before{content:"✦ ❄ ✧ ❄ ✦ ❄ ✧";position:absolute;top:12px;left:15px;color:#ffffffa0;letter-spacing:8px;font-size:19px}
 .hero:after{content:"🎄";position:absolute;right:5%;bottom:-27px;font-size:100px;opacity:.35}
 .heroContent{position:relative;z-index:2}
 .hero h1{font-size:clamp(32px,5vw,58px);margin:0;color:#164d69;text-shadow:0 2px #fff,0 0 18px #65cbe8;font-weight:1000}
 .hero h1 span{color:#c78b19}
 .hero p{margin:5px;color:#45677d;font-size:12px}
-.heroDecor{position:absolute;font-size:clamp(45px,6vw,65px);filter:drop-shadow(0 0 10px #fff)}
+.heroDecor{position:absolute;font-size:clamp(45px,6vw,65px)}
 .heroDecor.left{left:8%;top:24px}.heroDecor.right{right:8%;top:24px}
 .heroBadge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 15px;border:1px solid #e3c77f;border-radius:30px;background:#ffffffd9;color:#77500b;font-size:11px;font-weight:900}
-.pulse{width:8px;height:8px;border-radius:50%;background:#ffcf66;box-shadow:0 0 12px #ffcf66;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
-@keyframes twinkle{to{opacity:.4;transform:translateY(4px)}}
 .heroActions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
-.heroActions button{min-width:145px;padding:10px 16px;border-radius:10px;border:1px solid #ffffffa8;font-size:12px;font-weight:900;transition:.2s}
-.heroActions button:hover{transform:translateY(-3px);filter:brightness(1.05)}
+.heroActions button{min-width:145px;padding:10px 16px;border-radius:12px;border:1px solid #ffffffa8;font-size:12px;font-weight:900;transition:.2s}
+.heroActions button:hover{transform:translateY(-3px)}
 .heroShop{color:#fff;background:linear-gradient(110deg,#087d55,#12c887)}
 .heroContact{color:#075b7d;background:#ffffffd9;border-color:#8fc9df!important}
 
 /* چیدمان سه‌ستونه */
 .layout{
 display:grid;direction:ltr;
-grid-template-columns:230px minmax(0,1fr) 245px;
+grid-template-columns:235px minmax(0,1fr) 245px;
 gap:15px;align-items:start
 }
 .layout>*{direction:rtl;min-width:0}
 .layout>.menu{grid-column:1}
 .layout>main{grid-column:2}
 .layout>.rightPanel{grid-column:3}
-.panel{
-background:linear-gradient(150deg,#ffffffed,#edf7fddf);
-backdrop-filter:blur(14px);
-border:1px solid #b9d8e8;border-radius:18px;
-padding:14px;box-shadow:0 8px 25px #46657d19
-}
-.panelTitle{font-size:14px;font-weight:900;padding:2px 0 10px;border-bottom:1px solid #d6e5ee;margin-bottom:8px;color:#23465d}
+
+/* دکمه‌های منو */
 .menu button,.quickMenu button{
-width:100%;display:flex;justify-content:space-between;align-items:center;
-padding:11px;border:1px solid transparent;border-radius:11px;
-background:transparent;color:#38576b;text-align:right;font-size:12px;
-margin:4px 0;transition:.2s
+position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;
+gap:8px;padding:11px 13px;margin:6px 0;
+border:1px solid #c5e5f2;border-radius:14px;
+background:linear-gradient(135deg,#fff,#eaf7ff);
+color:#24516a;text-align:right;font-size:12px;font-weight:900;
+box-shadow:0 4px 12px #397e9c12;transition:all .25s ease
 }
-.menu button:hover,.menu button.active,.quickMenu button:hover,.quickMenu button.active{
-color:#075b7d;background:linear-gradient(90deg,#d9f3fc,#f1faff);
-border-color:#77c9e2;box-shadow:0 4px 12px #4ba9ca18
+.menu button:hover,.quickMenu button:hover{
+transform:translateY(-2px);border-color:#54c5e8;
+background:linear-gradient(120deg,#e1f7ff,#fff);
+box-shadow:0 7px 18px #42b9df35
 }
-.quickMenu button{background:#f6fbff;border-color:#e0edf4}
+.menu button.active,.quickMenu button.active{
+color:#fff;border-color:#55c9e8;
+background:linear-gradient(115deg,#075b7d,#12a8d0);
+box-shadow:0 6px 18px #087da855
+}
+.menu button.active span:last-child{color:#ffe19a;font-size:19px}
 .quickMenu button span:first-child{display:flex;align-items:center;gap:8px}
 .promo{margin-top:14px;padding:12px;border:1px solid #c6dce9;border-radius:12px;text-align:center;background:#f1f9fd}
-.promo .gift{font-size:38px;display:block;animation:gift 3s infinite}
+.promo .gift{font-size:38px;display:block}
 .promo b{font-size:12px}.promo p{font-size:10px;color:var(--muted);line-height:1.9}
-@keyframes gift{50%{transform:translateY(-4px) rotate(4deg)}}
-.promo button{width:100%;background:#087e54;color:white;border-radius:8px;padding:8px;font-size:11px;font-weight:900;border:0}
+.promo button{width:100%;background:#087e54;color:white;border-radius:10px;padding:9px;font-size:11px;font-weight:900;border:0}
 
-/* محتوای وسط */
+/* صفحات وسط */
 main{min-width:0}
 .section{display:none;animation:appear .24s ease}
 .section.active{display:block}
@@ -155,7 +154,7 @@ box-shadow:0 6px 18px #47677d16;color:#20384b;transition:.22s
 .card:hover{border-color:#3ba7c7;transform:translateY(-2px)}
 .card h3{font-size:14px;margin:6px 0}
 .card p{font-size:12px;color:#607487;line-height:1.9}
-.newsIcon{font-size:30px;display:inline-block;animation:gift 3s infinite}
+.newsIcon{font-size:30px;display:inline-block}
 .welcomeStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
 .welcomeStat{border:1px solid #c6dce9;border-radius:12px;padding:12px 8px;text-align:center;background:linear-gradient(145deg,#fff,#eaf6fc)}
 .welcomeStat strong{display:block;color:#087da8;font-size:19px}
@@ -167,37 +166,26 @@ box-shadow:0 6px 18px #47677d16;color:#20384b;transition:.22s
 /* رنک‌ها */
 .rankTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .rankTools input{max-width:260px;margin:0}
-.rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 5px 14px;align-items:stretch}
-.rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:9px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#fff,#f1f7fc 58%,#e6f0f7);box-shadow:inset 0 0 18px #fff,0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent);transition:.25s;animation:rankIn .4s both}
-.rank:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--c),inset 0 0 20px #ffffff15}
-.rank:before{content:"";position:absolute;inset:-70% -30%;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#ffffff38 50%,transparent 58%);transform:translateX(-100%) rotate(18deg);transition:.8s}
-.rank:hover:before{transform:translateX(100%) rotate(18deg)}
-.rank:after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent)}
-@keyframes rankIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.rankArt{height:158px;display:grid;place-items:center;position:relative;border-radius:11px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);border:1px solid color-mix(in srgb,var(--c) 65%,#fff);box-shadow:inset 0 0 20px #fff,0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}
-.rankArt:before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:8px;pointer-events:none}
-.rankArt:after{content:"✦  ✧  ✦";position:absolute;top:5px;left:0;right:0;color:#fff;font-size:11px;letter-spacing:12px;text-shadow:0 0 9px var(--c);pointer-events:none}
-.rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c));animation:medalFloat 4s ease-in-out infinite;position:relative;z-index:1}
-.rank:nth-child(even) .rankSprite{animation-delay:-2s}
-@keyframes medalFloat{50%{transform:translateY(-3px)}}
-.rank h3{font-size:13px;margin:8px 0;color:#1e3547;font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
+.rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 5px 14px}
+.rank{--c:#e4b54e;position:relative;overflow:hidden;min-width:0;padding:9px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#fff,#f1f7fc 58%,#e6f0f7);box-shadow:0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent);transition:.25s}
+.rank:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--c)}
+.rankArt{height:150px;display:grid;place-items:center;position:relative;border-radius:11px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);border:1px solid color-mix(in srgb,var(--c) 65%,#fff)}
+.rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c))}
+.rank h3{font-size:13px;margin:8px 0;color:#1e3547;font-weight:1000;overflow-wrap:anywhere}
 .price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#28475d}
 
-/* دکمه‌ها و فرم‌ها */
-.btn{padding:8px 12px;border-radius:9px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s;border:0}
+/* دکمه و فرم */
+.btn{padding:9px 13px;border-radius:11px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s;border:0}
 .btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
 .btn.secondary{background:#e5f5fc;color:#17627e;border:1px solid #9acddd;box-shadow:none}
 .btn.danger{background:#fff0f2;color:#b43b50;border:1px solid #e5a3ad;box-shadow:none}
 .btn.gold{background:linear-gradient(110deg,#8e5d16,#e9bd57);color:#211605}
-.rank .btn{border:1px solid var(--c);background:linear-gradient(180deg,var(--c),#17202c);color:white;box-shadow:0 0 12px var(--c);padding:9px 8px;font-size:11px;width:100%}
+.rank .btn{border:1px solid var(--c);background:linear-gradient(180deg,var(--c),#17202c);color:white;box-shadow:0 0 12px var(--c);padding:9px 8px;width:100%}
 input,textarea,select{width:100%;padding:11px 12px;border:1px solid #bfd4e2;border-radius:9px;margin:6px 0 12px;background:#fff;color:#20384b}
-input:focus,textarea:focus,select:focus{outline:2px solid #27c7ed;outline-offset:1px}
-input::placeholder,textarea::placeholder{color:#91a4b2}
 textarea{min-height:100px;resize:vertical}
 label{font-size:12px;font-weight:800;display:block}
 .formRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .member{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #d8e6ee;padding:10px 0;font-size:11px;color:#29485d}
-.member:last-child{border-bottom:0}
 .tag{font-size:9px;background:#e4f8ee;color:#16804f;padding:5px 8px;border-radius:20px;white-space:nowrap}
 .stat{padding:11px;background:#f0f7fb;border:1px solid #cbdde8;border-radius:11px;margin:8px 0;color:#28475d}
 .stat b{font-size:12px;display:block}.stat small{font-size:10px;color:#647b8d}
@@ -208,149 +196,116 @@ label{font-size:12px;font-weight:800;display:block}
 .badgeUnread{display:inline-block;background:#e94b60;color:#fff;border-radius:20px;padding:2px 7px;font-size:9px;margin-right:5px}
 footer{text-align:center;color:#708797;padding:22px;font-size:11px}
 
-/* دکمه‌های ثابت گوشه صفحه */
-.fixedTools{position:fixed;left:13px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:9px}
+/* دکمه‌های گوشه */
+.fixedTools{position:fixed;left:15px;bottom:18px;z-index:9999;display:flex;flex-direction:column;gap:11px}
 .fixedTool{
-width:48px;height:48px;border-radius:16px;border:1px solid #8fc9df;
-background:linear-gradient(145deg,#fff,#dff4ff);
-color:#075b7d;font-size:20px;box-shadow:0 5px 20px #075b7d30;
-display:grid;place-items:center;transition:.25s
+width:54px;height:54px;border-radius:18px;border:1px solid #a6d9eb;
+background:linear-gradient(145deg,#fff,#d9f3ff);color:#087da8;
+font-size:25px;font-weight:900;display:grid;place-items:center;
+box-shadow:0 7px 22px #087da833,inset 0 1px 5px white;transition:.3s
 }
-.fixedTool:hover{transform:translateY(-3px) rotate(-5deg);box-shadow:0 8px 25px #35b9df55}
+.fixedTool:hover{transform:translateY(-4px) rotate(-8deg)}
+.fixedTool.rotateButton{
+color:#fff;border:1px solid #f5d58a;
+background:linear-gradient(145deg,#e9bd57,#a96d13);
+box-shadow:0 6px 22px #d69a354d
+}
+.fixedTool.rotateButton:hover{transform:translateY(-4px) rotate(45deg)}
 .musicToggle{
 position:fixed;right:14px;bottom:14px;z-index:9999;
 border:1px solid #e3c77f;border-radius:30px;padding:11px 16px;
 background:linear-gradient(110deg,#075b7d,#129bc2);color:#fff;
 font-weight:900;font-size:12px;box-shadow:0 5px 20px #075b7d44
 }
-#santa{position:fixed;left:-180px;top:80px;z-index:60;width:120px;pointer-events:none;animation:santaFly 30s linear infinite;filter:drop-shadow(0 8px 10px #0008)}
-#santa svg{width:100%}
-@keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
 
-/* چرخش نمای سایت */
-body.rotatedView #app{
-position:relative;
-transform:rotate(90deg);
-transform-origin:center center;
-width:100vh;
-max-width:none;
-margin:0;
-left:calc((100vw - 100vh)/2);
-top:calc((100vh - 100vw)/2);
-}
+/* چرخش نمای صفحه */
 body.rotatedView{overflow:hidden}
-body.rotatedView .fixedTools,
-body.rotatedView .musicToggle{transform:rotate(-90deg)}
+body.rotatedView #app{
+position:relative;transform:rotate(90deg);transform-origin:center center;
+width:100vh;max-width:none;margin:0;
+left:calc((100vw - 100vh)/2);
+top:calc((100vh - 100vw)/2)
+}
+body.rotatedView .fixedTools,body.rotatedView .musicToggle{transform:rotate(-90deg)}
 body.rotatedView .fixedTools{left:8px;bottom:8px}
 body.rotatedView .musicToggle{right:8px;bottom:8px}
 
 /* لودینگ */
-#loadingScreen{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff,#eaf8ff 35%,transparent 70%),linear-gradient(145deg,#d9effb,#f7fcff 48%,#d8edf8);transition:opacity .75s,visibility .75s}
-#loadingScreen:before,#loadingScreen:after{content:"";position:absolute;width:min(80vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #9bd9ed55;box-shadow:0 0 35px #8bd8f555,inset 0 0 35px #8bd8f533;animation:orbit 12s linear infinite}
-#loadingScreen:after{width:min(60vw,440px);border-style:dashed;border-color:#e4bb5c66;animation:orbit 18s linear infinite reverse}
+#loadingScreen{
+position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
+flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#fff,#eaf8ff 35%,transparent 70%),linear-gradient(145deg,#d9effb,#f7fcff 48%,#d8edf8);
+transition:opacity .75s,visibility .75s
+}
 #loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loadingScene{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px}
 .loadingEmblem{position:relative;width:145px;height:145px;display:grid;place-items:center;margin-bottom:18px}
-.loadingRing{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#dca735;border-right-color:#71cde7;border-bottom-color:#dca73588;filter:drop-shadow(0 0 8px #78d7f6);animation:spin 3s linear infinite}
-.loadingCore{width:108px;height:108px;border-radius:30px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#fff,#e8f7ff 55%,#d7effa);border:2px solid #e5c16e;box-shadow:0 0 0 6px #ffffff9c,0 0 28px #71cde788,inset 0 0 18px #fff;transform:rotate(-4deg)}
-.loadingCore strong{font-size:36px;line-height:1;color:#075b7d;text-shadow:0 2px #fff,0 0 13px #70d7f2}
-.loadingCore small{font-size:9px;letter-spacing:4px;color:#b17b19;font-weight:1000;margin-top:6px}
-.loadingTitle{font-size:clamp(21px,5vw,29px);font-weight:1000;color:#174d69;margin:2px 0 4px}
-.loadingSubtitle{color:#668497;font-size:11px;font-weight:700}
-.loadingTrack{width:min(260px,65vw);height:7px;border-radius:20px;background:#c9e4f0;overflow:hidden;margin-top:22px;border:1px solid white}
-.loadingTrack i{display:block;width:38%;height:100%;border-radius:20px;background:linear-gradient(90deg,#159bc4,#e4b34e,#159bc4);animation:loadingMove 1.4s ease-in-out infinite alternate}
-.loadingFoot{margin-top:10px;color:#829cab;font-size:9px;letter-spacing:2px;font-weight:900}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes orbit{to{transform:rotate(360deg) scale(1.04)}}
-@keyframes loadingMove{from{transform:translateX(-15%)}to{transform:translateX(180%)}}
+.loadingRing{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#dca735;border-right-color:#71cde7;animation:spin 3s linear infinite}
+.loadingCore{width:108px;height:108px;border-radius:30px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#fff,#e8f7ff);border:2px solid #e5c16e;box-shadow:0 0 28px #71cde788}
+.loadingCore strong{font-size:36px;color:#075b7d}
+.loadingCore small{font-size:9px;letter-spacing:4px;color:#b17b19;font-weight:1000}
+.loadingTitle{font-size:25px;font-weight:1000;color:#174d69}
+.loadingSubtitle{color:#668497;font-size:11px}
+.loadingTrack{width:250px;height:7px;border-radius:20px;background:#c9e4f0;overflow:hidden;margin-top:22px}
+.loadingTrack i{display:block;width:38%;height:100%;background:linear-gradient(90deg,#159bc4,#e4b34e,#159bc4);animation:loadMove 1.4s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes loadMove{from{transform:translateX(-15%)}to{transform:translateX(180%)}}
 #sectionTransition{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4faffef;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.18s}
 #sectionTransition.show{opacity:1;visibility:visible}
-#sectionTransition .loadingLogo{font-size:clamp(42px,10vw,68px);font-weight:1000;color:#087da8}
+#sectionTransition .loadingLogo{font-size:60px;font-weight:1000;color:#087da8}
 #sectionTransition .loadingLogo span{color:#d99b25}
-#sectionTransition .loadingSub{font-size:11px;letter-spacing:5px;color:#56758a;font-weight:900}
-#sectionTransition .loadingTrack{width:150px;margin-top:0}
 
-/* دسکتاپ */
+/* بابانوئل */
+#santa{position:fixed;left:-180px;top:80px;z-index:60;width:100px;pointer-events:none;animation:santaFly 30s linear infinite;filter:drop-shadow(0 8px 10px #0003)}
+#santa svg{width:100%}
+@keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
+
+/* واکنش‌گرایی */
 @media(min-width:1400px){
-#app{padding:18px}
-.layout{grid-template-columns:250px minmax(0,1fr) 270px;gap:17px}
-.rankGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.rankArt{height:175px}.hero{min-height:260px}.panel{padding:16px}
+.layout{grid-template-columns:260px minmax(0,1fr) 280px}
+.rankGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rankArt{height:175px}
 }
-/* تبلت */
 @media(max-width:1100px) and (min-width:701px){
-#app{padding:7px}
 .layout{grid-template-columns:165px minmax(0,1fr) 180px;gap:8px}
-.panel{padding:8px}
-.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.rank{padding:6px}.rankArt{height:130px}.rank h3{font-size:11px}
-.price{font-size:9px}.topbar{gap:5px;padding:6px}
-.brand{min-width:110px}.brandText{font-size:19px}
+.panel{padding:8px}.rankArt{height:125px}
 .topnav button{font-size:9px;padding:7px 5px}
+.brandText{font-size:19px}
 }
-/* موبایل افقی */
-@media(max-width:700px) and (orientation:landscape){
-#app{padding:6px}
-.layout{grid-template-columns:140px minmax(0,1fr) 155px;gap:7px}
-.panel{padding:8px}
-.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rank{padding:5px}.rankArt{height:105px}.rank h3{font-size:10px}
-.price{font-size:9px}.topbar{padding:6px}.brand{min-width:100px}
-.brandText{font-size:18px}.topnav button{font-size:9px;padding:7px 5px}
-.hero{min-height:140px;padding:12px}.hero h1{font-size:27px}
-}
-/* موبایل عمودی: منوها دو طرف محتوا */
 @media(max-width:700px) and (orientation:portrait){
 #app{padding:7px}
 .topbar{flex-wrap:wrap;padding:8px}
-.brand{min-width:0}.brandText{font-size:21px}.userbox{margin-right:auto}
+.brandText{font-size:21px}.userbox{margin-right:auto}
 .topnav{display:none}
 .hero{min-height:190px;padding:20px 10px}
-.hero h1{font-size:clamp(29px,9vw,43px)}.hero p{font-size:10px}
+.hero h1{font-size:clamp(29px,9vw,43px)}
 .heroDecor{font-size:37px;top:10px!important}
-.heroDecor.left{left:3%}.heroDecor.right{right:3%}
-.hero:after{font-size:70px}
-.heroActions button{min-width:125px;padding:9px 10px}
 .layout{
 grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-grid-template-areas:"menu right" "content content";
-gap:9px
+grid-template-areas:"menu right" "content content";gap:9px
 }
 .layout>.menu{grid-area:menu;grid-column:auto}
-.layout>main{grid-area:content;grid-column:auto}
+.layout>main{grid-area:content;grid-column:1/-1}
 .layout>.rightPanel{grid-area:right;grid-column:auto}
 .menu,.rightPanel{padding:8px}
-.menu button,.quickMenu button{font-size:10px;text-align:center;justify-content:center;padding:9px 3px}
-.menu .panelTitle,.promo{grid-column:1/-1}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.rightPanel .panelTitle{font-size:11px}
+.menu .panelTitle,.promo{grid-column:1/-1}
+.menu button,.quickMenu button{font-size:10px;text-align:center;justify-content:center;padding:9px 3px}
 .rightPanel .member{font-size:9px;gap:3px}
 .rightPanel .tag{font-size:8px;padding:3px 5px}
-.rightPanel .stat{padding:7px}
-.rightPanel .stat b{font-size:10px}
-.rightPanel .stat small{font-size:8px}
 .cards{grid-template-columns:1fr}
-.welcomeStrip{gap:6px}
+.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px 2px}
+.rank{padding:4px;border-radius:10px}
+.rankArt{height:95px}.rank h3{font-size:9px}
+.price{font-size:8px}.rank .btn{font-size:9px;padding:7px 3px}
 .welcomeStat{padding:10px 4px}
 .welcomeStat strong{font-size:16px}
 .welcomeStat span{font-size:9px}
-.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px 2px 12px}
-.rank{padding:4px;border-radius:10px}
-.rankArt{height:95px}
-.rank h3{font-size:9px;margin:6px 0}
-.price{font-size:8px;margin:5px 0}
-.rank .btn{font-size:9px;padding:7px 3px}
-#santa{width:75px;top:45px}
 .musicToggle{right:9px;bottom:9px;padding:9px 12px;font-size:10px}
-.fixedTools{left:9px;bottom:58px;gap:6px}
-.fixedTool{width:40px;height:40px;border-radius:13px;font-size:17px}
-.loadingEmblem{width:125px;height:125px}
-.loadingCore{width:94px;height:94px}
-.loadingCore strong{font-size:31px}
-.loadingTitle{font-size:22px}
+.fixedTools{left:9px;bottom:58px;gap:7px}
+.fixedTool{width:45px;height:45px;border-radius:14px;font-size:20px}
 .formRow{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+*,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -359,36 +314,26 @@ gap:9px
 <audio id="snowmanMusic" preload="none">
 <source src="./Jimin-Snowman%20-musicdel.ir%20128.mp3" type="audio/mpeg">
 </audio>
+
 <button id="musicToggle" class="musicToggle" type="button" onclick="toggleSnowmanMusic()">▶ پخش آهنگ کریسمس</button>
 
 <div class="fixedTools">
-<button class="fixedTool" type="button" onclick="rotateView()" title="چرخاندن صفحه">⟳</button>
-<button class="fixedTool" type="button" onclick="showPage('home')" title="صفحه اصلی">⌂</button>
+<button class="fixedTool rotateButton" type="button" onclick="rotateView()" title="چرخاندن صفحه" aria-label="چرخاندن صفحه">⟳</button>
+<button class="fixedTool" type="button" onclick="showPage('home')" title="صفحه اصلی" aria-label="صفحه اصلی">⌂</button>
 </div>
 
-<div id="loadingScreen" aria-label="در حال بارگذاری SMG">
-<div class="loadingScene">
-<div class="loadingEmblem">
-<div class="loadingRing"></div>
-<div class="loadingCore"><strong>SMG</strong><small>NETWORK</small></div>
-</div>
+<div id="loadingScreen">
+<div class="loadingEmblem"><div class="loadingRing"></div><div class="loadingCore"><strong>SMG</strong><small>NETWORK</small></div></div>
 <div class="loadingTitle">به دنیای SMG خوش آمدید</div>
 <div class="loadingSubtitle">در حال آماده‌سازی دنیای SMG...</div>
 <div class="loadingTrack"><i></i></div>
-<div class="loadingFoot">PLAY • SHOP • ENJOY</div>
-</div>
 </div>
 
-<div id="sectionTransition" aria-hidden="true">
-<div class="loadingLogo">SMG<span>.</span></div>
-<div class="loadingSub">LOADING SECTION</div>
-<div class="loadingTrack"><i></i></div>
-</div>
-
+<div id="sectionTransition"><div class="loadingLogo">SMG<span>.</span></div><div class="loadingTrack"><i></i></div></div>
 <div id="snow"></div>
 <div id="app">
 
-<div class="christmasLights" aria-hidden="true">
+<div class="christmasLights">
 <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
 <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
 <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
@@ -398,19 +343,15 @@ gap:9px
 <header class="topbar">
 <div class="brand"><div class="brandIcon">👑</div><div class="brandText">SMG<small>NETWORK</small></div></div>
 <nav class="topnav">
-<button class="active" data-page="home" onclick="showPage('home',this)">⌂ صفحه اصلی</button>
-<button data-page="shop" onclick="showPage('shop',this)">♜ فروشگاه</button>
-<button data-page="team" onclick="showPage('team',this)">♟ تیم مدیریت</button>
-<button data-page="ticket" onclick="showPage('ticket',this)">♧ تیکت</button>
-<button data-page="news" onclick="showPage('news',this)">📢 اخبار</button>
-<button data-page="rules" onclick="showPage('rules',this)">⚖ قوانین</button>
-<button data-page="contact" onclick="showPage('contact',this)">✉ تماس</button>
+<button class="active" data-page="home" onclick="showPage('home')">⌂ صفحه اصلی</button>
+<button data-page="shop" onclick="showPage('shop')">♜ فروشگاه</button>
+<button data-page="team" onclick="showPage('team')">♟ تیم مدیریت</button>
+<button data-page="ticket" onclick="showPage('ticket')">♧ تیکت</button>
+<button data-page="news" onclick="showPage('news')">📢 اخبار</button>
+<button data-page="rules" onclick="showPage('rules')">⚖ قوانین</button>
+<button data-page="contact" onclick="showPage('contact')">✉ تماس</button>
 </nav>
-<div class="userbox">
-<span>👤</span>
-<div><b id="headerUser">مهمان</b><small id="headerStatus">وارد نشده</small></div>
-<button onclick="showPage('account')">حساب</button>
-</div>
+<div class="userbox"><span>👤</span><div><b id="headerUser">مهمان</b><small id="headerStatus">وارد نشده</small></div><button onclick="showPage('account')">حساب</button></div>
 </header>
 
 <div class="hero">
@@ -418,7 +359,7 @@ gap:9px
 <div class="heroContent">
 <h1>SMG <span>NETWORK</span></h1>
 <p>❄ MERRY CHRISTMAS • PLAY • SHOP • ENJOY ❄</p>
-<div class="heroBadge"><span class="pulse"></span> به شبکه SMG خوش آمدید!</div>
+<div class="heroBadge">❄ به شبکه SMG خوش آمدید!</div>
 <div class="heroActions">
 <button class="heroShop" onclick="showPage('shop')">🏆 مشاهده فروشگاه</button>
 <button class="heroContact" onclick="showPage('contact')">✉ تماس با پشتیبانی</button>
@@ -431,16 +372,16 @@ gap:9px
 
 <aside class="panel menu">
 <div class="panelTitle">☰ منوی اصلی</div>
-<button class="active" data-page="home" onclick="showPage('home',this)"><span>🏠 صفحه اصلی</span><span>›</span></button>
-<button data-page="shop" onclick="showPage('shop',this)"><span>🏆 فروشگاه</span><span>›</span></button>
-<button data-page="team" onclick="showPage('team',this)"><span>👥 تیم مدیریت</span><span>›</span></button>
-<button data-page="ticket" onclick="showPage('ticket',this)"><span>🎫 تیکت</span><span>›</span></button>
-<button data-page="news" onclick="showPage('news',this)"><span>📢 اخبار</span><span>›</span></button>
-<button data-page="notifications" onclick="showPage('notifications',this)"><span>🔔 اعلان‌ها <span id="noticeCount"></span></span><span>›</span></button>
-<button data-page="account" onclick="showPage('account',this)"><span>👤 حساب کاربری</span><span>›</span></button>
-<button data-page="rules" onclick="showPage('rules',this)"><span>🛡 قوانین</span><span>›</span></button>
-<button data-page="contact" onclick="showPage('contact',this)"><span>✉ تماس با ما</span><span>›</span></button>
-<button data-page="owner" onclick="showPage('owner',this)"><span>🔐 پنل OWNER</span><span>›</span></button>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠 صفحه اصلی</span><span>›</span></button>
+<button data-page="shop" onclick="showPage('shop')"><span>🏆 فروشگاه</span><span>›</span></button>
+<button data-page="team" onclick="showPage('team')"><span>👥 تیم مدیریت</span><span>›</span></button>
+<button data-page="ticket" onclick="showPage('ticket')"><span>🎫 تیکت</span><span>›</span></button>
+<button data-page="news" onclick="showPage('news')"><span>📢 اخبار</span><span>›</span></button>
+<button data-page="notifications" onclick="showPage('notifications')"><span>🔔 اعلان‌ها <span id="noticeCount"></span></span><span>›</span></button>
+<button data-page="account" onclick="showPage('account')"><span>👤 حساب کاربری</span><span>›</span></button>
+<button data-page="rules" onclick="showPage('rules')"><span>🛡 قوانین</span><span>›</span></button>
+<button data-page="contact" onclick="showPage('contact')"><span>✉ تماس با ما</span><span>›</span></button>
+<button data-page="owner" onclick="showPage('owner')"><span>🔐 پنل OWNER</span><span>›</span></button>
 <div class="promo"><span class="gift">🎁</span><b>سرور ماینکرفت SMG</b><p>با بهترین امکانات و پشتیبانی در کنار شما هستیم!</p><button onclick="showPage('shop')">مشاهده فروشگاه</button></div>
 </aside>
 
@@ -452,7 +393,7 @@ gap:9px
 <div class="card"><span class="newsIcon">🏆</span><h3>فروشگاه رنک‌ها</h3><p>۱۵ رنک ویژه با طراحی اختصاصی و قیمت‌های مختلف.</p><button class="btn secondary" onclick="showPage('shop')">مشاهده رنک‌ها</button></div>
 <div class="card"><span class="newsIcon">👥</span><h3>تیم مدیریت</h3><p>اعضای تیم مدیریت شبکه SMG را مشاهده کنید.</p><button class="btn secondary" onclick="showPage('team')">مشاهده تیم</button></div>
 <div class="card"><span class="newsIcon">🎫</span><h3>پشتیبانی و تیکت</h3><p>درخواست پشتیبانی خود را در سایت ثبت کنید.</p><button class="btn secondary" onclick="showPage('ticket')">ثبت تیکت</button></div>
-<div class="card"><span class="newsIcon">🎄</span><h3>جشن کریسمس</h3><p>فضای زمستانی و جشن کریسمس در شبکه SMG.</p><span class="muted">Merry Christmas!</span></div>
+<div class="card"><span class="newsIcon">🎄</span><h3>جشن کریسمس</h3><p>فضای زمستانی و جشن کریسمس در شبکه SMG.</p></div>
 </div>
 <div class="welcomeStrip">
 <div class="welcomeStat"><strong>15</strong><span>رنک ویژه</span></div>
@@ -466,7 +407,7 @@ gap:9px
 <section id="shop" class="section">
 <div class="sectionHead"><h2>🏆 فروشگاه رنک‌ها</h2><span class="muted">۱۵ رنک ویژه</span></div>
 <p class="muted">رنک موردنظر خود را انتخاب کنید. قیمت‌ها به تومان هستند.</p>
-<div class="rankTools"><input id="rankSearch" placeholder="🔎 جست‌وجوی رنک..." oninput="renderRanks()"><span class="muted">برای خرید، روی دکمه خرید بزنید.</span></div>
+<div class="rankTools"><input id="rankSearch" placeholder="🔎 جست‌وجوی رنک..." oninput="renderRanks()"><span class="muted">برای خرید روی دکمه خرید بزنید.</span></div>
 <div id="rankGrid" class="rankGrid"></div>
 </section>
 
@@ -476,7 +417,7 @@ gap:9px
 </section>
 
 <section id="ticket" class="section">
-<div class="sectionHead"><h2>🎫 ثبت تیکت پشتیبانی</h2><span class="muted">درخواست شما</span></div>
+<div class="sectionHead"><h2>🎫 ثبت تیکت پشتیبانی</h2></div>
 <div class="card">
 <div id="ticketLoginHint" class="notice">برای ثبت تیکت ابتدا وارد حساب کاربری شوید.</div>
 <form id="ticketForm" onsubmit="submitTicket(event)">
@@ -487,7 +428,7 @@ gap:9px
 <button class="btn" type="submit">📨 ثبت تیکت</button>
 </form>
 <div id="myTickets"></div>
-<div class="notice">توجه: تیکت‌های این نسخه فقط در همین مرورگر ذخیره می‌شوند و هنوز برای مدیریت از دستگاه‌های دیگر قابل مشاهده نیستند.</div>
+<div class="notice">تیکت‌های این نسخه فقط در همین مرورگر ذخیره می‌شوند و هنوز برای مدیریت از دستگاه‌های دیگر قابل مشاهده نیستند.</div>
 </div>
 </section>
 
@@ -502,22 +443,22 @@ gap:9px
 </section>
 
 <section id="account" class="section">
-<div class="sectionHead"><h2>👤 حساب کاربری و پروفایل</h2><span class="muted">حساب بازیکن</span></div>
+<div class="sectionHead"><h2>👤 حساب کاربری و پروفایل</h2></div>
 <div id="accountLoggedOut" class="cards">
 <div class="card">
 <h3>🔐 ورود به حساب</h3>
 <form onsubmit="loginUser(event)">
-<label>نام کاربری</label><input id="loginName" required autocomplete="username" placeholder="نام کاربری">
-<label>رمز عبور</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور">
+<label>نام کاربری</label><input id="loginName" required autocomplete="username">
+<label>رمز عبور</label><input id="loginPassword" type="password" required autocomplete="current-password">
 <button class="btn" type="submit">ورود</button>
 </form>
 </div>
 <div class="card">
 <h3>✨ ساخت حساب جدید</h3>
 <form onsubmit="registerUser(event)">
-<label>نام کاربری</label><input id="registerName" required minlength="3" maxlength="20" autocomplete="username" placeholder="حداقل ۳ کاراکتر">
-<label>رمز عبور</label><input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="حداقل ۶ کاراکتر">
-<label>تکرار رمز عبور</label><input id="registerPassword2" type="password" required minlength="6" autocomplete="new-password" placeholder="تکرار رمز">
+<label>نام کاربری</label><input id="registerName" required minlength="3" maxlength="20" autocomplete="username">
+<label>رمز عبور</label><input id="registerPassword" type="password" required minlength="6" autocomplete="new-password">
+<label>تکرار رمز عبور</label><input id="registerPassword2" type="password" required minlength="6" autocomplete="new-password">
 <button class="btn" type="submit">ثبت‌نام</button>
 </form>
 </div>
@@ -531,7 +472,7 @@ gap:9px
 <div class="welcomeStat"><strong id="profileTickets">0</strong><span>تیکت ثبت‌شده</span></div>
 </div>
 <p class="muted" id="profileDate"></p>
-<label for="profileRankInput">درخواست تغییر نام نمایشی رنک</label>
+<label for="profileRankInput">نام نمایشی رنک</label>
 <input id="profileRankInput" maxlength="30" placeholder="مثلاً VIP">
 <button class="btn secondary" onclick="saveProfile()">ذخیره پروفایل</button>
 </div>
@@ -554,7 +495,7 @@ gap:9px
 
 <section id="contact" class="section">
 <div class="sectionHead"><h2>✉ تماس با ما</h2></div>
-<div class="card" style="text-align:center;padding:clamp(20px,5vw,38px)">
+<div class="card" style="text-align:center;padding:30px">
 <div style="font-size:52px">📱</div>
 <h3 style="font-size:20px;color:#087da8">ارتباط با مدیریت SMG</h3>
 <p style="font-size:14px;line-height:2;color:#607487">برای ارتباط مستقیم با مدیریت، پشتیبانی و پیگیری درخواست‌ها از طریق روبیکا پیام بدهید.</p>
@@ -568,7 +509,7 @@ gap:9px
 </section>
 
 <section id="owner" class="section">
-<div class="sectionHead"><h2>🔐 پنل OWNER</h2><span class="muted">مدیریت سایت</span></div>
+<div class="sectionHead"><h2>🔐 پنل OWNER</h2></div>
 <div class="card" id="ownerLogin">
 <label for="ownerPassword">رمز ورود OWNER</label>
 <input id="ownerPassword" type="password" placeholder="رمز ورود">
@@ -583,34 +524,33 @@ gap:9px
 </div>
 <div class="card" style="margin-top:12px">
 <h3>📢 انتشار خبر جدید</h3>
-<label for="newsTitle">عنوان خبر</label><input id="newsTitle" maxlength="90" placeholder="عنوان اطلاعیه">
-<label for="newsBody">متن خبر</label><textarea id="newsBody" maxlength="1500" placeholder="متن اطلاعیه را بنویسید..."></textarea>
-<button class="btn" onclick="addNews()">انتشار اطلاعیه</button>
-<div id="ownerNews"></div>
+<label for="newsTitle">عنوان خبر</label><input id="newsTitle" maxlength="90">
+<label for="newsBody">متن خبر</label><textarea id="newsBody" maxlength="1500"></textarea>
+<button class="btn" onclick="addNews()">انتشار اطلاعیه</button><div id="ownerNews"></div>
 </div>
 <div class="card" style="margin-top:12px">
 <div class="sectionHead"><h3>🎫 مدیریت تیکت‌ها</h3><button class="btn secondary" onclick="exportTickets()">خروجی JSON</button></div>
 <div id="ownerTickets"></div>
 </div>
 <div class="card" style="margin-top:12px">
-<h3>👤 کاربران ثبت‌نام‌شده در این مرورگر</h3>
-<div id="ownerUsers"></div>
+<h3>👤 کاربران ثبت‌نام‌شده</h3><div id="ownerUsers"></div>
 </div>
 </div>
-<div class="notice">امنیت: این پنل فقط برای نمایش و مدیریت آزمایشی در مرورگر است. رمز OWNER داخل کد سایت قرار دارد؛ بنابراین این نسخه برای مدیریت امن اطلاعات واقعی مناسب نیست.</div>
+<div class="notice">این پنل برای مدیریت آزمایشی در مرورگر است. برای مدیریت امن اطلاعات واقعی، اتصال سمت سرور لازم است.</div>
 </section>
+
 </main>
 
 <aside class="panel rightPanel">
 <div class="panelTitle">⚡ دسترسی سریع</div>
 <div class="quickMenu">
-<button data-page="shop" onclick="showPage('shop',this)"><span>🏆 فروشگاه رنک‌ها</span><span>‹</span></button>
-<button data-page="team" onclick="showPage('team',this)"><span>👥 اعضای مدیریت</span><span>‹</span></button>
-<button data-page="ticket" onclick="showPage('ticket',this)"><span>🎫 ثبت تیکت</span><span>‹</span></button>
-<button data-page="news" onclick="showPage('news',this)"><span>📢 اخبار و رویدادها</span><span>‹</span></button>
-<button data-page="notifications" onclick="showPage('notifications',this)"><span>🔔 اعلان‌ها</span><span>‹</span></button>
-<button data-page="account" onclick="showPage('account',this)"><span>👤 حساب کاربری</span><span>‹</span></button>
-<button data-page="contact" onclick="showPage('contact',this)"><span>✉ ارتباط با ما</span><span>‹</span></button>
+<button data-page="shop" onclick="showPage('shop')"><span>🏆 فروشگاه رنک‌ها</span><span>‹</span></button>
+<button data-page="team" onclick="showPage('team')"><span>👥 اعضای مدیریت</span><span>‹</span></button>
+<button data-page="ticket" onclick="showPage('ticket')"><span>🎫 ثبت تیکت</span><span>‹</span></button>
+<button data-page="news" onclick="showPage('news')"><span>📢 اخبار و رویدادها</span><span>‹</span></button>
+<button data-page="notifications" onclick="showPage('notifications')"><span>🔔 اعلان‌ها</span><span>‹</span></button>
+<button data-page="account" onclick="showPage('account')"><span>👤 حساب کاربری</span><span>‹</span></button>
+<button data-page="contact" onclick="showPage('contact')"><span>✉ ارتباط با ما</span><span>‹</span></button>
 </div>
 <div class="panelTitle" style="margin-top:16px">👑 تیم مدیریت سرور</div>
 <div id="teamMini"></div>
@@ -620,8 +560,8 @@ gap:9px
 <div class="stat"><b>🎮 SMG NETWORK</b><small>آی‌پی سرور به‌زودی اعلام می‌شود</small></div>
 <div class="stat"><b>🎫 پشتیبانی</b><small>از طریق تیکت یا روبیکا</small></div>
 </aside>
-</div>
 
+</div>
 <footer>© SMG NETWORK — Minecraft Server — تمامی حقوق محفوظ است.</footer>
 </div>
 
@@ -635,7 +575,6 @@ gap:9px
 <path d="M43 40 Q63 3 109 26 L139 45 Q102 34 43 40Z" fill="#c92940" stroke="#8c1d2b" stroke-width="3"/>
 <path d="M109 26 Q138 12 146 40 Q149 56 127 58 Q112 51 109 26Z" fill="#c92940"/>
 <ellipse cx="132" cy="58" rx="14" ry="8" fill="#fff"/>
-<path d="M67 95 L65 112 M111 96 L114 112" stroke="#e9b94e" stroke-width="5"/>
 </svg>
 </div>
 
@@ -648,6 +587,7 @@ const STORAGE={
 team:"smgTeam_v2",tickets:"smgTickets_v2",users:"smgUsers_v2",
 news:"smgNews_v2",session:"smgSession_v2",notifications:"smgNotifications_v2"
 };
+
 const ranks=[
 ["GOLD",50000,"#e8ad35"],["EMERALD",95000,"#16d77c"],
 ["DIAMOND",150000,"#36baff"],["AIR",170000,"#a8e8ff"],
@@ -658,6 +598,7 @@ const ranks=[
 ["GOD",1260000,"#f4cf67"],["SPAWNSER",3560000,"#24d89b"],
 ["HERO BRAIN",5000000,"#d34cff"]
 ];
+
 const defaultTeam=[
 ["P_A_R_S_A","OWNER"],["SAM88888SMG","CO_OWNER"],
 ["QQQQPPPP","JR OWNER"],["ARAZ","MANEGER"],
@@ -690,17 +631,20 @@ let notifications=readStore(STORAGE.notifications,{});
 let currentUser=readStore(STORAGE.session,null);
 let ownerLoggedIn=false;
 
-/* چرخاندن ظاهر سایت */
+/* چرخش صفحه */
 let rotatedView=false;
 function rotateView(){
 rotatedView=!rotatedView;
 document.body.classList.toggle("rotatedView",rotatedView);
-const btn=document.querySelector(".fixedTools .fixedTool");
-if(btn)btn.textContent=rotatedView?"↶":"⟳";
+const btn=document.querySelector(".rotateButton");
+if(btn){
+btn.textContent=rotatedView?"↶":"⟳";
+btn.title=rotatedView?"بازگشت به حالت عادی":"چرخاندن صفحه";
+}
 }
 
-/* بازکردن صفحات در وسط */
-function showPage(id,btn){
+/* نمایش صفحات در مرکز */
+function showPage(id){
 const el=document.getElementById(id);
 if(!el)return;
 const overlay=document.getElementById("sectionTransition");
@@ -715,6 +659,7 @@ if(id==="account")renderAccount();
 if(id==="ticket")renderMyTickets();
 if(id==="notifications")renderNotifications();
 if(id==="owner"&&ownerLoggedIn)renderOwner();
+window.scrollTo({top:0,behavior:"smooth"});
 window.sectionTimer=setTimeout(()=>overlay.classList.remove("show"),180);
 },180);
 }
@@ -753,7 +698,7 @@ function copyRubikaId(){
 copyText(RUBIKA_ID).then(()=>{const el=document.getElementById("contactCopyResult");if(el)el.textContent="آیدی روبیکا کپی شد ✓"});
 }
 
-/* حساب آزمایشی */
+/* حساب کاربری آزمایشی */
 async function hashPassword(value){
 if(window.crypto&&crypto.subtle){
 const bytes=new TextEncoder().encode(value);
@@ -840,7 +785,7 @@ const user=getCurrentUser();if(!user){alert("ابتدا وارد حساب شوی
 saveStore(STORAGE.notifications,notifications);renderNotifications();renderNoticeCount();
 }
 
-/* تیکت‌ها */
+/* تیکت */
 function submitTicket(e){
 e.preventDefault();
 const user=getCurrentUser();if(!user){alert("برای ثبت تیکت ابتدا وارد حساب کاربری شوید.");showPage("account");return}
@@ -943,8 +888,7 @@ ${t.reply?`<div class="ticketReply">پاسخ فعلی: ${safe(t.reply)}</div>`:"
 <button class="btn secondary" onclick="replyTicket(${t.id})">پاسخ</button>
 <button class="btn gold" onclick="closeTicket(${t.id})">بستن تیکت</button>
 <button class="btn danger" onclick="deleteTicket(${t.id})">حذف</button>
-</div>
-</div>`).join(""):"<p class='muted'>تیکتی ثبت نشده است.</p>";
+</div></div>`).join(""):"<p class='muted'>تیکتی ثبت نشده است.</p>";
 document.getElementById("ownerUsers").innerHTML=users.length?users.map(u=>`<div class="member"><span>${safe(u.name)} — ${safe(u.rank||"PLAYER")}</span><small>${safe(u.joined||"")}</small></div>`).join(""):"<p class='muted'>کاربری ثبت‌نام نکرده است.</p>";
 }
 function exportTickets(){
@@ -961,8 +905,10 @@ const mobile=window.matchMedia("(max-width:700px)").matches;
 const count=mobile?14:26;
 for(let i=0;i<count;i++){
 const f=document.createElement("span");f.className="flake";f.textContent=["❄","✦","·","❅"][i%4];
-f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*12)+"px";
-f.style.animationDuration=(13+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*25)+"s";box.appendChild(f);
+f.style.position="absolute";f.style.top="-30px";f.style.left=Math.random()*100+"%";
+f.style.color="white";f.style.fontSize=(8+Math.random()*12)+"px";
+f.style.animation="fall "+(13+Math.random()*12)+"s linear "+(-Math.random()*25)+"s infinite";
+box.appendChild(f);
 }
 }
 
@@ -974,23 +920,29 @@ async function startSnowmanMusic(){
 try{snowmanMusic.volume=.20;snowmanMusic.loop=true;await snowmanMusic.play();updateMusicButton()}
 catch(e){updateMusicButton()}
 }
-function toggleSnowmanMusic(){if(snowmanMusic.paused)startSnowmanMusic();else{snowmanMusic.pause();updateMusicButton()}}
+function toggleSnowmanMusic(){
+if(snowmanMusic.paused)startSnowmanMusic();
+else{snowmanMusic.pause();updateMusicButton()}
+}
 snowmanMusic.volume=.20;snowmanMusic.loop=true;
 snowmanMusic.addEventListener("play",updateMusicButton);
 snowmanMusic.addEventListener("pause",updateMusicButton);
 document.addEventListener("pointerdown",function(e){
 if(e.target.closest&&e.target.closest("#musicToggle"))return;
-if(snowmanMusic.paused)startSnowmanMusic()
+if(snowmanMusic.paused)startSnowmanMusic();
 },{once:true});
 
-/* اجرای اولیه */
+/* شروع سایت */
 renderRanks();
 renderTeam();
 renderNews();
 makeSnow();
 updateHeader();
 renderAccount();
-window.addEventListener("load",()=>setTimeout(()=>document.getElementById("loadingScreen").classList.add("hide"),850));
+renderMyTickets();
+window.addEventListener("load",()=>{
+setTimeout(()=>document.getElementById("loadingScreen").classList.add("hide"),850);
+});
 setTimeout(()=>document.getElementById("loadingScreen").classList.add("hide"),3500);
 </script>
 </body>
