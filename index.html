@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -639,8 +638,7 @@ grid-template-areas:"menu right" "content content";gap:9px
 
   <div class="card">
     <h3>👑 تیم مدیریت</h3>
-    <div id="teamMini">
-      <p>P_A_R_S_A — OWNER</p>
+    <div id="teamMini">      <p>P_A_R_S_A — OWNER</p>
       <p>SAM88888SMG — CO_OWNER</p>
       <p>QQQQPPPP — JR OWNER</p>
     </div>
@@ -1250,5 +1248,32 @@ if (document.readyState !== "loading") {
 }
 </script>
 
+<!-- SMG_LOADING_FAILSAFE_V2 -->
+<script>
+(function () {
+  var finished = false;
+  function finishLoading() {
+    if (finished) return;
+    finished = true;
+    var screen = document.getElementById("loadingScreen");
+    if (!screen) return;
+    screen.classList.add("hide");
+    screen.style.opacity = "0";
+    screen.style.visibility = "hidden";
+    screen.style.pointerEvents = "none";
+    window.setTimeout(function () {
+      if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
+    }, 900);
+  }
+  if (document.readyState === "complete") {
+    window.setTimeout(finishLoading, 250);
+  } else {
+    window.addEventListener("load", function () {
+      window.setTimeout(finishLoading, 250);
+    }, { once: true });
+  }
+  window.setTimeout(finishLoading, 5000);
+})();
+</script>
 </body>
 </html>
