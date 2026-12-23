@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#f4f8fc">
 <title>SMG NETWORK</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -122,9 +123,67 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 .rank .btn{font-size:9px;padding:7px 3px}.topnav{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ===== SMG LIGHT DAY THEME ===== */
+:root{--bg:#f4f8fc;--panel:#ffffff;--line:#cbdce9;--cyan:#168db5;--gold:#d79a20;--muted:#607487}
+body{background:#f4f8fc!important;color:#172b3d!important;background-image:radial-gradient(ellipse at 50% 0%,#dceefa 0,transparent 58%),linear-gradient(130deg,#f8fbff,#edf5fb 55%,#f8fbff)!important}
+.topbar{background:linear-gradient(100deg,#fff,#eaf5fc,#fff)!important;border-color:#a9cddd;box-shadow:0 5px 22px #547b9620}
+.brandText{color:#174c69;text-shadow:0 0 10px #7edcff55}
+.topnav button{color:#31536a}.topnav button:hover,.topnav button.active{background:#d9f1fb;color:#075b7d;box-shadow:inset 0 0 0 1px #69c9e8}
+.userbox{background:#fff;border-color:#e2c47e;color:#253b4c}
+.hero{background:radial-gradient(ellipse at 50% 115%,#a9e8f7 0,transparent 55%),linear-gradient(110deg,#e9f7ff,#ccecf8 48%,#f4fbff);border-color:#8fc9df;box-shadow:0 6px 25px #5aa9c522}
+.hero h1{color:#164d69;text-shadow:0 2px #fff,0 0 18px #65cbe8}.hero h1 span{color:#c78b19}.hero p{color:#45677d}
+.heroBadge{background:#ffffffd9;color:#77500b;border-color:#e3c77f}
+.layout .panel,.panel{background:linear-gradient(150deg,#fff,#f0f7fc)!important;border-color:#c5dbe8;box-shadow:0 7px 22px #46657d16}
+.panelTitle{color:#23465d;border-color:#d6e5ee}
+.menu button{color:#38576b}.menu button:hover,.menu button.active{color:#075b7d;background:linear-gradient(90deg,#e1f5fc,#f1faff);border-color:#77c9e2}
+.promo{background:#f1f9fd;border-color:#c6dce9}.promo p{color:#607487}
+.sectionHead{background:linear-gradient(100deg,#f0f8fc,#e2f2fa);border-color:#c1dce9;color:#23465d}
+.card{background:linear-gradient(145deg,#fff,#f1f7fb);border-color:#c9dce8;box-shadow:0 6px 18px #47677d16;color:#20384b}
+.card p,.muted{color:#607487}
+.rank{background:linear-gradient(150deg,#fff 0%,#f1f7fc 58%,#e6f0f7 100%);box-shadow:inset 0 0 18px #ffffff,0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent)}
+.rankArt{background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);box-shadow:inset 0 0 20px #fff,0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}
+.rankSprite{filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c))}
+.rank h3{color:#1e3547;text-shadow:0 0 7px color-mix(in srgb,var(--c) 25%,transparent)}
+.price{color:#28475d}
+input,textarea,select{background:#fff;color:#20384b;border-color:#bfd4e2}
+input::placeholder,textarea::placeholder{color:#91a4b2}
+.stat{background:#f0f7fb;border-color:#cbdde8;color:#28475d}.stat small{color:#647b8d}
+.notice{background:#fff8e8;color:#795817;border-color:#e7ce91}
+.ticketItem{border-color:#c7dce8;background:#fff}
+.member{border-color:#d8e6ee;color:#29485d}
+footer{color:#708797}
+.christmasLights:before{background:#9ab7c5}
+
+/* لودینگ اصلی سایت */
+#loadingScreen{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(circle at center,#fff 0,#eaf7ff 55%,#d9edf8 100%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loadingLogo{font-size:clamp(48px,12vw,82px);font-weight:1000;letter-spacing:5px;color:#087da8;text-shadow:0 4px 0 #fff,0 0 28px #63d7ff;animation:smgPulse 1s ease-in-out infinite alternate}
+.loadingLogo span{color:#d99b25}
+.loadingSub{font-size:12px;letter-spacing:7px;color:#56758a;font-weight:900}
+.loadingTrack{width:min(220px,55vw);height:5px;border-radius:20px;background:#c9e4f0;overflow:hidden}
+.loadingTrack i{display:block;width:40%;height:100%;border-radius:20px;background:linear-gradient(90deg,#159bc4,#e4b34e);animation:loadingMove .9s ease-in-out infinite alternate}
+@keyframes smgPulse{to{transform:scale(1.07);filter:brightness(1.18)}}
+@keyframes loadingMove{from{transform:translateX(0)}to{transform:translateX(150%)}}
+
+/* لودینگ هنگام جابه‌جایی بین بخش‌ها */
+#sectionTransition{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4faffef;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+#sectionTransition.show{opacity:1;visibility:visible}
+#sectionTransition .loadingLogo{font-size:clamp(42px,10vw,68px)}
+@media(prefers-reduced-motion:reduce){#loadingScreen *,#sectionTransition *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="loadingScreen" aria-label="در حال بارگذاری SMG">
+<div class="loadingLogo">SMG<span>.</span></div>
+<div class="loadingSub">NETWORK</div>
+<div class="loadingTrack"><i></i></div>
+</div>
+<div id="sectionTransition" aria-hidden="true">
+<div class="loadingLogo">SMG<span>.</span></div>
+<div class="loadingSub">LOADING SECTION</div>
+<div class="loadingTrack"><i></i></div>
+</div>
 <div id="rotateGuide"><div class="rotateBox"><span class="rotateIcon">📱</span><h2>گوشی را بچرخان!</h2><p>برای دیدن سایت SMG با بهترین کیفیت، لطفاً گوشی خود را به حالت افقی بچرخانید.</p><small>با چرخاندن گوشی، این پیام خودکار ناپدید می‌شود.</small></div></div>
 <div id="snow"></div>
 <div class="christmasCorner">🎄🎁</div>
@@ -230,11 +289,28 @@ function renderRanks(){
    </article>`;
  }).join("");
 }
+
+/* سیستم لودینگ بین بخش‌ها */
+let sectionLoadingTimer=null;
 function showPage(id,btn){
  const el=document.getElementById(id);if(!el)return;
- document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));el.classList.add("active");
- document.querySelectorAll(".menu button,.topnav button").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");else{const a=document.querySelector('[data-page="'+id+'"]');if(a)a.classList.add("active")}
+ const overlay=document.getElementById("sectionTransition");
+ if(sectionLoadingTimer)clearTimeout(sectionLoadingTimer);
+ overlay.classList.add("show");
+ sectionLoadingTimer=setTimeout(()=>{
+   document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+   el.classList.add("active");
+   document.querySelectorAll(".menu button,.topnav button").forEach(x=>x.classList.remove("active"));
+   if(btn)btn.classList.add("active");
+   else{
+     const a=document.querySelector('[data-page="'+id+'"]');
+     if(a)a.classList.add("active");
+   }
+   sectionLoadingTimer=setTimeout(()=>{
+     overlay.classList.remove("show");
+     sectionLoadingTimer=null;
+   },350);
+ },1500);
 }
 function buyRank(i){
  const r=ranks[i];document.getElementById("ticketSubject").value="درخواست خرید رنک "+r[0];
@@ -283,6 +359,10 @@ function makeSnow(){
  }
 }
 renderRanks();renderTeam();makeSnow();
+window.addEventListener("load",()=>setTimeout(()=>{
+ const intro=document.getElementById("loadingScreen");
+ if(intro)intro.classList.add("hide");
+},1800));
 </script>
 </body>
 </html>
