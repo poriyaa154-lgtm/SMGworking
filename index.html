@@ -217,24 +217,49 @@ footer{color:#708797}
 <div class="cards">
 <div class="card"><span class="newsIcon">🏆</span><h3>فروشگاه رنک‌ها</h3><p>۱۵ رنک ویژه با طراحی اختصاصی و قیمت‌های مختلف.</p><button class="btn secondary" onclick="showPage('shop')">مشاهده رنک‌ها</button></div>
 <div class="card"><span class="newsIcon">👥</span><h3>تیم مدیریت</h3><p>اعضای تیم مدیریت شبکه SMG را مشاهده کنید.</p><button class="btn secondary" onclick="showPage('team')">مشاهده تیم</button></div>
-<div class="card"><span class="newsIcon">🎫</span><h3>پشتیبانی و تیکت</h3><p>برای ارتباط با تیم پشتیبانی پیام خود را ارسال کنید.</p><button class="btn secondary" onclick="showPage('ticket')">ارسال تیکت</button></div>
+<div class="card"><span class="newsIcon">🎫</span><h3>پشتیبانی و تیکت</h3><p>برای دریافت پشتیبانی در روبیکا به ما پیام بدهید.</p><button class="btn secondary" onclick="showPage('ticket')">ارتباط با پشتیبانی</button></div>
 <div class="card"><span class="newsIcon">🎄</span><h3>جشن کریسمس</h3><p>فضای زمستانی و جشن کریسمس در شبکه SMG.</p><span class="muted">Merry Christmas!</span></div>
 </div>
 <div class="notice">📢 آی‌پی سرور به‌زودی اعلام می‌شود!</div>
 </section>
 <section id="shop" class="section"><div class="sectionHead"><h2>🏆 فروشگاه رنک‌ها</h2><span class="muted">۱۵ رنک ویژه</span></div><p class="muted">رنک موردنظر خود را انتخاب کنید. قیمت‌ها به تومان هستند.</p><div id="rankGrid" class="rankGrid"></div></section>
 <section id="team" class="section"><div class="sectionHead"><h2>👑 تیم مدیریت سرور</h2></div><div id="teamList" class="card"></div></section>
+
+<!-- بخش تیکت با لینک روبیکا -->
 <section id="ticket" class="section">
-<div class="sectionHead"><h2>🎫 ارسال تیکت</h2></div><div class="card">
-<label for="ticketName">نام کاربری</label><input id="ticketName" placeholder="نام کاربری شما" maxlength="60">
-<label for="ticketSubject">موضوع تیکت</label><input id="ticketSubject" placeholder="موضوع پیام" maxlength="100">
-<label for="ticketMessage">متن پیام</label><textarea id="ticketMessage" placeholder="پیام خود را بنویسید..." maxlength="3000"></textarea>
-<button class="btn" onclick="sendTicket()">ثبت تیکت</button><div id="ticketResult" aria-live="polite"></div>
-<div class="notice">توجه: در نسخه فعلی، تیکت‌ها در مرورگر همین دستگاه ذخیره می‌شوند.</div>
+<div class="sectionHead"><h2>🎫 پشتیبانی و ثبت تیکت</h2><span class="muted">پشتیبانی روبیکا</span></div>
+<div class="card" style="text-align:center;padding:clamp(20px,5vw,38px)">
+<div style="font-size:58px;margin-bottom:8px">💬</div>
+<h3 style="font-size:20px;color:#087da8">برای ثبت تیکت به روبیکا پیام بدهید</h3>
+<p style="font-size:14px;line-height:2;color:#607487">در حال حاضر سیستم ثبت تیکت داخل سایت فعال نیست. برای خرید رنک، گزارش مشکل یا دریافت پشتیبانی، مستقیماً به آیدی زیر در روبیکا پیام دهید.</p>
+<div style="display:inline-block;margin:12px auto;padding:12px 24px;border:1px solid #8fc9df;border-radius:12px;background:#eaf7fc;color:#075b7d;font-size:22px;font-weight:900;direction:ltr">@parsa_qlx</div>
+<div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px">
+<a class="btn" href="https://rubika.ir/parsa_qlx" target="_blank" rel="noopener noreferrer" style="text-decoration:none">رفتن به چت روبیکا ↗</a>
+<button class="btn secondary" onclick="copyRubikaId()">کپی آیدی</button>
+</div>
+<div id="rubikaCopyResult" class="muted" aria-live="polite" style="margin-top:12px"></div>
+<div class="notice">لطفاً هنگام پیام دادن، نام کاربری و موضوع درخواست خود را هم بنویسید تا سریع‌تر راهنمایی شوید.</div>
 </div>
 </section>
+
 <section id="rules" class="section"><div class="sectionHead"><h2>🛡 قوانین سرور</h2></div><div class="card"><p>۱. احترام به تمام بازیکنان الزامی است.</p><p>۲. استفاده از چیت و ابزار غیرمجاز ممنوع است.</p><p>۳. توهین و ایجاد مزاحمت ممنوع است.</p><p>۴. با تیم مدیریت همکاری کنید.</p></div></section>
-<section id="contact" class="section"><div class="sectionHead"><h2>✉ تماس با ما</h2></div><div class="card"><h3>ارتباط با مدیریت SMG</h3><p>برای ارتباط با تیم مدیریت می‌توانید از بخش ارسال تیکت استفاده کنید.</p><button class="btn" onclick="showPage('ticket')">ارسال پیام</button></div></section>
+
+<!-- بخش تماس با ما -->
+<section id="contact" class="section">
+<div class="sectionHead"><h2>✉ تماس با ما</h2></div>
+<div class="card" style="text-align:center;padding:clamp(20px,5vw,38px)">
+<div style="font-size:52px">📱</div>
+<h3 style="font-size:20px;color:#087da8">ارتباط با مدیریت SMG</h3>
+<p style="font-size:14px;line-height:2;color:#607487">برای ارتباط مستقیم با مدیریت، پشتیبانی و پیگیری درخواست‌ها از طریق روبیکا پیام بدهید.</p>
+<div style="display:inline-block;margin:12px auto;padding:12px 24px;border:1px solid #8fc9df;border-radius:12px;background:#eaf7fc;color:#075b7d;font-size:22px;font-weight:900;direction:ltr">@parsa_qlx</div>
+<div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px">
+<a class="btn" href="https://rubika.ir/parsa_qlx" target="_blank" rel="noopener noreferrer" style="text-decoration:none">پیام در روبیکا ↗</a>
+<button class="btn secondary" onclick="copyRubikaId()">کپی آیدی</button>
+</div>
+<div id="contactCopyResult" class="muted" aria-live="polite" style="margin-top:12px"></div>
+</div>
+</section>
+
 <section id="owner" class="section">
 <div class="sectionHead"><h2>🔐 پنل OWNER</h2></div>
 <div class="card" id="ownerLogin"><label for="ownerPassword">رمز ورود OWNER</label><input id="ownerPassword" type="password" placeholder="رمز ورود"><button class="btn" onclick="loginOwner()">ورود به پنل</button></div>
@@ -312,14 +337,39 @@ function showPage(id,btn){
    },350);
  },1500);
 }
+
+/* خرید رنک: هدایت به پشتیبانی روبیکا */
 function buyRank(i){
- const r=ranks[i];document.getElementById("ticketSubject").value="درخواست خرید رنک "+r[0];
- document.getElementById("ticketMessage").value="درخواست خرید رنک "+r[0]+" به قیمت "+money(r[1]);showPage("ticket");
+ const r=ranks[i];
+ const msg="سلام، برای خرید رنک "+r[0]+" با قیمت "+money(r[1])+" راهنمایی می‌خواهم.";
+ const url="https://rubika.ir/parsa_qlx";
+ window.open(url,"_blank","noopener,noreferrer");
 }
+
 function renderTeam(){
  document.getElementById("teamList").innerHTML=team.map(m=>`<div class="member"><b>👤 ${safe(m[0])}</b><span class="tag">${safe(m[1])}</span></div>`).join("");
  document.getElementById("teamMini").innerHTML=team.map(m=>`<div class="member"><span>👤 ${safe(m[0])}</span><span class="tag">${safe(m[1])}</span></div>`).join("");
 }
+
+/* کپی آیدی روبیکا */
+function copyRubikaId(){
+ const id="@parsa_qlx";
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(id).then(showRubikaCopyMessage).catch(()=>fallbackCopyRubika(id));
+ }else fallbackCopyRubika(id);
+}
+function fallbackCopyRubika(id){
+ const area=document.createElement("textarea");area.value=id;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();
+ try{document.execCommand("copy");showRubikaCopyMessage()}catch(e){alert("آیدی روبیکا: "+id)}
+ area.remove();
+}
+function showRubikaCopyMessage(){
+ const a=document.getElementById("rubikaCopyResult"),b=document.getElementById("contactCopyResult");
+ if(a)a.textContent="آیدی روبیکا کپی شد ✓";
+ if(b)b.textContent="آیدی روبیکا کپی شد ✓";
+}
+
+/* سیستم قبلی مدیریت اعضا و تیکت‌ها حفظ شده */
 function sendTicket(){
  const name=document.getElementById("ticketName").value.trim(),subject=document.getElementById("ticketSubject").value.trim(),message=document.getElementById("ticketMessage").value.trim(),out=document.getElementById("ticketResult");
  if(!name||!subject||!message){out.innerHTML='<p style="color:#ff8292">لطفاً همه قسمت‌ها را کامل کن.</p>';return}
