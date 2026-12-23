@@ -68,7 +68,7 @@ main{min-width:0}.section{display:none;animation:appear .35s ease}.section.activ
 .card:hover{border-color:#3ba7c7;transform:translateY(-2px)}
 .card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);line-height:1.9}
 .newsIcon{font-size:30px;display:inline-block;animation:gift 3s infinite}
-.rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 5px 14px;align-items:stretch}
+.rankGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:8px 5px 14px;align-items:stretch}
 .rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:9px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#182c40 0%,#091725 55%,#030912 100%);box-shadow:inset 0 0 20px #ffffff0b,0 5px 13px #000b,0 0 12px color-mix(in srgb,var(--c) 55%,transparent);transition:.3s;animation:rankIn .5s both}
 .rank:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 0 28px var(--c),inset 0 0 20px #ffffff15}
 .rank:before{content:"";position:absolute;inset:-70% -30%;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#ffffff38 50%,transparent 58%);transform:translateX(-100%) rotate(18deg);transition:.8s}
@@ -102,15 +102,15 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 #santa{position:fixed;left:-180px;top:80px;z-index:60;width:120px;pointer-events:none;animation:santaFly 25s linear infinite;filter:drop-shadow(0 8px 10px #0008)}
 #santa svg{width:100%}
 @keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
-@media(min-width:701px){.layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px;gap:10px}.layout>*{direction:rtl}.layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block}.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:701px){.layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px;gap:10px}.layout>*{direction:rtl}.layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block}.rankGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1100px) and (min-width:701px){
 #app{padding:7px}.layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px;gap:7px}.panel{padding:8px}
-.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.rank{padding:6px}.rankArt{height:130px}
+.rankGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.rank{padding:6px}.rankArt{height:130px}
 .rank h3{font-size:11px}.price{font-size:9px}.topbar{gap:5px;padding:6px}.brand{min-width:110px}.brandText{font-size:19px}.topnav button{font-size:9px;padding:7px 5px}
 }
 @media(max-width:700px) and (orientation:landscape){
 #app{padding:6px}.layout{direction:ltr;grid-template-columns:145px minmax(0,1fr) 170px;gap:7px}.layout>*{direction:rtl}
-.panel{padding:8px}.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.panel{padding:8px}.rankGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .rank{padding:5px}.rankArt{height:112px}.rank h3{font-size:10px}.price{font-size:9px}
 .topbar{padding:6px}.brand{min-width:100px}.brandText{font-size:18px}.topnav button{font-size:9px;padding:7px 5px}.hero{min-height:100px;padding:12px}.hero h1{font-size:27px}
 }
@@ -216,41 +216,33 @@ function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return tru
 let team=readStore("smgTeam",defaultTeam),tickets=readStore("smgTickets",[]),ownerLoggedIn=false;
 function money(n){return Number(n).toLocaleString("en-US")+" تومان"}
 
-/* طراحی نشان‌های فانتزی سه‌بعدی */
+/* طراحی نشان‌های اختصاصی رنک‌ها */
 function medalSVG(name,color,index){
- const gem='<linearGradient id="gem'+index+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".18" stop-color="'+color+'"/><stop offset=".5" stop-color="'+color+'"/><stop offset=".78" stop-color="#172638"/><stop offset="1" stop-color="'+color+'"/></linearGradient>';
- const metal='<linearGradient id="metal'+index+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="'+color+'"/><stop offset=".7" stop-color="#182638"/><stop offset="1" stop-color="'+color+'"/></linearGradient>';
- const crown='<path d="M35 48L20 22L43 36L60 8L77 36L100 22L85 48Z" fill="url(#metal'+index+')" stroke="#fff1b1" stroke-width="2.5"/><path d="M34 51H86L81 62H39Z" fill="url(#metal'+index+')" stroke="#fff" stroke-width="2"/><circle cx="20" cy="21" r="4" fill="#fff"/><circle cx="60" cy="8" r="5" fill="#fff"/><circle cx="100" cy="21" r="4" fill="#fff"/>';
- const wing='<path d="M42 64Q23 26 8 34L19 57L7 53Q17 82 45 88L60 76Z" fill="url(#metal'+index+')" stroke="#fff" stroke-width="2"/><path d="M78 64Q97 26 112 34L101 57L113 53Q103 82 75 88L60 76Z" fill="url(#metal'+index+')" stroke="#fff" stroke-width="2"/><path d="M13 40L42 76M107 40L78 76" stroke="#fff" stroke-width="2" opacity=".7"/>';
- const gems=[
- '<path d="M60 25L80 43L74 72L60 87L46 72L40 43Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="2"/><path d="M60 25V87L46 72L40 43Z" fill="#fff" opacity=".22"/>',
- '<path d="M60 20L82 39L78 69L60 91L42 69L38 39Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="2.5"/>',
- '<path d="M60 18L86 42L76 75L60 94L44 75L34 42Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="2.5"/>',
- '<path d="M60 20C75 36 87 40 83 61C80 80 67 91 60 97C53 91 40 80 37 61C33 40 45 36 60 20Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="2.5"/>',
- '<path d="M60 18L84 37L89 63L60 94L31 63L36 37Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="2.5"/>'
+ const id="r"+index;
+ const defs='<defs><linearGradient id="m'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="'+color+'"/><stop offset=".62" stop-color="#17243d"/><stop offset="1" stop-color="'+color+'"/></linearGradient><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c4"/><stop offset=".3" stop-color="'+color+'"/><stop offset=".7" stop-color="#653d19"/><stop offset="1" stop-color="#fff2a1"/></linearGradient><radialGradient id="l'+id+'"><stop stop-color="'+color+'" stop-opacity=".9"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient><filter id="f'+id+'" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ const base='<ellipse cx="100" cy="158" rx="57" ry="9" fill="#000" opacity=".65"/><circle cx="100" cy="91" r="77" fill="url(#l'+id+')" opacity=".4"/><path d="M100 8L166 47L158 126L100 166L42 126L34 47Z" fill="#07111e" stroke="url(#g'+id+')" stroke-width="5"/><path d="M100 17L155 51L149 119L100 153L51 119L45 51Z" fill="url(#m'+id+')" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>';
+ const crown='<path d="M53 73L39 35L72 54L100 18L128 54L161 35L147 73Z" fill="url(#g'+id+')" stroke="#fff0b0" stroke-width="3"/><path d="M54 76H146L137 91H63Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="2"/><circle cx="39" cy="34" r="5" fill="#fff3ba"/><circle cx="100" cy="17" r="7" fill="#fff3ba"/><circle cx="161" cy="34" r="5" fill="#fff3ba"/>';
+ const wings='<path d="M58 91Q26 43 12 54L30 85L12 78Q20 119 65 130L91 111Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="2"/><path d="M142 91Q174 43 188 54L170 85L188 78Q180 119 135 130L109 111Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="2"/><path d="M20 60L60 112M180 60L140 112" stroke="#fff" stroke-width="3" opacity=".8"/>';
+ const gem='<path d="M100 42L133 73L122 119L100 140L78 119L67 73Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/><path d="M100 42V140L78 119L67 73Z" fill="#fff" opacity=".2"/><path d="M100 42L122 119L100 140L78 119Z" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>';
+ const art=[
+ wings+crown+'<path d="M100 64L117 86L100 120L83 86Z" fill="#c92721" stroke="#ffe7a0" stroke-width="3"/>',
+ crown+'<path d="M100 37L137 75L126 124L100 145L74 124L63 75Z" fill="url(#m'+id+')" stroke="#baffd8" stroke-width="3"/><path d="M100 37V145M63 75L137 75M74 124L126 124" stroke="#e5fff2" stroke-width="2"/>',
+ crown+gem,
+ '<path d="M57 105Q17 53 24 30Q64 38 87 76Q100 43 113 76Q136 38 176 30Q183 53 143 105L119 128L100 113L81 128Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="3"/><path d="M100 46C76 70 82 96 100 113C118 96 124 70 100 46Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/><path d="M100 61C79 77 91 96 100 98C109 96 121 77 100 61Z" fill="none" stroke="#fff" stroke-width="3"/>',
+ '<path d="M100 18L119 52L157 35L139 75L174 96L135 111L144 151L100 130L56 151L65 111L26 96L61 75L43 35L81 52Z" fill="url(#g'+id+')" stroke="#ffb28b" stroke-width="4"/><path d="M100 53L125 87L100 127L75 87Z" fill="#e52b25" stroke="#ffd4a2" stroke-width="3"/>',
+ crown+'<path d="M100 55L116 78L143 81L123 101L128 129L100 116L72 129L77 101L57 81L84 78Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/>',
+ wings+'<path d="M100 40L124 74L115 122L100 141L85 122L76 74Z" fill="url(#m'+id+')" stroke="#d7f7ff" stroke-width="3"/><path d="M100 42V140M76 74L124 74M85 122L115 122" stroke="#fff" stroke-width="2"/>',
+ wings+crown+'<path d="M100 45L122 73L116 112L100 132L84 112L78 73Z" fill="url(#g'+id+')" stroke="#fff0b0" stroke-width="3"/>',
+ '<path d="M100 20L119 53L153 34L140 75L174 94L137 111L145 150L100 129L55 150L63 111L26 94L60 75L47 34L81 53Z" fill="url(#m'+id+')" stroke="#efb7ff" stroke-width="4"/>'+gem,
+ '<path d="M100 17L119 51L160 44L139 79L174 112L133 116L123 154L100 128L77 154L67 116L26 112L61 79L40 44L81 51Z" fill="url(#g'+id+')" stroke="#ffb36b" stroke-width="4"/><path d="M100 45L127 85L100 132L73 85Z" fill="#ef4a1e" stroke="#ffe0a2" stroke-width="3"/>',
+ '<path d="M100 16L113 48L149 27L139 65L176 76L143 99L163 137L120 124L100 158L80 124L37 137L57 99L24 76L61 65L51 27L87 48Z" fill="url(#m'+id+')" stroke="#bdeaff" stroke-width="4"/><path d="M100 24V133M60 66L140 66" stroke="#fff" stroke-width="4"/>',
+ '<path d="M100 16L119 49L155 32L140 73L176 94L139 112L146 151L100 129L54 151L61 112L24 94L60 73L45 32L81 49Z" fill="#25121b" stroke="#ff7777" stroke-width="4"/><path d="M100 40L127 81L100 128L73 81Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="3"/>',
+ wings+crown+'<path d="M100 50L120 76L115 116L100 135L85 116L80 76Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/>',
+ '<path d="M100 16L119 47L155 29L143 68L177 88L143 108L152 148L100 128L48 148L57 108L23 88L57 68L45 29L81 47Z" fill="url(#m'+id+')" stroke="#a8ffd8" stroke-width="4"/><path d="M100 45L130 83L100 126L70 83Z" fill="#17112f" stroke="#6bffc4" stroke-width="4"/><path d="M100 58L115 84L100 109L85 84Z" fill="#b14bff" stroke="#fff" stroke-width="3"/>',
+ crown+'<path d="M100 48C82 28 57 42 65 66C44 81 59 111 80 105C81 133 119 133 120 105C141 111 156 81 135 66C143 42 118 28 100 48Z" fill="url(#m'+id+')" stroke="#ffb7fa" stroke-width="4"/><path d="M78 71Q88 57 97 74Q106 56 119 72Q132 88 115 99Q100 114 84 99Q68 87 78 71Z" fill="none" stroke="#fff" stroke-width="3"/>'
  ];
- let center=gems[index%5],top=crown,sides=wing;
- if([5,8,12].includes(index))center='<path d="M60 17L72 39L96 42L78 60L82 85L60 73L38 85L42 60L24 42L48 39Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="3"/>';
- if(index===9)center='<path d="M60 12L70 35L94 26L82 50L105 66L79 69L72 96L60 76L48 96L41 69L15 66L38 50L26 26L50 35Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="3"/>';
- if(index===3)top='<path d="M60 8L73 31L60 45L47 31Z" fill="#fff" stroke="'+color+'" stroke-width="3"/>';
- if(index===4)sides='<path d="M41 51L20 31L27 68L45 84M79 51L100 31L93 68L75 84" fill="none" stroke="#fff0df" stroke-width="7" stroke-linecap="round"/>';
- if(index===13)top='<path d="M60 5L74 25L60 42L46 25Z" fill="#eaffef" stroke="#fff" stroke-width="2"/>';
- if(index===14)center='<path d="M60 22C45 7 24 20 33 42C15 53 29 77 46 72C47 94 73 94 74 72C91 77 105 53 87 42C96 20 75 7 60 22Z" fill="url(#gem'+index+')" stroke="#fff" stroke-width="3"/>';
- return `<svg class="rankMedal" viewBox="0 0 120 125" role="img" aria-label="نشان ${safe(name)}" xmlns="http://www.w3.org/2000/svg">
- <defs>${gem}${metal}<radialGradient id="shine${index}"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
- <ellipse cx="60" cy="115" rx="38" ry="6" fill="#000" opacity=".65"/>
- ${sides}
- <path d="M60 18L94 44L87 87L60 108L33 87L26 44Z" fill="#07111d" stroke="${color}" stroke-width="5"/>
- <path d="M60 23L87 46L81 82L60 100L39 82L33 46Z" fill="url(#metal${index})" stroke="#fff" stroke-width="2"/>
- <path d="M60 25V98L39 82L33 46Z" fill="#fff" opacity=".13"/>
- ${center}${top}
- <path d="M24 91L42 82L60 91L78 82L96 91L82 111L60 104L38 111Z" fill="url(#metal${index})" stroke="#fff0b3" stroke-width="2"/>
- <path d="M35 94L60 100L85 94" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/>
- <ellipse cx="60" cy="55" rx="42" ry="38" fill="url(#shine${index})" opacity=".22"/>
- <path d="M13 17L19 5L25 17L37 22L25 27L19 39L13 27L1 22Z" fill="#fff" stroke="${color}" stroke-width="1.5"/>
- <path d="M95 15L99 6L103 15L112 19L103 23L99 32L95 23L86 19Z" fill="#fff"/>
- <circle cx="60" cy="12" r="3" fill="#fff"/>
- </svg>`;
+ const detail='<path d="M100 8L105 20L118 23L105 29L100 42L95 29L82 23L95 20Z" fill="#fff"/><path d="M30 43L34 52L43 56L34 60L30 69L26 60L17 56L26 52Z" fill="#fff" opacity=".8"/><path d="M170 43L174 52L183 56L174 60L170 69L166 60L157 56L166 52Z" fill="#fff" opacity=".8"/>';
+ return '<svg class="rankMedal" viewBox="0 0 200 175" role="img" aria-label="نشان '+safe(name)+'" xmlns="http://www.w3.org/2000/svg">'+defs+base+'<g filter="url(#f'+id+')">'+art[index]+'</g>'+detail+'</svg>';
 }
 function renderRanks(){
  const grid=document.getElementById("rankGrid");
