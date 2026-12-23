@@ -77,8 +77,8 @@ main{min-width:0}.section{display:none;animation:appear .35s ease}.section.activ
 .rankArt{height:158px;display:grid;place-items:center;position:relative;border-radius:11px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 35%,transparent),transparent 68%),linear-gradient(145deg,#142a40,#06101d);border:1px solid color-mix(in srgb,var(--c) 65%,#ffffff);box-shadow:inset 0 0 24px #000b,0 0 13px color-mix(in srgb,var(--c) 45%,transparent)}
 .rankArt:before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:8px;pointer-events:none}
 .rankArt:after{content:"✦  ✧  ✦";position:absolute;top:5px;left:0;right:0;color:#fff;font-size:11px;letter-spacing:12px;text-shadow:0 0 9px var(--c);pointer-events:none}
-.rankMedal{width:100%;height:100%;display:block;filter:drop-shadow(0 7px 7px #000) drop-shadow(0 0 11px var(--c));animation:medalFloat 3s ease-in-out infinite;position:relative;z-index:1;overflow:visible}
-.rank:nth-child(even) .rankMedal{animation-delay:-1.5s}
+.rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 7px 7px #000) drop-shadow(0 0 11px var(--c));animation:medalFloat 3s ease-in-out infinite;position:relative;z-index:1}
+.rank:nth-child(even) .rankSprite{animation-delay:-1.5s}
 @keyframes medalFloat{50%{transform:translateY(-5px) scale(1.025)}}
 .rank h3{font-size:13px;margin:8px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
 .price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#f2f7ff}
@@ -214,42 +214,21 @@ function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return tru
 let team=readStore("smgTeam",defaultTeam),tickets=readStore("smgTickets",[]),ownerLoggedIn=false;
 function money(n){return Number(n).toLocaleString("en-US")+" تومان"}
 
-/* طراحی نشان‌های اختصاصی رنک‌ها */
-function medalSVG(name,color,index){
- const id="r"+index;
- const defs='<defs><linearGradient id="m'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="'+color+'"/><stop offset=".62" stop-color="#17243d"/><stop offset="1" stop-color="'+color+'"/></linearGradient><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c4"/><stop offset=".3" stop-color="'+color+'"/><stop offset=".7" stop-color="#653d19"/><stop offset="1" stop-color="#fff2a1"/></linearGradient><radialGradient id="l'+id+'"><stop stop-color="'+color+'" stop-opacity=".9"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient><filter id="f'+id+'" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
- const base='<ellipse cx="100" cy="158" rx="57" ry="9" fill="#000" opacity=".65"/><circle cx="100" cy="91" r="77" fill="url(#l'+id+')" opacity=".4"/><path d="M100 8L166 47L158 126L100 166L42 126L34 47Z" fill="#07111e" stroke="url(#g'+id+')" stroke-width="5"/><path d="M100 17L155 51L149 119L100 153L51 119L45 51Z" fill="url(#m'+id+')" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>';
- const crown='<path d="M53 73L39 35L72 54L100 18L128 54L161 35L147 73Z" fill="url(#g'+id+')" stroke="#fff0b0" stroke-width="3"/><path d="M54 76H146L137 91H63Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="2"/><circle cx="39" cy="34" r="5" fill="#fff3ba"/><circle cx="100" cy="17" r="7" fill="#fff3ba"/><circle cx="161" cy="34" r="5" fill="#fff3ba"/>';
- const wings='<path d="M58 91Q26 43 12 54L30 85L12 78Q20 119 65 130L91 111Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="2"/><path d="M142 91Q174 43 188 54L170 85L188 78Q180 119 135 130L109 111Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="2"/><path d="M20 60L60 112M180 60L140 112" stroke="#fff" stroke-width="3" opacity=".8"/>';
- const gem='<path d="M100 42L133 73L122 119L100 140L78 119L67 73Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/><path d="M100 42V140L78 119L67 73Z" fill="#fff" opacity=".2"/><path d="M100 42L122 119L100 140L78 119Z" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>';
- const art=[
- wings+crown+'<path d="M100 64L117 86L100 120L83 86Z" fill="#c92721" stroke="#ffe7a0" stroke-width="3"/>',
- crown+'<path d="M100 37L137 75L126 124L100 145L74 124L63 75Z" fill="url(#m'+id+')" stroke="#baffd8" stroke-width="3"/><path d="M100 37V145M63 75L137 75M74 124L126 124" stroke="#e5fff2" stroke-width="2"/>',
- crown+gem,
- '<path d="M57 105Q17 53 24 30Q64 38 87 76Q100 43 113 76Q136 38 176 30Q183 53 143 105L119 128L100 113L81 128Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="3"/><path d="M100 46C76 70 82 96 100 113C118 96 124 70 100 46Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/><path d="M100 61C79 77 91 96 100 98C109 96 121 77 100 61Z" fill="none" stroke="#fff" stroke-width="3"/>',
- '<path d="M100 18L119 52L157 35L139 75L174 96L135 111L144 151L100 130L56 151L65 111L26 96L61 75L43 35L81 52Z" fill="url(#g'+id+')" stroke="#ffb28b" stroke-width="4"/><path d="M100 53L125 87L100 127L75 87Z" fill="#e52b25" stroke="#ffd4a2" stroke-width="3"/>',
- crown+'<path d="M100 55L116 78L143 81L123 101L128 129L100 116L72 129L77 101L57 81L84 78Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/>',
- wings+'<path d="M100 40L124 74L115 122L100 141L85 122L76 74Z" fill="url(#m'+id+')" stroke="#d7f7ff" stroke-width="3"/><path d="M100 42V140M76 74L124 74M85 122L115 122" stroke="#fff" stroke-width="2"/>',
- wings+crown+'<path d="M100 45L122 73L116 112L100 132L84 112L78 73Z" fill="url(#g'+id+')" stroke="#fff0b0" stroke-width="3"/>',
- '<path d="M100 20L119 53L153 34L140 75L174 94L137 111L145 150L100 129L55 150L63 111L26 94L60 75L47 34L81 53Z" fill="url(#m'+id+')" stroke="#efb7ff" stroke-width="4"/>'+gem,
- '<path d="M100 17L119 51L160 44L139 79L174 112L133 116L123 154L100 128L77 154L67 116L26 112L61 79L40 44L81 51Z" fill="url(#g'+id+')" stroke="#ffb36b" stroke-width="4"/><path d="M100 45L127 85L100 132L73 85Z" fill="#ef4a1e" stroke="#ffe0a2" stroke-width="3"/>',
- '<path d="M100 16L113 48L149 27L139 65L176 76L143 99L163 137L120 124L100 158L80 124L37 137L57 99L24 76L61 65L51 27L87 48Z" fill="url(#m'+id+')" stroke="#bdeaff" stroke-width="4"/><path d="M100 24V133M60 66L140 66" stroke="#fff" stroke-width="4"/>',
- '<path d="M100 16L119 49L155 32L140 73L176 94L139 112L146 151L100 129L54 151L61 112L24 94L60 73L45 32L81 49Z" fill="#25121b" stroke="#ff7777" stroke-width="4"/><path d="M100 40L127 81L100 128L73 81Z" fill="url(#g'+id+')" stroke="#fff" stroke-width="3"/>',
- wings+crown+'<path d="M100 50L120 76L115 116L100 135L85 116L80 76Z" fill="url(#m'+id+')" stroke="#fff" stroke-width="3"/>',
- '<path d="M100 16L119 47L155 29L143 68L177 88L143 108L152 148L100 128L48 148L57 108L23 88L57 68L45 29L81 47Z" fill="url(#m'+id+')" stroke="#a8ffd8" stroke-width="4"/><path d="M100 45L130 83L100 126L70 83Z" fill="#17112f" stroke="#6bffc4" stroke-width="4"/><path d="M100 58L115 84L100 109L85 84Z" fill="#b14bff" stroke="#fff" stroke-width="3"/>',
- crown+'<path d="M100 48C82 28 57 42 65 66C44 81 59 111 80 105C81 133 119 133 120 105C141 111 156 81 135 66C143 42 118 28 100 48Z" fill="url(#m'+id+')" stroke="#ffb7fa" stroke-width="4"/><path d="M78 71Q88 57 97 74Q106 56 119 72Q132 88 115 99Q100 114 84 99Q68 87 78 71Z" fill="none" stroke="#fff" stroke-width="3"/>'
- ];
- const detail='<path d="M100 8L105 20L118 23L105 29L100 42L95 29L82 23L95 20Z" fill="#fff"/><path d="M30 43L34 52L43 56L34 60L30 69L26 60L17 56L26 52Z" fill="#fff" opacity=".8"/><path d="M170 43L174 52L183 56L174 60L170 69L166 60L157 56L166 52Z" fill="#fff" opacity=".8"/>';
- return '<svg class="rankMedal" viewBox="0 0 200 175" role="img" aria-label="نشان '+safe(name)+'" xmlns="http://www.w3.org/2000/svg">'+defs+base+'<g filter="url(#f'+id+')">'+art[index]+'</g>'+detail+'</svg>';
-}
+/* نمایش ۱۵ نشان واقعی از عکس آپلودشده */
 function renderRanks(){
  const grid=document.getElementById("rankGrid");
- grid.innerHTML=ranks.map((r,i)=>`<article class="rank" style="--c:${r[2]}">
- <div class="rankArt">${medalSVG(r[0],r[2],i)}</div>
- <h3>${safe(r[0])}</h3>
- <div class="price">🪙 ${money(r[1])}</div>
- <button class="btn" onclick="buyRank(${i})">🛒 خرید</button>
- </article>`).join("");
+ grid.innerHTML=ranks.map((r,i)=>{
+   const col=i%5,row=Math.floor(i/5);
+   const x=col*25,y=row*50;
+   return `<article class="rank" style="--c:${r[2]}">
+     <div class="rankArt">
+       <div class="rankSprite" role="img" aria-label="نشان ${safe(r[0])}" style="background-position:${x}% ${y}%"></div>
+     </div>
+     <h3>${safe(r[0])}</h3>
+     <div class="price">🪙 ${money(r[1])}</div>
+     <button class="btn" onclick="buyRank(${i})">🛒 خرید</button>
+   </article>`;
+ }).join("");
 }
 function showPage(id,btn){
  const el=document.getElementById(id);if(!el)return;
@@ -264,7 +243,8 @@ function buyRank(i){
 function renderTeam(){
  document.getElementById("teamList").innerHTML=team.map(m=>`<div class="member"><b>👤 ${safe(m[0])}</b><span class="tag">${safe(m[1])}</span></div>`).join("");
  document.getElementById("teamMini").innerHTML=team.map(m=>`<div class="member"><span>👤 ${safe(m[0])}</span><span class="tag">${safe(m[1])}</span></div>`).join("");
-}function sendTicket(){
+}
+function sendTicket(){
  const name=document.getElementById("ticketName").value.trim(),subject=document.getElementById("ticketSubject").value.trim(),message=document.getElementById("ticketMessage").value.trim(),out=document.getElementById("ticketResult");
  if(!name||!subject||!message){out.innerHTML='<p style="color:#ff8292">لطفاً همه قسمت‌ها را کامل کن.</p>';return}
  tickets.unshift({id:Date.now(),name,subject,message,date:new Date().toLocaleString("fa-IR"),status:"جدید"});
