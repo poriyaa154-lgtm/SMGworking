@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -302,10 +301,34 @@ transition:opacity .75s,visibility .75s
 #sectionTransition .loadingLogo{font-size:60px;font-weight:1000;color:#287d43}
 #sectionTransition .loadingLogo span{color:#d99b25}
 
-/* بابانوئل */
-#santa{position:fixed;left:-180px;top:80px;z-index:60;width:100px;pointer-events:none;animation:santaFly 30s linear infinite;filter:drop-shadow(0 8px 10px #0003)}
-#santa svg{width:100%}
-@keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
+/* بابانوئل، گوزن گرد و افکت کادو */
+#santa{
+position:fixed;left:-250px;top:75px;z-index:60;width:240px;
+display:flex;align-items:flex-end;gap:4px;
+pointer-events:none;animation:santaFly 28s linear infinite;
+filter:drop-shadow(0 8px 10px #0003)
+}
+#santa svg{width:115px;overflow:visible}
+#santa .deer{width:115px}
+@keyframes santaFly{
+from{transform:translateX(0)}
+to{transform:translateX(calc(100vw + 300px))}
+}
+.giftRain{
+position:fixed;top:-70px;z-index:59;pointer-events:none;
+font-size:27px;animation:giftFall 5s linear infinite;
+filter:drop-shadow(0 4px 5px #0005)
+}
+.giftRain.g1{left:18%;animation-delay:0s}
+.giftRain.g2{left:38%;animation-delay:1.4s}
+.giftRain.g3{left:58%;animation-delay:2.8s}
+.giftRain.g4{left:78%;animation-delay:4s}
+@keyframes giftFall{
+0%{transform:translateY(-80px) rotate(0deg);opacity:0}
+12%{opacity:1}
+85%{opacity:1}
+100%{transform:translateY(110vh) rotate(420deg);opacity:0}
+}
 
 /* موبایل */
 @media(min-width:1400px){
@@ -354,6 +377,8 @@ grid-template-areas:"menu right" "content content";gap:9px
 .fixedTools{left:9px;bottom:55px;gap:6px}
 .fixedTool{width:42px;height:42px;border-radius:12px;font-size:19px}
 .formRow{grid-template-columns:1fr}
+#santa{top:65px;transform:scale(.8);transform-origin:left top}
+.giftRain{font-size:22px}
 }
 @media(max-width:700px) and (orientation:landscape){
 #app{padding:6px}
@@ -624,7 +649,10 @@ grid-template-areas:"menu right" "content content";gap:9px
 <footer>© SMG NETWORK — Minecraft Server — تمامی حقوق محفوظ است.</footer>
 </div>
 
+<!-- بابانوئل و گوزن گرد -->
 <div id="santa" aria-hidden="true">
+
+<!-- بابانوئل -->
 <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 91 Q55 107 130 91 L167 101 Q145 116 96 111 L22 107Z" fill="#9b542b"/>
 <path d="M43 40 Q60 14 99 29 Q132 40 127 79 L105 98 L54 88Z" fill="#c92940"/>
@@ -635,7 +663,35 @@ grid-template-areas:"menu right" "content content";gap:9px
 <path d="M109 26 Q138 12 146 40 Q149 56 127 58 Q112 51 109 26Z" fill="#c92940"/>
 <ellipse cx="132" cy="58" rx="14" ry="8" fill="#fff"/>
 </svg>
+
+<!-- گوزن تپل با بینی قرمز -->
+<svg class="deer" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+<path d="M60 43 Q38 25 43 7 M48 24 L28 13 M45 17 L56 2
+M115 43 Q137 25 132 7 M132 24 L151 13 M135 17 L124 2"
+fill="none" stroke="#80512d" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="47" cy="55" rx="15" ry="9" fill="#a96c3e" transform="rotate(-25 47 55)"/>
+<ellipse cx="133" cy="55" rx="15" ry="9" fill="#a96c3e" transform="rotate(25 133 55)"/>
+<ellipse cx="90" cy="91" rx="65" ry="42" fill="#a96c3e"/>
+<ellipse cx="90" cy="103" rx="38" ry="25" fill="#e9c69a"/>
+<circle cx="90" cy="49" r="39" fill="#bd814c"/>
+<circle cx="76" cy="45" r="5" fill="#24180f"/>
+<circle cx="104" cy="45" r="5" fill="#24180f"/>
+<circle cx="77" cy="43" r="1.7" fill="white"/>
+<circle cx="105" cy="43" r="1.7" fill="white"/>
+<ellipse cx="90" cy="65" rx="22" ry="16" fill="#f3d9b8"/>
+<circle cx="90" cy="60" r="9" fill="#f32942"/>
+<circle cx="87" cy="57" r="3" fill="#ffb5bd"/>
+<path d="M82 75 Q90 83 98 75" fill="none" stroke="#70412b" stroke-width="3" stroke-linecap="round"/>
+<rect x="43" y="115" width="17" height="19" rx="7" fill="#754526"/>
+<rect x="119" y="115" width="17" height="19" rx="7" fill="#754526"/>
+</svg>
 </div>
+
+<!-- کادوهای در حال سقوط -->
+<div class="giftRain g1">🎁</div>
+<div class="giftRain g2">🎀</div>
+<div class="giftRain g3">🎁</div>
+<div class="giftRain g4">🎄</div>
 
 <script>
 "use strict";
@@ -669,7 +725,7 @@ const el=document.getElementById(id);
 if(el)el.scrollBy({top:amount,behavior:"smooth"});
 }
 
-/* چرخش گوشی: قفل جهت، و در صورت پشتیبانی‌نشدن حالت جایگزین */
+/* چرخش گوشی */
 async function rotateView(){
 const btn=document.querySelector(".rotateButton");
 if(rotatedView){
@@ -714,7 +770,6 @@ if(id==="account")renderAccount();
 if(id==="ticket")renderMyTickets();
 if(id==="notifications")renderNotifications();
 if(id==="owner"&&ownerLoggedIn)renderOwner();
-/* موقع عوض‌کردن صفحه، موقعیت اسکرول کاربر حفظ می‌شود */
 requestAnimationFrame(()=>window.scrollTo({top:currentY,behavior:"instant"}));
 sectionTimer=setTimeout(()=>overlay.classList.remove("show"),150);
 },120);
