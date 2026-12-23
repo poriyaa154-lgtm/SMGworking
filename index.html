@@ -59,54 +59,21 @@ main{min-width:0}.section{display:none;animation:appear .35s ease}.section.activ
 .card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);line-height:1.9}
 .newsIcon{font-size:30px;display:inline-block;animation:gift 3s infinite}
 
-/* RANK SHOP - THREE CLEAN COLUMNS */
-.rankGrid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:14px!important;
- padding:8px 5px 14px;
- align-items:stretch;
-}
-.rank{
- --c:#e4b54e;
- position:relative;
- isolation:isolate;
- overflow:hidden;
- min-width:0;
- padding:10px;
- border-radius:15px;
- text-align:center;
- border:2px solid var(--c);
- background:linear-gradient(145deg,#26394f 0%,#0b1929 48%,#030912 100%);
- box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent),0 5px 13px #000b,0 0 13px color-mix(in srgb,var(--c) 35%,transparent);
- transition:.3s;
- animation:rankIn .5s both;
-}
+/* RANK SHOP - THREE COLUMNS + REAL 3D MEDAL SPRITE */
+.rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;padding:8px 5px 14px;align-items:stretch}
+.rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:10px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(145deg,#26394f 0%,#0b1929 48%,#030912 100%);box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent),0 5px 13px #000b,0 0 13px color-mix(in srgb,var(--c) 35%,transparent);transition:.3s;animation:rankIn .5s both}
 .rank:hover{transform:translateY(-5px);box-shadow:0 0 27px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}
 .rank:before{content:"";position:absolute;inset:-70% -30%;z-index:-1;background:linear-gradient(110deg,transparent 42%,#ffffff45 50%,transparent 58%);transform:translateX(-100%) rotate(18deg);transition:.8s}
 .rank:hover:before{transform:translateX(100%) rotate(18deg)}
 .rank:after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent)}
 @keyframes rankIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-.rankArt{
- height:145px;
- display:grid;
- place-items:center;
- position:relative;
- border-radius:11px;
- margin-bottom:8px;
- overflow:hidden;
- background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--c) 42%,#17283d),#081321 72%);
- border:1px solid color-mix(in srgb,var(--c) 80%,transparent);
- box-shadow:inset 0 0 25px #000c,0 0 15px color-mix(in srgb,var(--c) 35%,transparent);
-}
-.rankArt:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 80%,transparent);box-shadow:0 0 18px var(--c),inset 0 0 18px color-mix(in srgb,var(--c) 50%,transparent);animation:ringPulse 3s infinite}
-.rankArt:after{content:"✦  ✧  ✦";position:absolute;inset:5px 0 auto;color:#fff;font-size:10px;letter-spacing:12px;text-shadow:0 0 8px var(--c)}
-@keyframes ringPulse{50%{transform:scale(1.08);opacity:.55}}
-.rankBadge{width:132px;height:132px;max-width:95%;position:relative;z-index:1;filter:drop-shadow(0 8px 3px #000) drop-shadow(0 0 9px var(--c));animation:medalFloat 3s ease-in-out infinite}
+.rankArt{height:160px;display:grid;place-items:center;position:relative;border-radius:11px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--c) 38%,#17283d),#081321 72%);border:1px solid color-mix(in srgb,var(--c) 80%,transparent);box-shadow:inset 0 0 25px #000c,0 0 15px color-mix(in srgb,var(--c) 35%,transparent)}
+.rankArt:after{content:"✦  ✧  ✦";position:absolute;inset:5px 0 auto;color:#fff;font-size:10px;letter-spacing:12px;text-shadow:0 0 8px var(--c);pointer-events:none}
+.rankBadge{width:100%;height:100%;max-width:100%;background-image:url("rank-medals.webp");background-repeat:no-repeat;background-size:500% 300%;filter:drop-shadow(0 7px 5px #000) drop-shadow(0 0 9px var(--c));animation:medalFloat 3s ease-in-out infinite}
 .rank:nth-child(even) .rankBadge{animation-delay:-1.5s}
-@keyframes medalFloat{50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes medalFloat{50%{transform:translateY(-4px) scale(1.025)}}
 .rank h3{font-size:13px;margin:8px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
-.price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#f2f7ff}.price span{color:var(--gold)}
+.price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#f2f7ff}
 .btn{padding:8px 12px;border-radius:8px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s}
 .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .btn.secondary{background:#153348;color:#9beaff;border:1px solid #28617a}
@@ -126,71 +93,25 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 #santa{position:fixed;left:-180px;top:80px;z-index:60;width:120px;pointer-events:none;animation:santaFly 25s linear infinite;filter:drop-shadow(0 8px 10px #0008)}
 #santa svg{width:100%}
 @keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
-
-/* DESKTOP */
-@media(min-width:701px){
- .layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px!important;gap:10px}
- .layout>*{direction:rtl}
- .layout>.menu{grid-column:1}
- .layout>main{grid-column:2}
- .layout>.rightPanel{grid-column:3;display:block!important}
- .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-}
-
-/* SMALL DESKTOP / TABLET */
+@media(min-width:701px){.layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px!important;gap:10px}.layout>*{direction:rtl}.layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block!important}.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:1100px) and (min-width:701px){
- #app{padding:7px}
- .layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px!important;gap:7px}
- .panel{padding:8px}
- .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
- .rank{padding:7px}
- .rankArt{height:115px}
- .rankBadge{width:105px;height:105px}
- .rank h3{font-size:11px}
- .price{font-size:9px}
- .topbar{gap:5px;padding:6px}
- .brand{min-width:110px}
- .brandText{font-size:19px}
- .topnav button{font-size:9px;padding:7px 5px}
+ #app{padding:7px}.layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px!important;gap:7px}.panel{padding:8px}
+ .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.rank{padding:7px}.rankArt{height:125px}
+ .rank h3{font-size:11px}.price{font-size:9px}.topbar{gap:5px;padding:6px}.brand{min-width:110px}.brandText{font-size:19px}.topnav button{font-size:9px;padding:7px 5px}
 }
-
-/* MOBILE LANDSCAPE */
 @media(max-width:700px) and (orientation:landscape){
- #app{padding:6px}
- .layout{direction:ltr;grid-template-columns:145px minmax(0,1fr) 170px!important;gap:7px}
- .layout>*{direction:rtl}
- .panel{padding:8px}
- .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
- .rank{padding:6px}
- .rankArt{height:105px}
- .rankBadge{width:95px;height:95px}
- .rank h3{font-size:10px}
- .price{font-size:9px}
- .topbar{padding:6px}
- .brand{min-width:100px}
- .brandText{font-size:18px}
- .topnav button{font-size:9px;padding:7px 5px}
- .hero{min-height:100px;padding:12px}
- .hero h1{font-size:27px}
+ #app{padding:6px}.layout{direction:ltr;grid-template-columns:145px minmax(0,1fr) 170px!important;gap:7px}.layout>*{direction:rtl}
+ .panel{padding:8px}.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ .rank{padding:6px}.rankArt{height:115px}.rank h3{font-size:10px}.price{font-size:9px}
+ .topbar{padding:6px}.brand{min-width:100px}.brandText{font-size:18px}.topnav button{font-size:9px;padding:7px 5px}.hero{min-height:100px;padding:12px}.hero h1{font-size:27px}
 }
-
-/* MOBILE PORTRAIT */
 @media(max-width:700px) and (orientation:portrait){
- .layout{grid-template-columns:1fr;direction:rtl}
- .layout>.menu,.layout>main,.layout>.rightPanel{grid-column:1}
- .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .menu .panelTitle,.promo{grid-column:1/-1}
- .menu button{font-size:11px;text-align:center;justify-content:center;padding:9px 4px}
- .rightPanel{display:block}
- .cards{grid-template-columns:1fr}
+ .layout{grid-template-columns:1fr;direction:rtl}.layout>.menu,.layout>main,.layout>.rightPanel{grid-column:1}
+ .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.menu .panelTitle,.promo{grid-column:1/-1}
+ .menu button{font-size:11px;text-align:center;justify-content:center;padding:9px 4px}.rightPanel{display:block}.cards{grid-template-columns:1fr}
  .rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:5px 2px 12px}
- .rank{padding:5px;border-radius:11px}
- .rankArt{height:95px}
- .rankBadge{width:88px;height:88px}
- .rank h3{font-size:10px;margin:6px 0}
- .price{font-size:8px;margin:5px 0}
- .rank .btn{font-size:9px;padding:7px 3px}
- .topnav{display:none}
+ .rank{padding:5px;border-radius:11px}.rankArt{height:100px}.rank h3{font-size:10px;margin:6px 0}.price{font-size:8px;margin:5px 0}
+ .rank .btn{font-size:9px;padding:7px 3px}.topnav{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -276,66 +197,27 @@ const ranks=[
 const defaultTeam=[
  ["P_A_R_S_A","OWNER"],["SAM88888SMG","CO_OWNER"],["QQQQPPPP","JR OWNER"],["ARAZ","MANEGER"],["ALIBAD123","SENIOR ADMIN"],["ALI2121","SENIOR ADMIN"],["GORBA","ADMIN"],["RARAMANI","MOD"],["ARYA GAMER","TRIAL MOD"],["EMAD","JR HELPER"],["AMIR HOSEIN","HELPER"]
 ];
-const palettes=[
- ["#fff1a8","#e5a323","#74410c"],["#c5ffe1","#17c77b","#075a3a"],["#efffff","#63d9ff","#17619c"],["#f0fcff","#a9d8f4","#456c91"],["#ffb3c0","#e52c4e","#710f29"],
- ["#f7d2ff","#bd42e9","#5d167a"],["#c8f7ff","#29aeea","#10528b"],["#fff0a8","#d99520","#79400c"],["#efc5ff","#a33bd8","#51116e"],["#ffe0a2","#ee772d","#84310e"],
- ["#d7eaff","#3989d8","#183c7b"],["#ffb4bc","#ed293c","#6f0d1a"],["#fff2b0","#d9a83b","#73501a"],["#c6fff0","#26bda0","#075e55"],["#f0d4ff","#ad60e8","#4c176f"]
-];
-const symbols=["G","E","D","AIR","N","VIP","MVP","L","H","T","K","SMG","GOD","SP","HB"];
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function readStore(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v===null?f:v}catch(e){return f}}
 function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("ذخیره‌سازی در مرورگر ناموفق بود.");return false}}
 let team=readStore("smgTeam",defaultTeam),tickets=readStore("smgTickets",[]),ownerLoggedIn=false;
 function money(n){return Number(n).toLocaleString("en-US")+" تومان"}
 
-/* 3D CROWN AND JEWEL MEDALS */
-function rankMedal(i){
- const p=palettes[i],id="medal"+i,s=symbols[i];
- const wing=`
- <path d="M28 49 Q13 20 2 29 L12 43 3 51 19 54 9 65 27 68 18 82 43 76Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2.5"/>
- <path d="M72 49 Q87 20 98 29 L88 43 97 51 81 54 91 65 73 68 82 82 57 76Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2.5"/>
- <path d="M27 53 12 35 M25 63 12 57 M73 53 88 35 M75 63 88 57" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
- <path d="M30 69 17 94 39 85 50 108 61 85 83 94 70 69Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="2"/>
- <path d="M37 73 29 87 43 82 50 98 57 82 71 87 63 73Z" fill="url(#${id}silver)" stroke="#fff" stroke-width="1.5"/>`;
- const crown=`
- <path d="M25 42 13 13 35 28 50 2 65 28 87 13 75 42Z" fill="url(#${id}gold)" stroke="${p[2]}" stroke-width="3"/>
- <path d="M25 38 17 19 37 32 50 10 63 32 83 19 75 38Z" fill="url(#${id}silver)" opacity=".8"/>
- <path d="M24 40 76 40 72 49 28 49Z" fill="url(#${id}gold)" stroke="#fff" stroke-width="1.5"/>
- <circle cx="13" cy="13" r="4.5" fill="${p[0]}" stroke="#fff" stroke-width="1.5"/>
- <circle cx="50" cy="3" r="5" fill="${p[0]}" stroke="#fff" stroke-width="1.5"/>
- <circle cx="87" cy="13" r="4.5" fill="${p[0]}" stroke="#fff" stroke-width="1.5"/>`;
- const font=s.length>5?10:s.length>3?13:s.length>2?16:21;
- return `<svg class="rankBadge" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="${s}">
- <defs>
- <linearGradient id="${id}gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".16" stop-color="${p[0]}"/><stop offset=".38" stop-color="${p[1]}"/><stop offset=".58" stop-color="#fff0a8"/><stop offset=".78" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>
- <linearGradient id="${id}silver" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="${p[0]}"/><stop offset=".65" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>
- <linearGradient id="${id}gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".2" stop-color="${p[0]}"/><stop offset=".55" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>
- <radialGradient id="${id}glow"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- </defs>
- ${wing}
- <path d="M50 35 88 47 82 76 Q70 99 50 108 Q30 99 18 76 L12 47Z" fill="#030914" stroke="${p[2]}" stroke-width="3"/>
- <path d="M50 37 84 49 78 74 Q68 94 50 102 Q32 94 22 74 L16 49Z" fill="url(#${id}gold)" stroke="#fff" stroke-width="1.5"/>
- <path d="M50 43 76 52 71 73 Q63 87 50 95 Q37 87 29 73 L24 52Z" fill="#081727" stroke="${p[0]}" stroke-width="2.5"/>
- <path d="M50 44 50 95 M24 52 50 64 76 52 M29 73 50 64 71 73" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
- <path d="M50 47 69 63 50 87 31 63Z" fill="url(#${id}gem)" stroke="#fff" stroke-width="2"/>
- <path d="M50 47 50 87 M31 63 69 63 M50 47 69 63 50 87" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.2"/>
- <path d="M37 60 49 49 45 65Z" fill="#fff" opacity=".7"/>
- ${crown}
- <text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="1000" font-size="${font}" fill="#fff" stroke="${p[2]}" stroke-width="2" paint-order="stroke" style="filter:drop-shadow(0 2px 2px #000)">${s}</text>
- <circle cx="10" cy="51" r="3.5" fill="#fff" stroke="${p[1]}" stroke-width="1.5"/><circle cx="90" cy="51" r="3.5" fill="#fff" stroke="${p[1]}" stroke-width="1.5"/>
- <circle cx="19" cy="82" r="3" fill="${p[0]}" stroke="#fff" stroke-width="1"/><circle cx="81" cy="82" r="3" fill="${p[0]}" stroke="#fff" stroke-width="1"/>
- <path d="M31 49 38 54 M69 54 76 49" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
- <ellipse cx="35" cy="55" rx="12" ry="22" fill="url(#${id}glow)" opacity=".4"/>
- <path d="M50 13 53 20 61 21 55 26 57 34 50 30 43 34 45 26 39 21 47 20Z" fill="#fff4b7" stroke="${p[1]}" stroke-width="1"/>
- </svg>`;
-}
+/* هر مدال از خانه جداگانه تصویر سه‌بعدی برداشته می‌شود */
 function renderRanks(){
- document.getElementById("rankGrid").innerHTML=ranks.map((r,i)=>`
- <article class="rank" style="--c:${r[2]}">
-  <div class="rankArt">${rankMedal(i)}</div><h3>${safe(r[0])}</h3>
-  <div class="price">🪙 ${money(r[1])}</div>
-  <button class="btn" style="width:100%" onclick="buyRank(${i})">🛒 خرید</button>
- </article>`).join("");
+ const grid=document.getElementById("rankGrid");
+ grid.innerHTML=ranks.map((r,i)=>{
+  const col=i%5,row=Math.floor(i/5);
+  const x=col*25,y=row*50;
+  return `<article class="rank" style="--c:${r[2]}">
+   <div class="rankArt">
+    <div class="rankBadge" role="img" aria-label="مدال ${safe(r[0])}" style="background-position:${x}% ${y}%"></div>
+   </div>
+   <h3>${safe(r[0])}</h3>
+   <div class="price">🪙 ${money(r[1])}</div>
+   <button class="btn" onclick="buyRank(${i})">🛒 خرید</button>
+  </article>`;
+ }).join("");
 }
 function showPage(id,btn){
  const el=document.getElementById(id);if(!el)return;
