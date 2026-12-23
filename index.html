@@ -7,9 +7,9 @@
 <title>SMG NETWORK</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050914;--panel:#0b1524;--line:#31556d;--cyan:#42dfff;--gold:#ffce66;--muted:#a9bacb}
+:root{--bg:#f4f8fc;--panel:#fff;--line:#cbdce9;--cyan:#168db5;--gold:#d79a20;--muted:#607487}
 *{box-sizing:border-box}
-body{margin:0;background:#050914;color:#f4f8ff;font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% 0%,#183b53 0,transparent 50%),linear-gradient(130deg,#050914,#0a1422 55%,#050914)}
+body{margin:0;background:#f4f8fc;color:#172b3d;font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% 0%,#dceefa 0,transparent 58%),linear-gradient(130deg,#f8fbff,#edf5fb 55%,#f8fbff)}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 #app{max-width:1700px;margin:auto;padding:12px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -20,17 +20,18 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 @keyframes turnPhone{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
 .rotateBox h2{color:#ffcf66;font-size:23px}.rotateBox p{color:#d5e7f4;line-height:2;font-size:14px}.rotateBox small{color:#8da9bb}
 @media(max-width:700px) and (orientation:portrait){#rotateGuide{display:flex}}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 14px;border:1px solid #34718a;border-radius:15px;background:linear-gradient(100deg,#071321,#102c40,#071321);box-shadow:0 0 24px #00bfff20;position:relative;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 14px;border:1px solid #a9cddd;border-radius:15px;background:linear-gradient(100deg,#fff,#eaf5fc,#fff);box-shadow:0 5px 22px #547b9620;position:relative;overflow:hidden}
 .brand{display:flex;align-items:center;gap:9px;min-width:170px}
 .brandIcon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1ad,#d68c1c 55%,#59320b);border:2px solid #ffe18a;color:#422707;font-size:26px;box-shadow:0 0 18px #ffbd3e66}
-.brandText{font-size:24px;font-weight:1000;text-shadow:0 0 12px #42cfff}.brandText small{display:block;color:#ffcc5e;font-size:10px;letter-spacing:4px;text-align:center}
+.brandText{font-size:24px;font-weight:1000;color:#174c69;text-shadow:0 0 10px #7edcff55}
+.brandText small{display:block;color:#c78b19;font-size:10px;letter-spacing:4px;text-align:center}
 .topnav{display:flex;justify-content:center;align-items:center;gap:3px;flex:1;flex-wrap:wrap}
-.topnav button{color:#d5e8f4;background:transparent;padding:9px 11px;border-radius:9px;font-size:11px;font-weight:800;transition:.2s}
-.topnav button:hover,.topnav button.active{background:#12374e;color:white;box-shadow:inset 0 0 0 1px #42dfff}
-.userbox{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #8a682e;border-radius:12px;background:#151c25}
+.topnav button{color:#31536a;background:transparent;padding:9px 11px;border-radius:9px;font-size:11px;font-weight:800;transition:.2s;border:0}
+.topnav button:hover,.topnav button.active{background:#d9f1fb;color:#075b7d;box-shadow:inset 0 0 0 1px #69c9e8}
+.userbox{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #e2c47e;border-radius:12px;background:#fff;color:#253b4c}
 .userbox b{font-size:11px}.userbox small{display:block;color:#ff5968;font-size:9px}.userbox span{font-size:22px}
 .christmasLights{height:13px;display:flex;justify-content:space-around;align-items:center;margin:0 12px 5px;position:relative}
-.christmasLights:before{content:"";position:absolute;top:3px;left:0;right:0;height:2px;background:#52717a}
+.christmasLights:before{content:"";position:absolute;top:3px;left:0;right:0;height:2px;background:#9ab7c5}
 .bulb{width:8px;height:11px;border-radius:50%;z-index:1;animation:bulbGlow 1.4s infinite alternate;box-shadow:0 0 11px currentColor}
 .bulb:nth-child(4n+1){color:#ff394d;background:#ff394d}
 .bulb:nth-child(4n+2){color:#36e9a1;background:#36e9a1;animation-delay:.3s}
@@ -38,69 +39,83 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .bulb:nth-child(4n){color:#ffcf53;background:#ffcf53;animation-delay:.9s}
 @keyframes bulbGlow{to{opacity:.35;filter:brightness(.65)}}
 .christmasCorner{position:fixed;bottom:5px;left:8px;z-index:45;font-size:30px;pointer-events:none;filter:drop-shadow(0 0 8px #f4c55a);animation:gift 4s infinite}
-.hero{margin:11px 0 13px;min-height:145px;border:1px solid #397f9d;border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#19728e 0,transparent 50%),linear-gradient(110deg,#061321,#103c55 48%,#071321);box-shadow:0 0 28px #00bfff22;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hero{margin:11px 0 13px;min-height:145px;border:1px solid #8fc9df;border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#a9e8f7 0,transparent 55%),linear-gradient(110deg,#e9f7ff,#ccecf8 48%,#f4fbff);box-shadow:0 6px 25px #5aa9c522;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
 .hero:before{content:"✦ ❄ ✧ ❄ ✦ ❄ ✧";position:absolute;inset:12px auto auto 15px;color:#ffffffa0;letter-spacing:8px;font-size:19px;animation:twinkle 2s infinite alternate}
 .hero:after{content:"🎄";position:absolute;right:5%;bottom:-27px;font-size:85px;opacity:.35}
-.heroContent{position:relative;z-index:2}.hero h1{font-size:clamp(30px,5vw,53px);margin:0;color:#f5fbff;text-shadow:0 3px #153d56,0 0 20px #48dfff;font-weight:1000}
-.hero h1 span{color:#ffce61}.hero p{margin:4px;color:#d4eaf5;font-size:12px}
+.heroContent{position:relative;z-index:2}
+.hero h1{font-size:clamp(30px,5vw,53px);margin:0;color:#164d69;text-shadow:0 2px #fff,0 0 18px #65cbe8;font-weight:1000}
+.hero h1 span{color:#c78b19}.hero p{margin:4px;color:#45677d;font-size:12px}
 .heroDecor{position:absolute;font-size:54px;filter:drop-shadow(0 0 10px #fff)}.heroDecor.left{left:8%;top:24px}.heroDecor.right{right:8%;top:24px}
-.heroBadge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 15px;border:1px solid #ffffff55;border-radius:30px;background:#06121ebd;color:#ffe5a7;font-size:11px;font-weight:900}
+.heroBadge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 15px;border:1px solid #e3c77f;border-radius:30px;background:#ffffffd9;color:#77500b;font-size:11px;font-weight:900}
 .pulse{width:8px;height:8px;border-radius:50%;background:#ffcf66;box-shadow:0 0 12px #ffcf66;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
 @keyframes twinkle{to{opacity:.3;transform:translateY(5px)}}
 .layout{display:grid;direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px;gap:12px;align-items:start}
 .layout>*{direction:rtl;min-width:0}.layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block}
-.panel{background:linear-gradient(150deg,#102235,#07121f);border:1px solid #2c566e;border-radius:15px;padding:12px;box-shadow:0 8px 25px #0006,inset 0 1px #ffffff0b}
-.panelTitle{font-size:14px;font-weight:900;padding:2px 0 10px;border-bottom:1px solid #28465a;margin-bottom:8px}
-.menu button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c5d8e6;text-align:right;font-size:12px;margin:3px 0;transition:.2s}
-.menu button:hover,.menu button.active{color:white;background:linear-gradient(90deg,#0d354a,#11283a);border-color:#3ccbed;box-shadow:0 0 13px #00cfff20;transform:translateX(-2px)}
-.promo{margin-top:14px;padding:12px;border:1px solid #35576b;border-radius:12px;text-align:center;background:#10273a}
-.promo .gift{font-size:38px;display:block;animation:gift 3s infinite}.promo b{font-size:12px}.promo p{font-size:10px;color:var(--muted);line-height:1.9}
+.panel{background:linear-gradient(150deg,#fff,#f0f7fc);border:1px solid #c5dbe8;border-radius:15px;padding:12px;box-shadow:0 7px 22px #46657d16}
+.panelTitle{font-size:14px;font-weight:900;padding:2px 0 10px;border-bottom:1px solid #d6e5ee;margin-bottom:8px;color:#23465d}
+.menu button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#38576b;text-align:right;font-size:12px;margin:3px 0;transition:.2s}
+.menu button:hover,.menu button.active{color:#075b7d;background:linear-gradient(90deg,#e1f5fc,#f1faff);border-color:#77c9e2;transform:translateX(-2px)}
+.promo{margin-top:14px;padding:12px;border:1px solid #c6dce9;border-radius:12px;text-align:center;background:#f1f9fd}
+.promo .gift{font-size:38px;display:block;animation:gift 3s infinite}.promo b{font-size:12px}.promo p{font-size:10px;color:#607487;line-height:1.9}
 @keyframes gift{50%{transform:translateY(-5px) rotate(5deg)}}
-.promo button{width:100%;background:#087e54;color:white;border-radius:8px;padding:8px;font-size:11px;font-weight:900}
+.promo button{width:100%;background:#087e54;color:white;border-radius:8px;padding:8px;font-size:11px;font-weight:900;border:0}
 main{min-width:0}.section{display:none;animation:appear .35s ease}.section.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;margin-bottom:10px;border:1px solid #2d5a71;border-radius:12px;background:linear-gradient(100deg,#0c1b2b,#102c40)}
-.sectionHead h2{margin:0;font-size:15px}.muted{font-size:10px;color:var(--muted)}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;margin-bottom:10px;border:1px solid #c1dce9;border-radius:12px;background:linear-gradient(100deg,#f0f8fc,#e2f2fa);color:#23465d}
+.sectionHead h2{margin:0;font-size:15px}.muted{font-size:10px;color:#607487}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:linear-gradient(145deg,#102235,#091521);border:1px solid #28546b;border-radius:14px;padding:14px;box-shadow:0 8px 22px #0005;transition:.25s}
+.card{background:linear-gradient(145deg,#fff,#f1f7fb);border:1px solid #c9dce8;border-radius:14px;padding:14px;box-shadow:0 6px 18px #47677d16;color:#20384b;transition:.25s}
 .card:hover{border-color:#3ba7c7;transform:translateY(-2px)}
-.card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);line-height:1.9}
+.card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:#607487;line-height:1.9}
 .newsIcon{font-size:30px;display:inline-block;animation:gift 3s infinite}
 .rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 5px 14px;align-items:stretch}
-.rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:9px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#182c40 0%,#091725 55%,#030912 100%);box-shadow:inset 0 0 20px #ffffff0b,0 5px 13px #000b,0 0 12px color-mix(in srgb,var(--c) 55%,transparent);transition:.3s;animation:rankIn .5s both}
+.rank{--c:#e4b54e;position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:9px;border-radius:15px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#fff 0%,#f1f7fc 58%,#e6f0f7 100%);box-shadow:inset 0 0 18px #ffffff,0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent);transition:.3s;animation:rankIn .5s both}
 .rank:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 0 28px var(--c),inset 0 0 20px #ffffff15}
 .rank:before{content:"";position:absolute;inset:-70% -30%;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#ffffff38 50%,transparent 58%);transform:translateX(-100%) rotate(18deg);transition:.8s}
 .rank:hover:before{transform:translateX(100%) rotate(18deg)}
 .rank:after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent)}
 @keyframes rankIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-.rankArt{height:158px;display:grid;place-items:center;position:relative;border-radius:11px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 35%,transparent),transparent 68%),linear-gradient(145deg,#142a40,#06101d);border:1px solid color-mix(in srgb,var(--c) 65%,#ffffff);box-shadow:inset 0 0 24px #000b,0 0 13px color-mix(in srgb,var(--c) 45%,transparent)}
+.rankArt{height:158px;display:grid;place-items:center;position:relative;border-radius:11px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);border:1px solid color-mix(in srgb,var(--c) 65%,#ffffff);box-shadow:inset 0 0 20px #fff,0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}
 .rankArt:before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:8px;pointer-events:none}
 .rankArt:after{content:"✦  ✧  ✦";position:absolute;top:5px;left:0;right:0;color:#fff;font-size:11px;letter-spacing:12px;text-shadow:0 0 9px var(--c);pointer-events:none}
-.rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 7px 7px #000) drop-shadow(0 0 11px var(--c));animation:medalFloat 3s ease-in-out infinite;position:relative;z-index:1}
+.rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c));animation:medalFloat 3s ease-in-out infinite;position:relative;z-index:1}
 .rank:nth-child(even) .rankSprite{animation-delay:-1.5s}
 @keyframes medalFloat{50%{transform:translateY(-5px) scale(1.025)}}
-.rank h3{font-size:13px;margin:8px 0;color:#fff;text-shadow:0 0 9px var(--c);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
-.price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#f2f7ff}
-.btn{padding:8px 12px;border-radius:8px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s}
+.rank h3{font-size:13px;margin:8px 0;color:#1e3547;text-shadow:0 0 7px color-mix(in srgb,var(--c) 25%,transparent);font-weight:1000;overflow-wrap:anywhere;letter-spacing:.3px}
+.price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#28475d}
+.btn{padding:8px 12px;border-radius:8px;font-size:11px;font-weight:900;background:linear-gradient(110deg,#087d55,#12c887);color:white;box-shadow:0 4px 12px #00bd7830;transition:.2s;border:0}
 .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
-.btn.secondary{background:#153348;color:#9beaff;border:1px solid #28617a}
-.btn.danger{background:#491d2a;color:#ff9eaa;border:1px solid #8e3446}
+.btn.secondary{background:#e5f5fc;color:#17627e;border:1px solid #9acddd}
+.btn.danger{background:#fff0f2;color:#b43b50;border:1px solid #e5a3ad}
 .btn.gold{background:linear-gradient(110deg,#8e5d16,#e9bd57);color:#211605}
 .rank .btn{border:1px solid var(--c);background:linear-gradient(180deg,var(--c),#17202c);color:white;box-shadow:0 0 12px var(--c);padding:9px 8px;font-size:11px;width:100%}
-input,textarea,select{width:100%;padding:11px 12px;border:1px solid #31546b;border-radius:9px;margin:6px 0 12px;background:#071522;color:white}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #bfd4e2;border-radius:9px;margin:6px 0 12px;background:#fff;color:#20384b}
 input:focus,textarea:focus,select:focus{outline:2px solid #27c7ed}
+input::placeholder,textarea::placeholder{color:#91a4b2}
 textarea{min-height:110px;resize:vertical}label{font-size:12px;font-weight:800}
-.member{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #244357;padding:10px 0;font-size:11px}
-.member:last-child{border-bottom:0}.tag{font-size:9px;background:#153b37;color:#7affc3;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.stat{padding:11px;background:#10273a;border:1px solid #274b62;border-radius:11px;margin:8px 0}
-.stat b{font-size:12px;display:block}.stat small{font-size:10px;color:var(--muted)}
-.notice{background:#382c16;color:#ffdfa0;border:1px solid #775a28;border-radius:11px;padding:11px;font-size:11px;line-height:1.9;margin-top:12px}
-.ticketItem{border:1px solid #31546b;padding:12px;border-radius:11px;margin:10px 0}.ticketItem p{font-size:12px;overflow-wrap:anywhere}
-footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
+.member{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #d8e6ee;padding:10px 0;font-size:11px;color:#29485d}
+.member:last-child{border-bottom:0}.tag{font-size:9px;background:#e4f8ee;color:#16804f;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.stat{padding:11px;background:#f0f7fb;border:1px solid #cbdde8;border-radius:11px;margin:8px 0;color:#28475d}
+.stat b{font-size:12px;display:block}.stat small{font-size:10px;color:#647b8d}
+.notice{background:#fff8e8;color:#795817;border:1px solid #e7ce91;border-radius:11px;padding:11px;font-size:11px;line-height:1.9;margin-top:12px}
+.ticketItem{border:1px solid #c7dce8;background:#fff;padding:12px;border-radius:11px;margin:10px 0}.ticketItem p{font-size:12px;overflow-wrap:anywhere}
+footer{text-align:center;color:#708797;padding:22px;font-size:11px}
 #santa{position:fixed;left:-180px;top:80px;z-index:60;width:120px;pointer-events:none;animation:santaFly 25s linear infinite;filter:drop-shadow(0 8px 10px #0008)}
 #santa svg{width:100%}
 @keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
+#loadingScreen{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(circle at center,#fff 0,#eaf7ff 55%,#d9edf8 100%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loadingLogo{font-size:clamp(48px,12vw,82px);font-weight:1000;letter-spacing:5px;color:#087da8;text-shadow:0 4px 0 #fff,0 0 28px #63d7ff;animation:smgPulse 1s ease-in-out infinite alternate}
+.loadingLogo span{color:#d99b25}
+.loadingSub{font-size:12px;letter-spacing:7px;color:#56758a;font-weight:900}
+.loadingTrack{width:min(220px,55vw);height:5px;border-radius:20px;background:#c9e4f0;overflow:hidden}
+.loadingTrack i{display:block;width:40%;height:100%;border-radius:20px;background:linear-gradient(90deg,#159bc4,#e4b34e);animation:loadingMove .9s ease-in-out infinite alternate}
+@keyframes smgPulse{to{transform:scale(1.07);filter:brightness(1.18)}}
+@keyframes loadingMove{from{transform:translateX(0)}to{transform:translateX(150%)}}
+#sectionTransition{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4faffef;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+#sectionTransition.show{opacity:1;visibility:visible}
+#sectionTransition .loadingLogo{font-size:clamp(42px,10vw,68px)}
 @media(min-width:701px){.layout{direction:ltr;grid-template-columns:205px minmax(0,1fr) 220px;gap:10px}.layout>*{direction:rtl}.layout>.menu{grid-column:1}.layout>main{grid-column:2}.layout>.rightPanel{grid-column:3;display:block}.rankGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px) and (min-width:701px){
 #app{padding:7px}.layout{direction:ltr;grid-template-columns:155px minmax(0,1fr) 175px;gap:7px}.panel{padding:8px}
@@ -122,61 +137,12 @@ footer{text-align:center;color:#839cac;padding:22px;font-size:11px}
 .rank .btn{font-size:9px;padding:7px 3px}.topnav{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
-/* ===== SMG LIGHT DAY THEME ===== */
-:root{--bg:#f4f8fc;--panel:#ffffff;--line:#cbdce9;--cyan:#168db5;--gold:#d79a20;--muted:#607487}
-body{background:#f4f8fc!important;color:#172b3d!important;background-image:radial-gradient(ellipse at 50% 0%,#dceefa 0,transparent 58%),linear-gradient(130deg,#f8fbff,#edf5fb 55%,#f8fbff)!important}
-.topbar{background:linear-gradient(100deg,#fff,#eaf5fc,#fff)!important;border-color:#a9cddd;box-shadow:0 5px 22px #547b9620}
-.brandText{color:#174c69;text-shadow:0 0 10px #7edcff55}
-.topnav button{color:#31536a}.topnav button:hover,.topnav button.active{background:#d9f1fb;color:#075b7d;box-shadow:inset 0 0 0 1px #69c9e8}
-.userbox{background:#fff;border-color:#e2c47e;color:#253b4c}
-.hero{background:radial-gradient(ellipse at 50% 115%,#a9e8f7 0,transparent 55%),linear-gradient(110deg,#e9f7ff,#ccecf8 48%,#f4fbff);border-color:#8fc9df;box-shadow:0 6px 25px #5aa9c522}
-.hero h1{color:#164d69;text-shadow:0 2px #fff,0 0 18px #65cbe8}.hero h1 span{color:#c78b19}.hero p{color:#45677d}
-.heroBadge{background:#ffffffd9;color:#77500b;border-color:#e3c77f}
-.layout .panel,.panel{background:linear-gradient(150deg,#fff,#f0f7fc)!important;border-color:#c5dbe8;box-shadow:0 7px 22px #46657d16}
-.panelTitle{color:#23465d;border-color:#d6e5ee}
-.menu button{color:#38576b}.menu button:hover,.menu button.active{color:#075b7d;background:linear-gradient(90deg,#e1f5fc,#f1faff);border-color:#77c9e2}
-.promo{background:#f1f9fd;border-color:#c6dce9}.promo p{color:#607487}
-.sectionHead{background:linear-gradient(100deg,#f0f8fc,#e2f2fa);border-color:#c1dce9;color:#23465d}
-.card{background:linear-gradient(145deg,#fff,#f1f7fb);border-color:#c9dce8;box-shadow:0 6px 18px #47677d16;color:#20384b}
-.card p,.muted{color:#607487}
-.rank{background:linear-gradient(150deg,#fff 0%,#f1f7fc 58%,#e6f0f7 100%);box-shadow:inset 0 0 18px #ffffff,0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent)}
-.rankArt{background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);box-shadow:inset 0 0 20px #fff,0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}
-.rankSprite{filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c))}
-.rank h3{color:#1e3547;text-shadow:0 0 7px color-mix(in srgb,var(--c) 25%,transparent)}
-.price{color:#28475d}
-input,textarea,select{background:#fff;color:#20384b;border-color:#bfd4e2}
-input::placeholder,textarea::placeholder{color:#91a4b2}
-.stat{background:#f0f7fb;border-color:#cbdde8;color:#28475d}.stat small{color:#647b8d}
-.notice{background:#fff8e8;color:#795817;border-color:#e7ce91}
-.ticketItem{border-color:#c7dce8;background:#fff}
-.member{border-color:#d8e6ee;color:#29485d}
-footer{color:#708797}
-.christmasLights:before{background:#9ab7c5}
-
-/* لودینگ اصلی سایت */
-#loadingScreen{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(circle at center,#fff 0,#eaf7ff 55%,#d9edf8 100%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
-#loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loadingLogo{font-size:clamp(48px,12vw,82px);font-weight:1000;letter-spacing:5px;color:#087da8;text-shadow:0 4px 0 #fff,0 0 28px #63d7ff;animation:smgPulse 1s ease-in-out infinite alternate}
-.loadingLogo span{color:#d99b25}
-.loadingSub{font-size:12px;letter-spacing:7px;color:#56758a;font-weight:900}
-.loadingTrack{width:min(220px,55vw);height:5px;border-radius:20px;background:#c9e4f0;overflow:hidden}
-.loadingTrack i{display:block;width:40%;height:100%;border-radius:20px;background:linear-gradient(90deg,#159bc4,#e4b34e);animation:loadingMove .9s ease-in-out infinite alternate}
-@keyframes smgPulse{to{transform:scale(1.07);filter:brightness(1.18)}}
-@keyframes loadingMove{from{transform:translateX(0)}to{transform:translateX(150%)}}
-
-/* لودینگ هنگام جابه‌جایی بین بخش‌ها */
-#sectionTransition{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4faffef;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
-#sectionTransition.show{opacity:1;visibility:visible}
-#sectionTransition .loadingLogo{font-size:clamp(42px,10vw,68px)}
-@media(prefers-reduced-motion:reduce){#loadingScreen *,#sectionTransition *{animation:none!important}}
 </style>
 </head>
 <body>
 
-<!-- آهنگ کریسمس -->
 <audio id="snowmanMusic" preload="auto">
-<source src="./Jimin-Snowman%20-musicdel.ir%20128.mp3" type="audio/mp4">
+<source src="./Jimin-Snowman%20-musicdel.ir%20128.mp3" type="audio/mpeg">
 </audio>
 
 <div id="loadingScreen" aria-label="در حال بارگذاری SMG">
@@ -184,26 +150,56 @@ footer{color:#708797}
 <div class="loadingSub">NETWORK</div>
 <div class="loadingTrack"><i></i></div>
 </div>
+
 <div id="sectionTransition" aria-hidden="true">
 <div class="loadingLogo">SMG<span>.</span></div>
 <div class="loadingSub">LOADING SECTION</div>
 <div class="loadingTrack"><i></i></div>
 </div>
-<div id="rotateGuide"><div class="rotateBox"><span class="rotateIcon">📱</span><h2>گوشی را بچرخان!</h2><p>برای دیدن سایت SMG با بهترین کیفیت، لطفاً گوشی خود را به حالت افقی بچرخانید.</p><small>با چرخاندن گوشی، این پیام خودکار ناپدید می‌شود.</small></div></div>
+
+<div id="rotateGuide">
+<div class="rotateBox">
+<span class="rotateIcon">📱</span>
+<h2>گوشی را بچرخان!</h2>
+<p>برای دیدن سایت SMG با بهترین کیفیت، لطفاً گوشی خود را به حالت افقی بچرخانید.</p>
+<small>با چرخاندن گوشی، این پیام خودکار ناپدید می‌شود.</small>
+</div>
+</div>
+
 <div id="snow"></div>
 <div class="christmasCorner">🎄🎁</div>
+
 <div id="app">
 <div class="christmasLights" aria-hidden="true">
-<i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+<i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+<i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+<i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+<i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
 </div>
+
 <header class="topbar">
 <div class="brand"><div class="brandIcon">👑</div><div class="brandText">SMG<small>NETWORK</small></div></div>
 <nav class="topnav">
-<button class="active" onclick="showPage('home',this)">⌂ صفحه اصلی</button><button onclick="showPage('shop',this)">♜ فروشگاه</button><button onclick="showPage('team',this)">♟ تیم مدیریت</button><button onclick="showPage('ticket',this)">♧ تیکت</button><button onclick="showPage('rules',this)">⚖ قوانین</button><button onclick="showPage('contact',this)">✉ تماس با ما</button>
+<button class="active" onclick="showPage('home',this)">⌂ صفحه اصلی</button>
+<button onclick="showPage('shop',this)">♜ فروشگاه</button>
+<button onclick="showPage('team',this)">♟ تیم مدیریت</button>
+<button onclick="showPage('ticket',this)">♧ تیکت</button>
+<button onclick="showPage('rules',this)">⚖ قوانین</button>
+<button onclick="showPage('contact',this)">✉ تماس با ما</button>
 </nav>
-<div class="userbox"><span>👑</span><div><b>P_A_R_S_A</b><small>OWNER</small></div><button onclick="showPage('owner')" style="background:none;color:white">⚙</button></div>
+<div class="userbox"><span>👑</span><div><b>P_A_R_S_A</b><small>OWNER</small></div><button onclick="showPage('owner')" style="background:none;color:#253b4c;border:0">⚙</button></div>
 </header>
-<div class="hero"><span class="heroDecor left">🎅</span><span class="heroDecor right">🎄</span><div class="heroContent"><h1>SMG <span>NETWORK</span></h1><p>❄ MERRY CHRISTMAS • PLAY • SHOP • ENJOY ❄</p><div class="heroBadge"><span class="pulse"></span> به شبکه SMG خوش آمدید!</div></div></div>
+
+<div class="hero">
+<span class="heroDecor left">🎅</span>
+<span class="heroDecor right">🎄</span>
+<div class="heroContent">
+<h1>SMG <span>NETWORK</span></h1>
+<p>❄ MERRY CHRISTMAS • PLAY • SHOP • ENJOY ❄</p>
+<div class="heroBadge"><span class="pulse"></span> به شبکه SMG خوش آمدید!</div>
+</div>
+</div>
+
 <div class="layout">
 <aside class="panel menu">
 <div class="panelTitle">☰ منوی اصلی</div>
@@ -214,8 +210,14 @@ footer{color:#708797}
 <button data-page="rules" onclick="showPage('rules',this)"><span>🛡 قوانین</span><span>›</span></button>
 <button data-page="contact" onclick="showPage('contact',this)"><span>✉ تماس با ما</span><span>›</span></button>
 <button data-page="owner" onclick="showPage('owner',this)"><span>🔐 پنل OWNER</span><span>›</span></button>
-<div class="promo"><span class="gift">🎁</span><b>سرور ماینکرفت SMG</b><p>با بهترین امکانات و پشتیبانی در کنار شما هستیم!</p><button onclick="showPage('shop')">JOIN NOW</button></div>
+<div class="promo">
+<span class="gift">🎁</span>
+<b>سرور ماینکرفت SMG</b>
+<p>با بهترین امکانات و پشتیبانی در کنار شما هستیم!</p>
+<button onclick="showPage('shop')">JOIN NOW</button>
+</div>
 </aside>
+
 <main>
 <section id="home" class="section active">
 <div class="sectionHead"><h2>👑 به SMG NETWORK خوش آمدید</h2><span class="muted">صفحه اصلی</span></div>
@@ -227,10 +229,18 @@ footer{color:#708797}
 </div>
 <div class="notice">📢 آی‌پی سرور به‌زودی اعلام می‌شود!</div>
 </section>
-<section id="shop" class="section"><div class="sectionHead"><h2>🏆 فروشگاه رنک‌ها</h2><span class="muted">۱۵ رنک ویژه</span></div><p class="muted">رنک موردنظر خود را انتخاب کنید. قیمت‌ها به تومان هستند.</p><div id="rankGrid" class="rankGrid"></div></section>
-<section id="team" class="section"><div class="sectionHead"><h2>👑 تیم مدیریت سرور</h2></div><div id="teamList" class="card"></div></section>
 
-<!-- بخش تیکت با لینک روبیکا -->
+<section id="shop" class="section">
+<div class="sectionHead"><h2>🏆 فروشگاه رنک‌ها</h2><span class="muted">۱۵ رنک ویژه</span></div>
+<p class="muted">رنک موردنظر خود را انتخاب کنید. قیمت‌ها به تومان هستند.</p>
+<div id="rankGrid" class="rankGrid"></div>
+</section>
+
+<section id="team" class="section">
+<div class="sectionHead"><h2>👑 تیم مدیریت سرور</h2></div>
+<div id="teamList" class="card"></div>
+</section>
+
 <section id="ticket" class="section">
 <div class="sectionHead"><h2>🎫 پشتیبانی و ثبت تیکت</h2><span class="muted">پشتیبانی روبیکا</span></div>
 <div class="card" style="text-align:center;padding:clamp(20px,5vw,38px)">
@@ -247,9 +257,16 @@ footer{color:#708797}
 </div>
 </section>
 
-<section id="rules" class="section"><div class="sectionHead"><h2>🛡 قوانین سرور</h2></div><div class="card"><p>۱. احترام به تمام بازیکنان الزامی است.</p><p>۲. استفاده از چیت و ابزار غیرمجاز ممنوع است.</p><p>۳. توهین و ایجاد مزاحمت ممنوع است.</p><p>۴. با تیم مدیریت همکاری کنید.</p></div></section>
+<section id="rules" class="section">
+<div class="sectionHead"><h2>🛡 قوانین سرور</h2></div>
+<div class="card">
+<p>۱. احترام به تمام بازیکنان الزامی است.</p>
+<p>۲. استفاده از چیت و ابزار غیرمجاز ممنوع است.</p>
+<p>۳. توهین و ایجاد مزاحمت ممنوع است.</p>
+<p>۴. با تیم مدیریت همکاری کنید.</p>
+</div>
+</section>
 
-<!-- بخش تماس با ما -->
 <section id="contact" class="section">
 <div class="sectionHead"><h2>✉ تماس با ما</h2></div>
 <div class="card" style="text-align:center;padding:clamp(20px,5vw,38px)">
@@ -267,185 +284,406 @@ footer{color:#708797}
 
 <section id="owner" class="section">
 <div class="sectionHead"><h2>🔐 پنل OWNER</h2></div>
-<div class="card" id="ownerLogin"><label for="ownerPassword">رمز ورود OWNER</label><input id="ownerPassword" type="password" placeholder="رمز ورود"><button class="btn" onclick="loginOwner()">ورود به پنل</button></div>
-<div id="ownerPanel" style="display:none">
-<div class="card"><div class="sectionHead"><h3>مدیریت اعضا</h3><button class="btn secondary" onclick="logoutOwner()">خروج</button></div>
-<label for="newMember">نام عضو</label><input id="newMember" placeholder="نام کاربری">
-<label for="newRole">سمت</label><select id="newRole"><option>ADMIN</option><option>MOD</option><option>HELPER</option><option>TRIAL MOD</option><option>OWNER</option></select>
-<button class="btn" onclick="addMember()">افزودن عضو</button><div id="ownerMembers"></div>
+<div class="card" id="ownerLogin">
+<label for="ownerPassword">رمز ورود OWNER</label>
+<input id="ownerPassword" type="password" placeholder="رمز ورود">
+<button class="btn" onclick="loginOwner()">ورود به پنل</button>
 </div>
-<div class="card" style="margin-top:12px"><div class="sectionHead"><h3>تیکت‌ها</h3><button class="btn secondary" onclick="exportTickets()">خروجی JSON</button></div><div id="ownerTickets"></div></div>
+<div id="ownerPanel" style="display:none">
+<div class="card">
+<div class="sectionHead"><h3>مدیریت اعضا</h3><button class="btn secondary" onclick="logoutOwner()">خروج</button></div>
+<label for="newMember">نام عضو</label>
+<input id="newMember" placeholder="نام کاربری">
+<label for="newRole">سمت</label>
+<select id="newRole">
+<option>ADMIN</option><option>MOD</option><option>HELPER</option><option>TRIAL MOD</option><option>OWNER</option>
+</select>
+<button class="btn" onclick="addMember()">افزودن عضو</button>
+<div id="ownerMembers"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="sectionHead"><h3>تیکت‌ها</h3><button class="btn secondary" onclick="exportTickets()">خروجی JSON</button></div>
+<div id="ownerTickets"></div>
+</div>
 </div>
 </section>
 </main>
-<aside class="panel rightPanel"><div class="panelTitle">👑 تیم مدیریت سرور</div><div id="teamMini"></div><div class="panelTitle" style="margin-top:16px">📢 آخرین اخبار</div>
-<div class="stat"><b>🎄 جشن کریسمس</b><small>اخبار و رویدادهای ویژه</small></div><div class="stat"><b>🔷 آپدیت جدید سرور</b><small>به‌زودی اعلام می‌شود</small></div><div class="stat"><b>🎁 تخفیف ویژه رنک‌ها</b><small>فروشگاه رنک SMG</small></div>
+
+<aside class="panel rightPanel">
+<div class="panelTitle">👑 تیم مدیریت سرور</div>
+<div id="teamMini"></div>
+<div class="panelTitle" style="margin-top:16px">📢 آخرین اخبار</div>
+<div class="stat"><b>🎄 جشن کریسمس</b><small>اخبار و رویدادهای ویژه</small></div>
+<div class="stat"><b>🔷 آپدیت جدید سرور</b><small>به‌زودی اعلام می‌شود</small></div>
+<div class="stat"><b>🎁 تخفیف ویژه رنک‌ها</b><small>فروشگاه رنک SMG</small></div>
 </aside>
 </div>
+
 <footer>© SMG NETWORK — Minecraft Server — تمامی حقوق محفوظ است.</footer>
 </div>
-<div id="santa" aria-hidden="true"><svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-<path d="M12 91 Q55 107 130 91 L167 101 Q145 116 96 111 L22 107Z" fill="#9b542b"/><path d="M43 40 Q60 14 99 29 Q132 40 127 79 L105 98 L54 88Z" fill="#c92940"/><path d="M48 68 Q83 52 128 70 Q132 93 105 102 Q62 104 48 68Z" fill="#fff"/><circle cx="81" cy="61" r="3" fill="#222"/><circle cx="105" cy="61" r="3" fill="#222"/><path d="M87 71 Q96 78 103 71" fill="none" stroke="#b65d48" stroke-width="3"/><path d="M43 40 Q63 3 109 26 L139 45 Q102 34 43 40Z" fill="#c92940" stroke="#8c1d2b" stroke-width="3"/><path d="M109 26 Q138 12 146 40 Q149 56 127 58 Q112 51 109 26Z" fill="#c92940"/><ellipse cx="132" cy="58" rx="14" ry="8" fill="#fff"/><path d="M67 95 L65 112 M111 96 L114 112" stroke="#e9b94e" stroke-width="5"/>
-</svg></div>
-<script>"use strict";
 
-/* پخش آهنگ فقط یک بار برای هر مرورگر */
-function startSnowmanMusic(){
- const audio=document.getElementById("snowmanMusic");
- if(!audio)return;
- if(localStorage.getItem("smgSnowmanPlayed_v1")==="yes")return;
+<div id="santa" aria-hidden="true">
+<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 91 Q55 107 130 91 L167 101 Q145 116 96 111 L22 107Z" fill="#9b542b"/>
+<path d="M43 40 Q60 14 99 29 Q132 40 127 79 L105 98 L54 88Z" fill="#c92940"/>
+<path d="M48 68 Q83 52 128 70 Q132 93 105 102 Q62 104 48 68Z" fill="#fff"/>
+<circle cx="81" cy="61" r="3" fill="#222"/><circle cx="105" cy="61" r="3" fill="#222"/>
+<path d="M87 71 Q96 78 103 71" fill="none" stroke="#b65d48" stroke-width="3"/>
+<path d="M43 40 Q63 3 109 26 L139 45 Q102 34 43 40Z" fill="#c92940" stroke="#8c1d2b" stroke-width="3"/>
+<path d="M109 26 Q138 12 146 40 Q149 56 127 58 Q112 51 109 26Z" fill="#c92940"/>
+<ellipse cx="132" cy="58" rx="14" ry="8" fill="#fff"/>
+<path d="M67 95 L65 112 M111 96 L114 112" stroke="#e9b94e" stroke-width="5"/>
+</svg>
+</div>
 
- audio.volume=0.55;
- const playPromise=audio.play();
+<script>
+"use strict";
 
- if(playPromise!==undefined){
-  playPromise.then(()=>{
-   localStorage.setItem("smgSnowmanPlayed_v1","yes");
-  }).catch(()=>{
-   const playAfterTouch=()=>{
-    if(localStorage.getItem("smgSnowmanPlayed_v1")==="yes")return;
-    audio.play().then(()=>{
-     localStorage.setItem("smgSnowmanPlayed_v1","yes");
-    }).catch(()=>{});
-   };
-   document.addEventListener("pointerdown",playAfterTouch,{once:true});
-   document.addEventListener("keydown",playAfterTouch,{once:true});
-  });
+const OWNER_PASSWORD="parsa009400";
+
+const ranks=[
+["GOLD",50000,"#e8ad35"],
+["EMERALD",95000,"#16d77c"],
+["DIAMOND",150000,"#36baff"],
+["AIR",170000,"#a8e8ff"],
+["NETHERAITE",200000,"#ed4357"],
+["VIP",260000,"#d84bff"],
+["MVP",380000,"#25c9ff"],
+["LEGEND",450000,"#ffc44f"],
+["HERO",560000,"#bd4aff"],
+["TAITAN",860000,"#ff8c35"],
+["KNG",970000,"#4c9eff"],
+["SMG",1100000,"#ff405b"],
+["GOD",1260000,"#f4cf67"],
+["SPAWNSER",3560000,"#24d89b"],
+["HERO BRAIN",5000000,"#d34cff"]
+];
+
+const defaultTeam=[
+["P_A_R_S_A","OWNER"],
+["SAM88888SMG","CO_OWNER"],
+["QQQQPPPP","JR OWNER"],
+["ARAZ","MANEGER"],
+["ALIBAD123","SENIOR ADMIN"],
+["ALI2121","SENIOR ADMIN"],
+["GORBA","ADMIN"],
+["RARAMANI","MOD"],
+["ARYA GAMER","TRIAL MOD"],
+["EMAD","JR HELPER"],
+["AMIR HOSEIN","HELPER"]
+];
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function readStore(k,f){
+ try{
+  let v=JSON.parse(localStorage.getItem(k));
+  return v===null?f:v;
+ }catch(e){return f}
+}
+
+function saveStore(k,v){
+ try{
+  localStorage.setItem(k,JSON.stringify(v));
+  return true;
+ }catch(e){
+  alert("ذخیره‌سازی در مرورگر ناموفق بود.");
+  return false;
  }
 }
 
-const OWNER_PASSWORD="parsa009400";
-const ranks=[
-["GOLD",50000,"#e8ad35"],["EMERALD",95000,"#16d77c"],["DIAMOND",150000,"#36baff"],["AIR",170000,"#a8e8ff"],["NETHERAITE",200000,"#ed4357"],
-["VIP",260000,"#d84bff"],["MVP",380000,"#25c9ff"],["LEGEND",450000,"#ffc44f"],["HERO",560000,"#bd4aff"],["TAITAN",860000,"#ff8c35"],
-["KNG",970000,"#4c9eff"],["SMG",1100000,"#ff405b"],["GOD",1260000,"#f4cf67"],["SPAWNSER",3560000,"#24d89b"],["HERO BRAIN",5000000,"#d34cff"]
-];
-const defaultTeam=[
-["P_A_R_S_A","OWNER"],["SAM88888SMG","CO_OWNER"],["QQQQPPPP","JR OWNER"],["ARAZ","MANEGER"],["ALIBAD123","SENIOR ADMIN"],["ALI2121","SENIOR ADMIN"],["GORBA","ADMIN"],["RARAMANI","MOD"],["ARYA GAMER","TRIAL MOD"],["EMAD","JR HELPER"],["AMIR HOSEIN","HELPER"]
-];
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function readStore(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v===null?f:v}catch(e){return f}}
-function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("ذخیره‌سازی در مرورگر ناموفق بود.");return false}}
-let team=readStore("smgTeam",defaultTeam),tickets=readStore("smgTickets",[]),ownerLoggedIn=false;
-function money(n){return Number(n).toLocaleString("en-US")+" تومان"}
+let team=readStore("smgTeam",defaultTeam);
+let tickets=readStore("smgTickets",[]);
+let ownerLoggedIn=false;
 
-/* نمایش ۱۵ نشان واقعی از عکس آپلودشده */
+function money(n){
+ return Number(n).toLocaleString("en-US")+" تومان";
+}
+
+/* نمایش نشان‌های رنک */
 function renderRanks(){
  const grid=document.getElementById("rankGrid");
  grid.innerHTML=ranks.map((r,i)=>{
-   const col=i%5,row=Math.floor(i/5);
-   const x=col*25,y=row*50;
-   return `<article class="rank" style="--c:${r[2]}">
-     <div class="rankArt">
-       <div class="rankSprite" role="img" aria-label="نشان ${safe(r[0])}" style="background-position:${x}% ${y}%"></div>
-     </div>
-     <h3>${safe(r[0])}</h3>
-     <div class="price">🪙 ${money(r[1])}</div>
-     <button class="btn" onclick="buyRank(${i})">🛒 خرید</button>
-   </article>`;
+  const col=i%5,row=Math.floor(i/5);
+  const x=col*25,y=row*50;
+  return `<article class="rank" style="--c:${r[2]}">
+   <div class="rankArt">
+    <div class="rankSprite" role="img" aria-label="نشان ${safe(r[0])}" style="background-position:${x}% ${y}%"></div>
+   </div>
+   <h3>${safe(r[0])}</h3>
+   <div class="price">🪙 ${money(r[1])}</div>
+   <button class="btn" onclick="buyRank(${i})">🛒 خرید</button>
+  </article>`;
  }).join("");
 }
 
-/* سیستم لودینگ بین بخش‌ها */
+/* جابه‌جایی بین صفحه‌ها */
 let sectionLoadingTimer=null;
+
 function showPage(id,btn){
- const el=document.getElementById(id);if(!el)return;
+ const el=document.getElementById(id);
+ if(!el)return;
+
  const overlay=document.getElementById("sectionTransition");
  if(sectionLoadingTimer)clearTimeout(sectionLoadingTimer);
+
  overlay.classList.add("show");
+
  sectionLoadingTimer=setTimeout(()=>{
-   document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
-   el.classList.add("active");
-   document.querySelectorAll(".menu button,.topnav button").forEach(x=>x.classList.remove("active"));
-   if(btn)btn.classList.add("active");
-   else{
-     const a=document.querySelector('[data-page="'+id+'"]');
-     if(a)a.classList.add("active");
-   }
-   sectionLoadingTimer=setTimeout(()=>{
-     overlay.classList.remove("show");
-     sectionLoadingTimer=null;
-   },350);
- },1500);
+  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+
+  document.querySelectorAll(".menu button,.topnav button").forEach(x=>x.classList.remove("active"));
+
+  if(btn)btn.classList.add("active");
+  else{
+   const a=document.querySelector('[data-page="'+id+'"]');
+   if(a)a.classList.add("active");
+  }
+
+  sectionLoadingTimer=setTimeout(()=>{
+   overlay.classList.remove("show");
+   sectionLoadingTimer=null;
+  },350);
+ },450);
 }
 
-/* خرید رنک: هدایت به پشتیبانی روبیکا */
+/* خرید رنک */
 function buyRank(i){
  const r=ranks[i];
  const msg="سلام، برای خرید رنک "+r[0]+" با قیمت "+money(r[1])+" راهنمایی می‌خواهم.";
  const url="https://rubika.ir/Ooopppaaarrrsssaaa";
+
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   navigator.clipboard.writeText(msg).then(()=>{
+    alert("متن درخواست خرید کپی شد. آن را در چت روبیکا ارسال کن.");
+   }).catch(()=>{});
+  }
+ }catch(e){}
+
  window.open(url,"_blank","noopener,noreferrer");
 }
 
+/* نمایش تیم مدیریت */
 function renderTeam(){
- document.getElementById("teamList").innerHTML=team.map(m=>`<div class="member"><b>👤 ${safe(m[0])}</b><span class="tag">${safe(m[1])}</span></div>`).join("");
- document.getElementById("teamMini").innerHTML=team.map(m=>`<div class="member"><span>👤 ${safe(m[0])}</span><span class="tag">${safe(m[1])}</span></div>`).join("");
+ document.getElementById("teamList").innerHTML=team.map(m=>
+  `<div class="member"><b>👤 ${safe(m[0])}</b><span class="tag">${safe(m[1])}</span></div>`
+ ).join("");
+
+ document.getElementById("teamMini").innerHTML=team.map(m=>
+  `<div class="member"><span>👤 ${safe(m[0])}</span><span class="tag">${safe(m[1])}</span></div>`
+ ).join("");
 }
 
 /* کپی آیدی روبیکا */
 function copyRubikaId(){
  const id="@Ooopppaaarrrsssaaa";
+
  if(navigator.clipboard&&window.isSecureContext){
   navigator.clipboard.writeText(id).then(showRubikaCopyMessage).catch(()=>fallbackCopyRubika(id));
- }else fallbackCopyRubika(id);
+ }else{
+  fallbackCopyRubika(id);
+ }
 }
+
 function fallbackCopyRubika(id){
- const area=document.createElement("textarea");area.value=id;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();
- try{document.execCommand("copy");showRubikaCopyMessage()}catch(e){alert("آیدی روبیکا: "+id)}
+ const area=document.createElement("textarea");
+ area.value=id;
+ area.style.position="fixed";
+ area.style.opacity="0";
+ document.body.appendChild(area);
+ area.select();
+
+ try{
+  document.execCommand("copy");
+  showRubikaCopyMessage();
+ }catch(e){
+  alert("آیدی روبیکا: "+id);
+ }
  area.remove();
 }
+
 function showRubikaCopyMessage(){
- const a=document.getElementById("rubikaCopyResult"),b=document.getElementById("contactCopyResult");
+ const a=document.getElementById("rubikaCopyResult");
+ const b=document.getElementById("contactCopyResult");
  if(a)a.textContent="آیدی روبیکا کپی شد ✓";
  if(b)b.textContent="آیدی روبیکا کپی شد ✓";
 }
 
-/* سیستم قبلی مدیریت اعضا و تیکت‌ها حفظ شده */
-function sendTicket(){
- const name=document.getElementById("ticketName").value.trim(),subject=document.getElementById("ticketSubject").value.trim(),message=document.getElementById("ticketMessage").value.trim(),out=document.getElementById("ticketResult");
- if(!name||!subject||!message){out.innerHTML='<p style="color:#ff8292">لطفاً همه قسمت‌ها را کامل کن.</p>';return}
- tickets.unshift({id:Date.now(),name,subject,message,date:new Date().toLocaleString("fa-IR"),status:"جدید"});
- if(!saveStore("smgTickets",tickets))return;
- document.getElementById("ticketName").value="";document.getElementById("ticketSubject").value="";document.getElementById("ticketMessage").value="";
- out.innerHTML='<p style="color:#70ffc2">تیکت در این مرورگر ثبت شد.</p>';
-}
+/* ورود OWNER */
 function loginOwner(){
- if(document.getElementById("ownerPassword").value!==OWNER_PASSWORD){alert("رمز ورود اشتباه است.");return}
- ownerLoggedIn=true;document.getElementById("ownerLogin").style.display="none";document.getElementById("ownerPanel").style.display="block";renderOwner();
+ if(document.getElementById("ownerPassword").value!==OWNER_PASSWORD){
+  alert("رمز ورود اشتباه است.");
+  return;
+ }
+
+ ownerLoggedIn=true;
+ document.getElementById("ownerLogin").style.display="none";
+ document.getElementById("ownerPanel").style.display="block";
+ renderOwner();
 }
-function logoutOwner(){ownerLoggedIn=false;document.getElementById("ownerLogin").style.display="block";document.getElementById("ownerPanel").style.display="none";document.getElementById("ownerPassword").value=""}
+
+function logoutOwner(){
+ ownerLoggedIn=false;
+ document.getElementById("ownerLogin").style.display="block";
+ document.getElementById("ownerPanel").style.display="none";
+ document.getElementById("ownerPassword").value="";
+}
+
+/* افزودن عضو */
 function addMember(){
- if(!ownerLoggedIn)return;const name=document.getElementById("newMember").value.trim();if(!name){alert("نام عضو را وارد کن.");return}
- team.push([name,document.getElementById("newRole").value]);if(!saveStore("smgTeam",team)){team.pop();return}
- document.getElementById("newMember").value="";renderTeam();renderOwner();
+ if(!ownerLoggedIn)return;
+
+ const name=document.getElementById("newMember").value.trim();
+ if(!name){
+  alert("نام عضو را وارد کن.");
+  return;
+ }
+
+ team.push([name,document.getElementById("newRole").value]);
+
+ if(!saveStore("smgTeam",team)){
+  team.pop();
+  return;
+ }
+
+ document.getElementById("newMember").value="";
+ renderTeam();
+ renderOwner();
 }
-function removeMember(i){if(!ownerLoggedIn||!confirm("این عضو حذف شود؟"))return;team.splice(i,1);saveStore("smgTeam",team);renderTeam();renderOwner()}
-function deleteTicket(id){if(!ownerLoggedIn||!confirm("این تیکت حذف شود؟"))return;tickets=tickets.filter(t=>t.id!==id);saveStore("smgTickets",tickets);renderOwner()}
-function closeTicket(id){if(!ownerLoggedIn)return;const t=tickets.find(x=>x.id===id);if(!t)return;t.status="بسته‌شده";saveStore("smgTickets",tickets);renderOwner()}
+
+function removeMember(i){
+ if(!ownerLoggedIn||!confirm("این عضو حذف شود؟"))return;
+
+ team.splice(i,1);
+ saveStore("smgTeam",team);
+ renderTeam();
+ renderOwner();
+}
+
+function deleteTicket(id){
+ if(!ownerLoggedIn||!confirm("این تیکت حذف شود؟"))return;
+
+ tickets=tickets.filter(t=>t.id!==id);
+ saveStore("smgTickets",tickets);
+ renderOwner();
+}
+
+function closeTicket(id){
+ if(!ownerLoggedIn)return;
+
+ const t=tickets.find(x=>x.id===id);
+ if(!t)return;
+
+ t.status="بسته‌شده";
+ saveStore("smgTickets",tickets);
+ renderOwner();
+}
+
 function renderOwner(){
  if(!ownerLoggedIn)return;
- document.getElementById("ownerMembers").innerHTML=team.map((m,i)=>`<div class="member"><span>${safe(m[0])} — ${safe(m[1])}</span><button class="btn danger" onclick="removeMember(${i})">حذف</button></div>`).join("");
- document.getElementById("ownerTickets").innerHTML=tickets.length?tickets.map(t=>`
- <div class="ticketItem"><b>${safe(t.subject)}</b><p>فرستنده: ${safe(t.name)}</p><p>${safe(t.message)}</p><small class="muted">${safe(t.date)} — ${safe(t.status)}</small>
- <div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap"><button class="btn secondary" onclick="closeTicket(${t.id})">بستن تیکت</button><button class="btn danger" onclick="deleteTicket(${t.id})">حذف</button></div></div>`).join(""):"<p class='muted'>تیکتی ثبت نشده است.</p>";
+
+ document.getElementById("ownerMembers").innerHTML=team.map((m,i)=>
+  `<div class="member">
+   <span>${safe(m[0])} — ${safe(m[1])}</span>
+   <button class="btn danger" onclick="removeMember(${i})">حذف</button>
+  </div>`
+ ).join("");
+
+ document.getElementById("ownerTickets").innerHTML=tickets.length?
+ tickets.map(t=>`
+  <div class="ticketItem">
+   <b>${safe(t.subject||"درخواست پشتیبانی")}</b>
+   <p>فرستنده: ${safe(t.name||"نامشخص")}</p>
+   <p>${safe(t.message||"")}</p>
+   <small class="muted">${safe(t.date||"")} — ${safe(t.status||"")}</small>
+   <div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap">
+    <button class="btn secondary" onclick="closeTicket(${t.id})">بستن تیکت</button>
+    <button class="btn danger" onclick="deleteTicket(${t.id})">حذف</button>
+   </div>
+  </div>`
+ ).join(""):"<p class='muted'>تیکتی ثبت نشده است.</p>";
 }
+
 function exportTickets(){
- if(!ownerLoggedIn)return;const blob=new Blob([JSON.stringify(tickets,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="SMG-tickets.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ if(!ownerLoggedIn)return;
+
+ const blob=new Blob([JSON.stringify(tickets,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="SMG-tickets.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+/* برف کریسمس */
 function makeSnow(){
- const box=document.getElementById("snow");for(let i=0;i<60;i++){
- const f=document.createElement("span");f.className="flake";f.textContent=["❄","✦","·","❅"][i%4];
- f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(10+Math.random()*13)+"s";f.style.animationDelay=(-Math.random()*25)+"s";box.appendChild(f);
+ const box=document.getElementById("snow");
+
+ for(let i=0;i<60;i++){
+  const f=document.createElement("span");
+  f.className="flake";
+  f.textContent=["❄","✦","·","❅"][i%4];
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*14)+"px";
+  f.style.animationDuration=(10+Math.random()*13)+"s";
+  f.style.animationDelay=(-Math.random()*25)+"s";
+  box.appendChild(f);
  }
 }
-renderRanks();renderTeam();makeSnow();
-startSnowmanMusic();
 
-window.addEventListener("load",()=>setTimeout(()=>{
- const intro=document.getElementById("loadingScreen");
- if(intro)intro.classList.add("hide");
-},1800));
+/* آهنگ کریسمس با صدای کمتر */
+(function(){
+ const music=document.getElementById("snowmanMusic");
+ if(!music)return;
+
+ music.volume=0.20;
+
+ let started=false;
+
+ try{
+  if(localStorage.getItem("smgSnowmanPlayed_v2")==="yes")return;
+ }catch(e){}
+
+ function startSnowman(){
+  if(started||music.ended)return;
+
+  music.volume=0.20;
+
+  const playPromise=music.play();
+
+  if(playPromise&&typeof playPromise.then==="function"){
+   playPromise.then(()=>{
+    started=true;
+    try{localStorage.setItem("smgSnowmanPlayed_v2","yes")}catch(e){}
+    window.removeEventListener("pointerdown",startSnowman);
+    window.removeEventListener("keydown",startSnowman);
+   }).catch(()=>{});
+  }
+ }
+
+ startSnowman();
+ window.addEventListener("pointerdown",startSnowman);
+ window.addEventListener("keydown",startSnowman);
+})();
+
+/* اجرای اولیه */
+renderRanks();
+renderTeam();
+makeSnow();
+
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  const intro=document.getElementById("loadingScreen");
+  if(intro)intro.classList.add("hide");
+ },1800);
+});
 </script>
 </body>
 </html>
