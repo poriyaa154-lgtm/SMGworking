@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -101,6 +102,8 @@ textarea{min-height:110px;resize:vertical}label{font-size:12px;font-weight:800}
 .notice{background:#fff8e8;color:#795817;border:1px solid #e7ce91;border-radius:11px;padding:11px;font-size:11px;line-height:1.9;margin-top:12px}
 .ticketItem{border:1px solid #c7dce8;background:#fff;padding:12px;border-radius:11px;margin:10px 0}.ticketItem p{font-size:12px;overflow-wrap:anywhere}
 footer{text-align:center;color:#708797;padding:22px;font-size:11px}
+.musicToggle{position:fixed;right:14px;bottom:14px;z-index:9999;border:1px solid #e3c77f;border-radius:30px;padding:11px 16px;background:linear-gradient(110deg,#075b7d,#129bc2);color:#fff;font-weight:900;font-size:12px;box-shadow:0 5px 20px #075b7d44;cursor:pointer;transition:.2s}
+.musicToggle:hover{transform:translateY(-3px);filter:brightness(1.12)}
 #santa{position:fixed;left:-180px;top:80px;z-index:60;width:120px;pointer-events:none;animation:santaFly 25s linear infinite;filter:drop-shadow(0 8px 10px #0008)}
 #santa svg{width:100%}
 @keyframes santaFly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 220px))}}
@@ -144,6 +147,7 @@ footer{text-align:center;color:#708797;padding:22px;font-size:11px}
 <audio id="snowmanMusic" preload="auto">
 <source src="./Jimin-Snowman%20-musicdel.ir%20128.mp3" type="audio/mpeg">
 </audio>
+<button id="musicToggle" class="musicToggle" type="button" onclick="toggleSnowmanMusic()">▶ پخش آهنگ کریسمس</button>
 
 <div id="loadingScreen" aria-label="در حال بارگذاری SMG">
 <div class="loadingLogo">SMG<span>.</span></div>
@@ -638,40 +642,57 @@ function makeSnow(){
  }
 }
 
-/* آهنگ کریسمس با صدای کمتر */
-(function(){
- const music=document.getElementById("snowmanMusic");
- if(!music)return;
+/* پخش آهنگ کریسمس؛ با دکمه و اولین لمس کاربر */
+const snowmanMusic = document.getElementById("snowmanMusic");
+const musicToggle = document.getElementById("musicToggle");
 
- music.volume=0.20;
+function updateMusicButton(){
+ if(!musicToggle || !snowmanMusic)return;
+ musicToggle.textContent = snowmanMusic.paused ? "▶ پخش آهنگ کریسمس" : "⏸ توقف آهنگ کریسمس";
+}
 
- let started=false;
-
+async function startSnowmanMusic(){
+ if(!snowmanMusic)return;
  try{
-  if(localStorage.getItem("smgSnowmanPlayed_v2")==="yes")return;
- }catch(e){}
-
- function startSnowman(){
-  if(started||music.ended)return;
-
-  music.volume=0.20;
-
-  const playPromise=music.play();
-
-  if(playPromise&&typeof playPromise.then==="function"){
-   playPromise.then(()=>{
-    started=true;
-    try{localStorage.setItem("smgSnowmanPlayed_v2","yes")}catch(e){}
-    window.removeEventListener("pointerdown",startSnowman);
-    window.removeEventListener("keydown",startSnowman);
-   }).catch(()=>{});
-  }
+  snowmanMusic.volume = 0.20;
+  snowmanMusic.loop = true;
+  await snowmanMusic.play();
+  updateMusicButton();
+ }catch(error){
+  updateMusicButton();
+  console.log("برای شروع آهنگ، دکمه پخش را لمس کنید.",error);
  }
+}
 
- startSnowman();
- window.addEventListener("pointerdown",startSnowman);
- window.addEventListener("keydown",startSnowman);
-})();
+function toggleSnowmanMusic(){
+ if(!snowmanMusic)return;
+ if(snowmanMusic.paused){
+  startSnowmanMusic();
+ }else{
+  snowmanMusic.pause();
+  updateMusicButton();
+ }
+}
+
+if(snowmanMusic){
+ snowmanMusic.volume = 0.20;
+ snowmanMusic.loop = true;
+ snowmanMusic.addEventListener("play",updateMusicButton);
+ snowmanMusic.addEventListener("pause",updateMusicButton);
+
+ /* تلاش خودکار؛ اگر مرورگر اجازه ندهد دکمه پخش در دسترس است */
+ startSnowmanMusic();
+
+ /* اولین لمس صفحه، به‌جز خود دکمه، پخش را شروع می‌کند */
+ document.addEventListener("pointerdown",function(event){
+  if(event.target && event.target.closest && event.target.closest("#musicToggle"))return;
+  if(snowmanMusic.paused)startSnowmanMusic();
+ },{once:true});
+
+ document.addEventListener("keydown",function(){
+  if(snowmanMusic.paused)startSnowmanMusic();
+ },{once:true});
+}
 
 /* اجرای اولیه */
 renderRanks();
