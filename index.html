@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -115,7 +114,7 @@ label{font-size:12px;font-weight:800;display:block}
 #sectionTransition{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4fff0ef;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.18s}
 #sectionTransition.show{opacity:1;visibility:visible}
 
-/* بابانوئل و گوزن: حرکت گروهی و نرم، بدون پرش و تداخل */
+/* بابانوئل و گوزن */
 #santa{position:fixed;left:-270px;top:75px;z-index:60;width:250px;height:130px;display:flex;align-items:flex-end;gap:0;pointer-events:none;animation:santaFly 34s linear infinite;filter:drop-shadow(0 8px 10px #0003);will-change:transform}
 #santa svg{width:120px;height:125px;overflow:visible;flex:none;animation:santaBob 1.4s ease-in-out infinite alternate}
 #santa .deer{width:130px;animation-delay:.15s}
@@ -153,7 +152,17 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
 .fixedTools{left:7px;bottom:65px}.musicToggle{right:7px;bottom:8px}.brandIcon{width:40px;height:40px}
 #santa{top:55px;transform:scale(.8);transform-origin:left top}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* کاهش حرکت برای دسترسی‌پذیری، بدون حذف انیمیشن بابانوئل و هدایا */
+@media(prefers-reduced-motion:reduce){
+  *:not(#santa):not(#santa *):not(.giftRain),
+  *:not(#santa):not(#santa *):not(.giftRain)::before,
+  *:not(#santa):not(#santa *):not(.giftRain)::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
 
@@ -798,15 +807,33 @@ function toggleSnowmanMusic(){
 }
 function closeMobileWelcome(){document.getElementById("mobileWelcome").style.display="none";}
 
+/* تشخیص پایدارتر جهت گوشی */
 function updateOrientationLock(){
   const gate=document.getElementById("portraitRequired");
   if(!gate)return;
-  const isSmall=window.matchMedia("(max-width:900px)").matches;
-  const isLandscape=window.matchMedia("(orientation:landscape)").matches;
-  gate.style.display=(isSmall&&isLandscape)?"flex":"none";
+
+  const width=window.innerWidth||0;
+  const height=window.innerHeight||0;
+  const shortSide=Math.min(width,height);
+  const isSmall=shortSide<=900;
+
+  let isLandscape=width>height;
+  try{
+    if(screen.orientation&&screen.orientation.type){
+      isLandscape=screen.orientation.type.includes("landscape");
+    }
+  }catch(e){}
+
+  const mustRotate=isSmall&&isLandscape;
+  gate.style.display=mustRotate?"flex":"none";
+  gate.setAttribute("aria-hidden",mustRotate?"false":"true");
+  document.body.style.overflow=mustRotate?"hidden":"";
 }
-window.addEventListener("resize",updateOrientationLock);
-window.addEventListener("orientationchange",updateOrientationLock);
+window.addEventListener("resize",updateOrientationLock,{passive:true});
+window.addEventListener("orientationchange",()=>setTimeout(updateOrientationLock,120),{passive:true});
+if(screen.orientation&&screen.orientation.addEventListener){
+  screen.orientation.addEventListener("change",updateOrientationLock);
+}
 
 function initializeSite(){
   try{
