@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#102b25">
 <meta name="description" content="SMG NETWORK Minecraft Server">
-<meta name="google-site-verification" content="I4JS0QiN-6Dhio-04LZE6R_DVaQPHbq9kroUvI-2iC0">
 <title>SMG NETWORK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{--green:#277b4a;--lime:#75bd55;--gold:#e5b64e;--dark:#19382d}
+:root{--green:#277b4a;--lime:#75bd55;--gold:#e5b64e;--dark:#19382d;--light:#f4fff0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--dark);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;background:radial-gradient(circle at 15% 15%,#7bbd5540 0 3px,transparent 4px),radial-gradient(circle at 75% 65%,#8bcf5940 0 4px,transparent 5px),linear-gradient(145deg,#193c30,#244b36 45%,#152e2a);background-size:70px 70px,90px 90px,auto}
@@ -51,7 +50,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .panelTitle{font-size:13px;font-weight:900;padding:3px 0 10px;border-bottom:1px solid #c5d8c5;margin-bottom:8px;color:#294c35}
 .navScrollControls{display:flex;gap:7px;margin:6px 0 10px}
 .navScrollControls button{flex:1;border:1px solid #a9c7a4;border-radius:9px;padding:7px;background:linear-gradient(#fff,#e1f1dc);color:#315d39;font-weight:900}
-.navScrollArea{max-height:390px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#86b17b #e2eee0;padding:2px 3px}
+.navScrollArea{max-height:430px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#86b17b #e2eee0;padding:2px 3px}
 .menu button,.quickMenu button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;margin:5px 0;border:1px solid #c5dfc2;border-radius:10px;background:linear-gradient(135deg,#fff,#eaf7e7);color:#24513a;text-align:right;font-size:11px;font-weight:900;transition:.2s}
 .menu button:hover,.quickMenu button:hover{transform:translateY(-2px);border-color:#6ebc71}
 .menu button.active,.quickMenu button.active{color:#fff;border-color:#55a86a;background:linear-gradient(115deg,#235f38,#43a85d)}
@@ -72,15 +71,13 @@ main{min-width:0}
 .rank{--c:#e4b54e;position:relative;overflow:hidden;min-width:0;padding:9px;border-radius:12px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#fff,#f1f7fc 58%,#e6f0f7);box-shadow:0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent);transition:.25s}
 .rank:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--c)}
 .rankArt{height:150px;display:grid;place-items:center;position:relative;border-radius:9px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);border:1px solid color-mix(in srgb,var(--c) 65%,#fff)}
-/* تصویر و مختصات اسپریت رنک‌ها حفظ شده است */
+/* تصویر اصلی رنک‌ها و مختصات اسپریت بدون تغییر */
 .rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c))}
 .rank h3{font-size:13px;margin:8px 0;color:#1e3547;font-weight:1000;overflow-wrap:anywhere}
 .price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#28475d}
 .btn{position:relative;overflow:hidden;padding:10px 15px;border-radius:11px;font-size:11px;font-weight:900;background:linear-gradient(115deg,#216a3b,#43ad60);color:white;box-shadow:0 5px 14px #087d3b35;transition:transform .18s,filter .18s,box-shadow .18s;border:1px solid #ffffff50}
 .btn:before{content:"";position:absolute;top:-50%;left:-80%;width:45%;height:200%;background:#ffffff35;transform:rotate(25deg);transition:left .45s}
-.btn:hover:before{left:130%}
-.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 20px #087d3b45}
-.btn:active{transform:scale(.97)}
+.btn:hover:before{left:130%}.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 20px #087d3b45}.btn:active{transform:scale(.97)}
 .btn.secondary{background:linear-gradient(135deg,#fff,#e2f5e4);color:#17623a;border:1px solid #9acda0;box-shadow:0 3px 9px #17623a18}
 .btn.danger{background:linear-gradient(135deg,#fff,#ffe9ec);color:#b43b50;border:1px solid #e5a3ad;box-shadow:none}
 .btn.gold{background:linear-gradient(110deg,#8e5d16,#e9bd57);color:#211605}
@@ -124,21 +121,27 @@ label{font-size:12px;font-weight:800;display:block}
 .g1{left:18%}.g2{left:38%;animation-delay:1.4s}.g3{left:58%;animation-delay:2.8s}.g4{left:78%;animation-delay:4s}
 @keyframes giftFall{0%{transform:translateY(-80px) rotate(0);opacity:0}12%,85%{opacity:1}100%{transform:translateY(110vh) rotate(420deg);opacity:0}}
 
-/* پیام خوش‌آمدگویی موبایل */
+/* خوش‌آمدگویی و قفل جهت موبایل */
 #mobileWelcome{position:fixed;inset:0;z-index:100001;background:#102b25ef;display:none;align-items:center;justify-content:center;padding:20px}
 #mobileWelcome .welcomeBox{max-width:420px;text-align:center;background:#f5fff0;border-radius:18px;padding:25px;box-shadow:0 15px 50px #0006}
 #mobileWelcome h2{color:#235d37}#mobileWelcome p{font-size:13px;line-height:2;color:#45674b}
-
-/* قفل حالت افقی */
 #portraitRequired{display:none;position:fixed;inset:0;z-index:100002;background:linear-gradient(145deg,#102b25,#1d5638);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
 #portraitRequired .portraitCard{max-width:360px;width:100%;border:1px solid #d6bd72;background:#f6fff1;color:#214b30;border-radius:20px;padding:26px;box-shadow:0 12px 40px #0006}
 #portraitRequired .phoneIcon{font-size:64px;display:inline-block;animation:turnPhone 1.8s ease-in-out infinite alternate}
 #portraitRequired h2{font-size:20px;margin:12px 0}
 #portraitRequired p{font-size:13px;line-height:2}
 #portraitRequired b{display:block;color:#a06b13;margin-top:12px}
-@keyframes turnPhone{from{transform:rotate(90deg)}to{transform:rotate(0)}}
-@media screen and (max-width:900px) and (orientation:landscape){#portraitRequired{display:flex!important}}
-@media screen and (max-width:700px) and (orientation:portrait){#portraitRequired{display:none!important}}
+@keyframes turnPhone{from{transform:rotate(0)}to{transform:rotate(90deg)}}
+
+/* ابزار جست‌وجو */
+.globalSearch{display:flex;gap:8px;align-items:center;margin:10px 0;padding:10px;border:1px solid #b9d8b7;border-radius:12px;background:#f4fff0}
+.globalSearch input{margin:0;min-width:0}
+.searchResults{display:none;background:#fff;border:1px solid #b9d8b7;border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 8px 20px #0001}
+.searchResult{padding:10px;border-bottom:1px solid #e1ece0;cursor:pointer;font-size:12px}
+.searchResult:last-child{border:0}
+.searchResult:hover{background:#eff9ec}
+.settingRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #d9e8d8;font-size:12px}
+.settingRow input[type=checkbox]{width:auto;margin:0;transform:scale(1.2)}
 footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
 @media(min-width:1400px){.layout{grid-template-columns:260px minmax(0,1fr) 280px}.rankGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.rankArt{height:175px}}
 @media(max-width:1100px) and (min-width:701px){.layout{grid-template-columns:165px minmax(0,1fr) 180px;gap:8px}.panel{padding:8px}.rankArt{height:125px}.topnav button{font-size:9px;padding:7px 5px}.brandText{font-size:19px}}
@@ -152,15 +155,12 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
 .fixedTools{left:7px;bottom:65px}.musicToggle{right:7px;bottom:8px}.brandIcon{width:40px;height:40px}
 #santa{top:55px;transform:scale(.8);transform-origin:left top}
 }
-
-/* کاهش حرکت برای دسترسی‌پذیری، بدون حذف انیمیشن بابانوئل و هدایا */
+@media(max-width:420px){.rankArt{height:105px}.rank{padding:6px}.heroActions button{min-width:125px}.userbox{padding:5px}}
 @media(prefers-reduced-motion:reduce){
   *:not(#santa):not(#santa *):not(.giftRain),
   *:not(#santa):not(#santa *):not(.giftRain)::before,
   *:not(#santa):not(#santa *):not(.giftRain)::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;
   }
 }
 </style>
@@ -173,11 +173,11 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   <div class="muted">در حال آماده‌سازی شبکه...</div>
 </div>
 
-<div id="portraitRequired" role="dialog" aria-modal="true" aria-label="لطفاً گوشی را عمودی کنید">
+<div id="portraitRequired" role="dialog" aria-modal="true" aria-label="لطفاً گوشی را افقی کنید">
   <div class="portraitCard">
     <div class="phoneIcon">📱</div>
-    <h2>لطفاً گوشی را عمودی کنید</h2>
-    <p>برای استفاده از SMG NETWORK، گوشی خود را به حالت عمودی (Portrait) بچرخانید.</p>
+    <h2>لطفاً گوشی را افقی کنید</h2>
+    <p>برای استفاده از SMG NETWORK گوشی خود را به حالت افقی (Landscape) بچرخانید.</p>
     <b>↻ صفحه را بچرخانید تا ادامه دهید</b>
   </div>
 </div>
@@ -186,7 +186,7 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   <div class="welcomeBox">
     <div style="font-size:45px">📱</div>
     <h2>به SMG NETWORK خوش آمدید</h2>
-    <p>برای تجربه بهتر، گوشی خود را عمودی نگه دارید.</p>
+    <p>برای تجربه بهتر، گوشی خود را افقی نگه دارید.</p>
     <button class="btn" onclick="closeMobileWelcome()">متوجه شدم</button>
   </div>
 </div>
@@ -244,8 +244,14 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   </div>
 </div>
 
-<div class="layout">
+<div class="globalSearch">
+  <span>🔎</span>
+  <input id="globalSearchInput" type="search" placeholder="جست‌وجوی بخش‌ها، رنک‌ها، اخبار و اعضا..." oninput="globalSearch(this.value)">
+  <button class="btn secondary" onclick="clearGlobalSearch()">پاک‌کردن</button>
+</div>
+<div id="globalSearchResults" class="searchResults"></div>
 
+<div class="layout">
 <aside class="panel menu">
   <div class="panelTitle">📚 منوی اصلی</div>
   <div class="navScrollControls">
@@ -257,18 +263,19 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
     <button data-page="shop" onclick="showPage('shop')"><span>🏆 فروشگاه رنک‌ها</span><span>‹</span></button>
     <button data-page="team" onclick="showPage('team')"><span>👑 اعضای مدیریت</span><span>‹</span></button>
     <button data-page="ticket" onclick="showPage('ticket')"><span>🎫 ثبت تیکت</span><span>‹</span></button>
+    <button data-page="bugreport" onclick="showPage('bugreport')"><span>🐞 گزارش باگ</span><span>‹</span></button>
     <button data-page="news" onclick="showPage('news')"><span>📢 اخبار و رویدادها</span><span>‹</span></button>
     <button data-page="notifications" onclick="showPage('notifications')"><span>🔔 اعلان‌ها <span id="noticeCount"></span></span><span>‹</span></button>
     <button data-page="account" onclick="showPage('account')"><span>👤 حساب کاربری</span><span>‹</span></button>
+    <button data-page="settings" onclick="showPage('settings')"><span>⚙️ تنظیمات</span><span>‹</span></button>
     <button data-page="rules" onclick="showPage('rules')"><span>🛡 قوانین</span><span>‹</span></button>
     <button data-page="contact" onclick="showPage('contact')"><span>✉ تماس با ما</span><span>‹</span></button>
     <button data-page="owner" onclick="showPage('owner')"><span>🔐 پنل OWNER</span><span>‹</span></button>
   </div>
-  <div class="notice">برای تجربه بهتر در موبایل، گوشی را عمودی نگه دارید.</div>
+  <div class="notice">برای تجربه بهتر در موبایل، گوشی را افقی نگه دارید.</div>
 </aside>
 
 <main>
-
 <section id="home" class="section active">
   <div class="sectionHead"><h2>👑 به SMG NETWORK خوش آمدید</h2><span class="muted">صفحه اصلی</span></div>
   <div class="welcomeStrip">
@@ -279,6 +286,8 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   <div class="cards">
     <div class="card"><div style="font-size:30px">🏆</div><h3>فروشگاه رنک‌ها</h3><p>رنک موردنظر خود را انتخاب کنید و برای خرید با مدیریت در ارتباط باشید.</p><button class="btn secondary" onclick="showPage('shop')">مشاهده رنک‌ها</button></div>
     <div class="card"><div style="font-size:30px">🎫</div><h3>پشتیبانی آنلاین</h3><p>درخواست خود را ثبت کنید و وضعیت آن را در حساب کاربری پیگیری کنید.</p><button class="btn secondary" onclick="showPage('ticket')">ثبت تیکت</button></div>
+    <div class="card"><div style="font-size:30px">🐞</div><h3>گزارش باگ</h3><p>اگر مشکلی در سایت پیدا کردید، آن را برای بررسی گزارش کنید.</p><button class="btn secondary" onclick="showPage('bugreport')">گزارش مشکل</button></div>
+    <div class="card"><div style="font-size:30px">⚙️</div><h3>تنظیمات سایت</h3><p>تنظیمات نمایشی و تجربه کاربری خود را مدیریت کنید.</p><button class="btn secondary" onclick="showPage('settings')">تنظیمات</button></div>
   </div>
   <div class="card" style="margin-top:12px"><h3>📢 آخرین اطلاعیه‌ها</h3><div id="homeNewsList"></div><button class="btn secondary" onclick="showPage('news')">همه اخبار</button></div>
 </section>
@@ -310,6 +319,25 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
     </form>
   </div>
   <div class="card" style="margin-top:12px"><h3>📂 تیکت‌های من</h3><div id="myTickets"></div></div>
+</section>
+
+<section id="bugreport" class="section">
+  <div class="sectionHead"><h2>🐞 گزارش باگ سایت</h2></div>
+  <div class="card">
+    <p>اگر دکمه‌ای کار نمی‌کند، صفحه درست نمایش داده نمی‌شود یا با خطایی روبه‌رو شده‌اید، اینجا گزارش کنید.</p>
+    <form id="bugForm" onsubmit="submitBugReport(event)">
+      <label for="bugTitle">عنوان مشکل</label>
+      <input id="bugTitle" maxlength="90" placeholder="مثلاً باز نشدن صفحه فروشگاه" required>
+      <label for="bugPage">بخش مربوطه</label>
+      <select id="bugPage" required>
+        <option value="">انتخاب بخش</option><option>صفحه اصلی</option><option>فروشگاه</option><option>حساب کاربری</option><option>تیکت‌ها</option><option>اخبار</option><option>پنل مدیریت</option><option>سایر</option>
+      </select>
+      <label for="bugDescription">توضیح مشکل</label>
+      <textarea id="bugDescription" maxlength="1800" placeholder="مراحل رخ دادن مشکل را توضیح دهید..." required></textarea>
+      <button class="btn" type="submit">ارسال گزارش باگ</button>
+    </form>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>📋 گزارش‌های ثبت‌شده من</h3><div id="myBugReports"></div></div>
 </section>
 
 <section id="news" class="section">
@@ -359,7 +387,20 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
     <div class="card" style="margin-top:12px"><h3>🕘 تاریخچه فعالیت‌ها</h3><div id="profileActivity"></div></div>
     <div class="card" style="margin-top:12px"><h3>🔔 اعلان‌های اخیر</h3><div id="profileNotifications"></div></div>
   </div>
-  <div class="notice">حساب‌های این نسخه آزمایشی فقط در همین مرورگر ذخیره می‌شوند؛ برای ورود از دستگاه‌های مختلف، پایگاه داده و سرور امن لازم است.</div>
+  <div class="notice">این نسخه آزمایشی است و حساب‌ها فقط در همین مرورگر ذخیره می‌شوند. برای ورود امن از دستگاه‌های مختلف، سرور و پایگاه داده لازم است.</div>
+</section>
+
+<section id="settings" class="section">
+  <div class="sectionHead"><h2>⚙️ تنظیمات شخصی</h2></div>
+  <div class="card">
+    <h3>تنظیمات نمایش</h3>
+    <div class="settingRow"><span>نمایش افکت هدیه‌های کریسمس</span><input id="settingGifts" type="checkbox" onchange="saveSettings()"></div>
+    <div class="settingRow"><span>نمایش بابانوئل و گوزن</span><input id="settingSanta" type="checkbox" onchange="saveSettings()"></div>
+    <div class="settingRow"><span>پخش خودکار موسیقی (پس از اجازه مرورگر)</span><input id="settingMusic" type="checkbox" onchange="saveSettings()"></div>
+    <div class="settingRow"><span>نمایش پیام خوش‌آمدگویی موبایل</span><input id="settingWelcome" type="checkbox" onchange="saveSettings()"></div>
+    <button class="btn secondary" onclick="resetSettings()">بازگردانی تنظیمات اولیه</button>
+    <p class="muted">تنظیمات روی همین مرورگر ذخیره می‌شوند.</p>
+  </div>
 </section>
 
 <section id="rules" class="section">
@@ -387,22 +428,27 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   <div class="sectionHead"><h2>🔐 پنل مدیریت OWNER</h2></div>
   <div class="card">
     <div id="ownerLogin">
-      <h3>ورود مدیر</h3><label>رمز عبور مدیریت</label>
+      <h3>ورود مدیر</h3><label for="ownerPassword">رمز عبور مدیریت</label>
       <input id="ownerPassword" type="password" placeholder="رمز عبور">
       <button class="btn gold" onclick="ownerLogin()">ورود به پنل</button>
     </div>
     <div id="ownerDashboard" style="display:none">
       <h3>مدیریت SMG NETWORK</h3>
-      <div class="notice">توجه: این پنل فقط نمایشی و محلی است. رمز داخل کد سایت عمومی قابل مشاهده است و برای امنیت واقعی به بک‌اند نیاز دارد.</div>
+      <div class="notice">این پنل محلی است و رمز داخل کد سایت قابل مشاهده است؛ برای امنیت واقعی باید احراز هویت سمت سرور پیاده‌سازی شود.</div>
       <button class="btn danger" onclick="ownerLogout()">خروج از پنل</button>
-      <div class="card" style="margin-top:12px"><h3>📢 انتشار اطلاعیه</h3><input id="ownerNewsTitle" placeholder="عنوان اطلاعیه"><textarea id="ownerNewsText" placeholder="متن اطلاعیه"></textarea><button class="btn" onclick="addNews()">انتشار خبر</button></div>
+      <div class="welcomeStrip">
+        <div class="welcomeStat"><strong id="ownerVisits">۰</strong><span>بازدیدهای این مرورگر</span></div>
+        <div class="welcomeStat"><strong id="ownerUsersCount">۰</strong><span>کاربران ثبت‌شده</span></div>
+        <div class="welcomeStat"><strong id="ownerTicketsCount">۰</strong><span>تیکت‌ها</span></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>📢 انتشار اطلاعیه</h3><input id="ownerNewsTitle" maxlength="100" placeholder="عنوان اطلاعیه"><textarea id="ownerNewsText" maxlength="2000" placeholder="متن اطلاعیه"></textarea><button class="btn" onclick="addNews()">انتشار خبر</button></div>
       <div class="card" style="margin-top:12px"><h3>🎫 مدیریت تیکت‌ها</h3><div id="ownerTickets"></div></div>
+      <div class="card" style="margin-top:12px"><h3>🐞 گزارش‌های باگ</h3><div id="ownerBugs"></div></div>
       <div class="card" style="margin-top:12px"><h3>👥 کاربران ثبت‌نام‌شده</h3><div id="ownerUsers"></div></div>
       <div class="card" style="margin-top:12px"><h3>👑 مدیریت اعضای تیم</h3><input id="newTeamName" placeholder="نام بازیکن"><input id="newTeamRole" placeholder="سمت بازیکن"><button class="btn" onclick="addTeamMember()">افزودن عضو</button><div id="ownerTeam"></div></div>
     </div>
   </div>
 </section>
-
 </main>
 
 <aside class="panel rightPanel">
@@ -417,7 +463,6 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   <div class="stat"><b>تعداد رنک‌ها</b><small>۱۵ رنک ویژه</small></div>
   <div class="stat"><b>پشتیبانی</b><small>@Ooopppaaarrrsssaaa</small></div>
 </aside>
-
 </div>
 
 <footer>
@@ -455,7 +500,6 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
 <script>
 "use strict";
 
-/* آزادکردن لودینگ حتی هنگام بروز خطا */
 (function(){
   let unlocked=false;
   function unlock(){
@@ -476,10 +520,11 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
 
 const STORAGE={
   team:"smgTeam_v2",tickets:"smgTickets_v2",users:"smgUsers_v2",
-  news:"smgNews_v2",session:"smgSession_v2",notifications:"smgNotifications_v2"
+  news:"smgNews_v2",session:"smgSession_v2",notifications:"smgNotifications_v2",
+  bugs:"smgBugReports_v1",settings:"smgSettings_v1",visits:"smgVisits_v1"
 };
 
-/* این رمز نمونه است؛ برای امنیت واقعی باید احراز هویت سمت سرور ساخته شود. */
+/* رمز نمونه؛ برای امنیت واقعی، احراز هویت باید سمت سرور باشد. */
 const OWNER_PASSWORD="CHANGE_THIS_OWNER_PASSWORD";
 
 const ranks=[
@@ -497,6 +542,8 @@ const defaultTeam=[
 ["EMAD","JR HELPER"],["AMIR HOSEIN","HELPER"]
 ];
 
+const defaultSettings={gifts:true,santa:true,music:false,welcome:true};
+
 function readData(key,fallback){
   try{const value=JSON.parse(localStorage.getItem(key));return value===null?fallback:value;}
   catch(e){return fallback;}
@@ -513,12 +560,14 @@ function getUsers(){return readData(STORAGE.users,[]);}
 function getTickets(){return readData(STORAGE.tickets,[]);}
 function getNews(){return readData(STORAGE.news,[]);}
 function getTeam(){return readData(STORAGE.team,defaultTeam);}
+function getBugs(){return readData(STORAGE.bugs,[]);}
 function currentUser(){
   const session=readData(STORAGE.session,null);
   if(!session)return null;
   return getUsers().find(u=>u.username===session.username)||null;
 }
 function showMessage(message){alert(message);}
+function getSettings(){return {...defaultSettings,...readData(STORAGE.settings,{})};}
 
 function logActivity(message){
   const user=currentUser();if(!user)return;
@@ -531,7 +580,10 @@ function logActivity(message){
 function addNotification(username,message){
   const list=readData(STORAGE.notifications,[]);
   list.unshift({id:makeId(),username,message,date:new Date().toLocaleString("fa-IR"),read:false});
-  saveData(STORAGE.notifications,list);
+  saveData(STORAGE.notifications,list.slice(0,500));
+}
+function safeText(value,max){
+  return String(value||"").trim().slice(0,max);
 }
 
 function showPage(id){
@@ -546,13 +598,40 @@ function showPage(id){
     if(id==="notifications")renderNotifications();
     if(id==="account")renderAccount();
     if(id==="ticket")renderTickets();
+    if(id==="bugreport")renderBugReports();
     if(id==="owner")renderOwner();
     if(id==="home")renderHome();
+    if(id==="settings")loadSettings();
   }catch(e){console.error("Page error:",e);}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function scrollMenu(id,amount){
   const el=document.getElementById(id);if(el)el.scrollBy({top:amount,behavior:"smooth"});
+}
+
+/* جست‌وجوی بخش‌ها، رنک‌ها، اخبار و اعضای تیم */
+function globalSearch(value){
+  const box=document.getElementById("globalSearchResults");
+  const q=safeText(value,80).toLowerCase();
+  if(!q){box.style.display="none";box.innerHTML="";return;}
+  const results=[];
+  const pages=[
+    ["خانه","home"],["فروشگاه رنک‌ها","shop"],["اعضای مدیریت","team"],
+    ["تیکت پشتیبانی","ticket"],["گزارش باگ","bugreport"],["اخبار","news"],
+    ["اعلان‌ها","notifications"],["حساب کاربری","account"],
+    ["تنظیمات","settings"],["قوانین","rules"],["تماس با ما","contact"],["پنل مدیریت","owner"]
+  ];
+  pages.forEach(p=>{if(p[0].toLowerCase().includes(q))results.push({label:"📂 "+p[0],page:p[1]});});
+  ranks.forEach(r=>{if(r[0].toLowerCase().includes(q))results.push({label:"🏆 رنک "+r[0],page:"shop"});});
+  getTeam().forEach(m=>{if((m[0]+" "+m[1]).toLowerCase().includes(q))results.push({label:"👑 "+m[0]+" — "+m[1],page:"team"});});
+  getNews().forEach(n=>{if((n.title+" "+n.text).toLowerCase().includes(q))results.push({label:"📢 "+n.title,page:"news"});});
+  box.style.display="block";
+  box.innerHTML=results.length?results.slice(0,25).map(r=>`<div class="searchResult" onclick="showPage('${r.page}');clearGlobalSearch()">${escapeHTML(r.label)}</div>`).join(""):"<div class='searchResult'>نتیجه‌ای پیدا نشد.</div>";
+}
+function clearGlobalSearch(){
+  document.getElementById("globalSearchInput").value="";
+  document.getElementById("globalSearchResults").style.display="none";
+  document.getElementById("globalSearchResults").innerHTML="";
 }
 
 function renderRanks(){
@@ -597,13 +676,15 @@ function renderNews(){
     <div class="newsItem"><h3>📢 ${escapeHTML(n.title)}</h3><p>${escapeHTML(n.text)}</p><small>${escapeHTML(n.date)}</small></div>`).join(""):"<div class='card'>در حال حاضر خبری ثبت نشده است.</div>";
 }
 
+const loginAttempts={count:0,blockedUntil:0};
 function registerUser(event){
   event.preventDefault();
-  const username=document.getElementById("registerName").value.trim();
+  const username=safeText(document.getElementById("registerName").value,24);
   const password=document.getElementById("registerPassword").value;
   const confirmPassword=document.getElementById("registerPassword2").value;
+  if(!/^[\p{L}\p{N}_ -]{3,24}$/u.test(username))return showMessage("نام کاربری باید بین ۳ تا ۲۴ کاراکتر باشد.");
+  if(password.length<6||password.length>128)return showMessage("رمز عبور باید حداقل ۶ کاراکتر باشد.");
   if(password!==confirmPassword)return showMessage("رمزهای عبور یکسان نیستند.");
-  if(username.length<3||password.length<6)return showMessage("نام کاربری یا رمز عبور کوتاه است.");
   const users=getUsers();
   if(users.some(u=>u.username.toLowerCase()===username.toLowerCase()))return showMessage("این نام کاربری قبلاً ثبت شده است.");
   users.push({username,password,rank:"PLAYER",created:new Date().toLocaleString("fa-IR"),activity:[]});
@@ -613,10 +694,17 @@ function registerUser(event){
 }
 function loginUser(event){
   event.preventDefault();
-  const username=document.getElementById("loginName").value.trim();
+  const now=Date.now();
+  if(now<loginAttempts.blockedUntil)return showMessage("تعداد تلاش‌ها زیاد بوده است. کمی بعد دوباره امتحان کنید.");
+  const username=safeText(document.getElementById("loginName").value,24);
   const password=document.getElementById("loginPassword").value;
   const user=getUsers().find(u=>u.username.toLowerCase()===username.toLowerCase()&&u.password===password);
-  if(!user)return showMessage("نام کاربری یا رمز عبور اشتباه است.");
+  if(!user){
+    loginAttempts.count++;
+    if(loginAttempts.count>=5){loginAttempts.blockedUntil=now+60000;loginAttempts.count=0;}
+    return showMessage("نام کاربری یا رمز عبور اشتباه است.");
+  }
+  loginAttempts.count=0;
   saveData(STORAGE.session,{username:user.username});logActivity("ورود به حساب");
   renderAccount();showMessage("خوش آمدید "+user.username);
 }
@@ -648,7 +736,7 @@ function renderAccount(){
 }
 function saveProfile(){
   const user=currentUser();if(!user)return;
-  user.rank=document.getElementById("profileRankInput").value.trim()||"PLAYER";
+  user.rank=safeText(document.getElementById("profileRankInput").value,30)||"PLAYER";
   const users=getUsers(),index=users.findIndex(u=>u.username===user.username);
   if(index<0)return;
   users[index]=user;saveData(STORAGE.users,users);logActivity("ویرایش پروفایل");
@@ -659,7 +747,7 @@ function submitTicket(event){
   event.preventDefault();
   const user=currentUser();if(!user)return showMessage("ابتدا وارد حساب کاربری شوید.");
   const subject=document.getElementById("ticketSubject").value;
-  const message=document.getElementById("ticketMessage").value.trim();
+  const message=safeText(document.getElementById("ticketMessage").value,1500);
   if(!subject||!message)return showMessage("تمام قسمت‌ها را تکمیل کنید.");
   const tickets=getTickets();
   tickets.unshift({id:makeId(),username:user.username,subject,message,date:new Date().toLocaleString("fa-IR"),status:"در انتظار پاسخ",replies:[]});
@@ -679,9 +767,34 @@ function renderTickets(){
     <p>${escapeHTML(t.message)}</p><small>${escapeHTML(t.date)}</small>
     ${(t.replies||[]).map(r=>`<div class="ticketReply"><b>پاسخ مدیریت:</b><p>${escapeHTML(r.message)}</p><small>${escapeHTML(r.date)}</small></div>`).join("")}</div>`).join(""):"هنوز تیکتی ثبت نکرده‌اید.";
 }
+
+/* سیستم گزارش باگ */
+function submitBugReport(event){
+  event.preventDefault();
+  const user=currentUser();
+  const title=safeText(document.getElementById("bugTitle").value,90);
+  const page=document.getElementById("bugPage").value;
+  const description=safeText(document.getElementById("bugDescription").value,1800);
+  if(!title||!page||!description)return showMessage("لطفاً تمام قسمت‌ها را تکمیل کنید.");
+  const reports=getBugs();
+  reports.unshift({id:makeId(),username:user?user.username:"مهمان",title,page,description,date:new Date().toLocaleString("fa-IR"),status:"دریافت شد"});
+  if(!saveData(STORAGE.bugs,reports))return showMessage("ذخیره گزارش با مشکل روبه‌رو شد.");
+  if(user)addNotification(user.username,"گزارش باگ شما ثبت شد.");
+  document.getElementById("bugForm").reset();
+  renderBugReports();showMessage("گزارش شما ثبت شد. ممنون از کمکت!");
+}
+function renderBugReports(){
+  const box=document.getElementById("myBugReports");if(!box)return;
+  const user=currentUser();
+  const reports=getBugs().filter(r=>user?r.username===user.username:r.username==="مهمان");
+  box.innerHTML=reports.length?reports.map(r=>`
+    <div class="ticketItem"><b>${escapeHTML(r.title)}</b><span class="tag">${escapeHTML(r.status)}</span>
+    <p>${escapeHTML(r.page)} — ${escapeHTML(r.description)}</p><small>${escapeHTML(r.date)}</small></div>`).join(""):"هنوز گزارشی ثبت نکرده‌اید.";
+}
+
 function renderNotifications(){
   const user=currentUser(),box=document.getElementById("notificationsList");
-  if(!user){box.innerHTML="برای دیدن اعلان‌ها وارد حساب شوید.";return;}
+  if(!user){box.innerHTML="برای دیدن اعلان‌ها وارد حساب شوید.";document.getElementById("noticeCount").textContent="";return;}
   const list=readData(STORAGE.notifications,[]).filter(n=>n.username===user.username);
   box.innerHTML=list.length?list.map(n=>`
     <div class="member"><span>${escapeHTML(n.message)}</span><small>${escapeHTML(n.date)}</small>${n.read?"":"<span class='badgeUnread'>جدید</span>"}</div>`).join(""):"اعلانی وجود ندارد.";
@@ -692,12 +805,12 @@ function markNotificationsRead(){
   const user=currentUser();if(!user)return;
   const list=readData(STORAGE.notifications,[]);
   list.forEach(n=>{if(n.username===user.username)n.read=true;});
-  saveData(STORAGE.notifications,list);renderNotifications();
+  saveData(STORAGE.notifications,list);renderNotifications();renderAccount();
 }
 
 function ownerLogin(){
   const password=document.getElementById("ownerPassword").value;
-  if(password!==OWNER_PASSWORD)return showMessage("رمز مدیریت اشتباه است.");
+  if(password!==OWNER_PASSWORD)return showMessage("رمز مدیریت اشتباه است. رمز پیش‌فرض در کد CHANGE_THIS_OWNER_PASSWORD است.");
   try{sessionStorage.setItem("smgOwnerSession","yes");}catch(e){}
   document.getElementById("ownerLogin").style.display="none";
   document.getElementById("ownerDashboard").style.display="block";renderOwner();
@@ -714,7 +827,10 @@ function renderOwner(){
   document.getElementById("ownerLogin").style.display=logged?"none":"block";
   document.getElementById("ownerDashboard").style.display=logged?"block":"none";
   if(!logged)return;
-  renderOwnerTickets();renderOwnerUsers();renderOwnerTeam();
+  renderOwnerTickets();renderOwnerUsers();renderOwnerTeam();renderOwnerBugs();
+  document.getElementById("ownerVisits").textContent=readData(STORAGE.visits,0);
+  document.getElementById("ownerUsersCount").textContent=getUsers().length;
+  document.getElementById("ownerTicketsCount").textContent=getTickets().length;
 }
 function renderOwnerTickets(){
   const box=document.getElementById("ownerTickets"),tickets=getTickets();
@@ -728,7 +844,7 @@ function renderOwnerTickets(){
 }
 function replyTicket(id){
   const tickets=getTickets(),ticket=tickets.find(t=>t.id===id);if(!ticket)return;
-  const field=document.getElementById("reply_"+id),message=field.value.trim();
+  const field=document.getElementById("reply_"+id),message=safeText(field.value,1500);
   if(!message)return showMessage("متن پاسخ را بنویسید.");
   ticket.replies=ticket.replies||[];
   ticket.replies.push({message,date:new Date().toLocaleString("fa-IR")});
@@ -741,8 +857,19 @@ function closeTicket(id){
   ticket.status="بسته شده";saveData(STORAGE.tickets,tickets);
   addNotification(ticket.username,"تیکت شما توسط مدیریت بسته شد.");renderOwnerTickets();
 }
+function renderOwnerBugs(){
+  const box=document.getElementById("ownerBugs"),reports=getBugs();
+  box.innerHTML=reports.length?reports.map(r=>`
+    <div class="ticketItem"><b>${escapeHTML(r.title)}</b><span class="tag">${escapeHTML(r.status)}</span>
+    <p>گزارش‌دهنده: ${escapeHTML(r.username)} | بخش: ${escapeHTML(r.page)}</p>
+    <p>${escapeHTML(r.description)}</p><small>${escapeHTML(r.date)}</small>
+    <button class="btn secondary" onclick="resolveBug('${escapeHTML(r.id)}')">علامت‌گذاری به‌عنوان بررسی‌شده</button></div>`).join(""):"گزارشی ثبت نشده است.";
+}
+function resolveBug(id){
+  const reports=getBugs(),report=reports.find(r=>r.id===id);if(!report)return;
+  report.status="بررسی شد";saveData(STORAGE.bugs,reports);renderOwnerBugs();
+}
 
-/* encodeURIComponent از خراب‌شدن نام‌های دارای کوتیشن یا کاراکتر ویژه جلوگیری می‌کند */
 function renderOwnerUsers(){
   const box=document.getElementById("ownerUsers"),users=getUsers();
   box.innerHTML=users.length?users.map(u=>`
@@ -759,8 +886,8 @@ function deleteUser(username){
   renderOwnerUsers();showMessage("حساب حذف شد.");
 }
 function addNews(){
-  const title=document.getElementById("ownerNewsTitle").value.trim();
-  const text=document.getElementById("ownerNewsText").value.trim();
+  const title=safeText(document.getElementById("ownerNewsTitle").value,100);
+  const text=safeText(document.getElementById("ownerNewsText").value,2000);
   if(!title||!text)return showMessage("عنوان و متن خبر را بنویسید.");
   const news=getNews();news.unshift({id:makeId(),title,text,date:new Date().toLocaleString("fa-IR")});
   saveData(STORAGE.news,news);
@@ -776,17 +903,44 @@ function renderOwnerTeam(){
     <button class="btn danger" onclick="removeTeamMember(${i})">حذف</button></div>`).join("");
 }
 function addTeamMember(){
-  const name=document.getElementById("newTeamName").value.trim();
-  const role=document.getElementById("newTeamRole").value.trim();
+  const name=safeText(document.getElementById("newTeamName").value,40);
+  const role=safeText(document.getElementById("newTeamRole").value,40);
   if(!name||!role)return showMessage("نام و سمت را وارد کنید.");
   const team=getTeam();team.push([name,role]);saveData(STORAGE.team,team);
   document.getElementById("newTeamName").value="";
   document.getElementById("newTeamRole").value="";
-  renderOwnerTeam();renderTeam();
+  renderOwnerTeam();renderTeam();renderHome();
 }
 function removeTeamMember(index){
   const team=getTeam();if(!confirm("این عضو حذف شود؟"))return;
-  team.splice(index,1);saveData(STORAGE.team,team);renderOwnerTeam();renderTeam();
+  team.splice(index,1);saveData(STORAGE.team,team);renderOwnerTeam();renderTeam();renderHome();
+}
+
+function loadSettings(){
+  const s=getSettings();
+  document.getElementById("settingGifts").checked=!!s.gifts;
+  document.getElementById("settingSanta").checked=!!s.santa;
+  document.getElementById("settingMusic").checked=!!s.music;
+  document.getElementById("settingWelcome").checked=!!s.welcome;
+}
+function saveSettings(){
+  const s={
+    gifts:document.getElementById("settingGifts").checked,
+    santa:document.getElementById("settingSanta").checked,
+    music:document.getElementById("settingMusic").checked,
+    welcome:document.getElementById("settingWelcome").checked
+  };
+  saveData(STORAGE.settings,s);applySettings();showMessage("تنظیمات ذخیره شد.");
+}
+function applySettings(){
+  const s=getSettings();
+  const santa=document.getElementById("santa");
+  if(santa)santa.style.display=s.santa?"flex":"none";
+  document.querySelectorAll(".giftRain").forEach(el=>el.style.display=s.gifts?"block":"none");
+}
+function resetSettings(){
+  saveData(STORAGE.settings,defaultSettings);loadSettings();applySettings();
+  showMessage("تنظیمات اولیه بازگردانی شد.");
 }
 
 function copyRubikaId(){
@@ -807,30 +961,21 @@ function toggleSnowmanMusic(){
 }
 function closeMobileWelcome(){document.getElementById("mobileWelcome").style.display="none";}
 
-/* تشخیص پایدارتر جهت گوشی */
+/* موبایل در حالت عمودی قفل می‌شود؛ دسکتاپ و تبلت بزرگ قفل ندارند. */
 function updateOrientationLock(){
   const gate=document.getElementById("portraitRequired");
   if(!gate)return;
-
   const width=window.innerWidth||0;
   const height=window.innerHeight||0;
-  const shortSide=Math.min(width,height);
-  const isSmall=shortSide<=900;
-
-  let isLandscape=width>height;
-  try{
-    if(screen.orientation&&screen.orientation.type){
-      isLandscape=screen.orientation.type.includes("landscape");
-    }
-  }catch(e){}
-
-  const mustRotate=isSmall&&isLandscape;
+  const isSmall=Math.min(width,height)<=900;
+  const isPortrait=height>width;
+  const mustRotate=isSmall&&isPortrait;
   gate.style.display=mustRotate?"flex":"none";
   gate.setAttribute("aria-hidden",mustRotate?"false":"true");
   document.body.style.overflow=mustRotate?"hidden":"";
 }
 window.addEventListener("resize",updateOrientationLock,{passive:true});
-window.addEventListener("orientationchange",()=>setTimeout(updateOrientationLock,120),{passive:true});
+window.addEventListener("orientationchange",()=>setTimeout(updateOrientationLock,150),{passive:true});
 if(screen.orientation&&screen.orientation.addEventListener){
   screen.orientation.addEventListener("change",updateOrientationLock);
 }
@@ -842,11 +987,22 @@ function initializeSite(){
     if(!localStorage.getItem(STORAGE.users))saveData(STORAGE.users,[]);
     if(!localStorage.getItem(STORAGE.news))saveData(STORAGE.news,[]);
     if(!localStorage.getItem(STORAGE.notifications))saveData(STORAGE.notifications,[]);
-    renderRanks();renderTeam();renderHome();renderAccount();renderTickets();renderNotifications();
+    if(!localStorage.getItem(STORAGE.bugs))saveData(STORAGE.bugs,[]);
+    if(!localStorage.getItem(STORAGE.settings))saveData(STORAGE.settings,defaultSettings);
+
+    /* شمارش بازدید این مرورگر؛ آمار عمومی سرور نیست. */
+    const visits=readData(STORAGE.visits,0)+1;
+    saveData(STORAGE.visits,visits);
+
+    renderRanks();renderTeam();renderHome();renderAccount();renderTickets();
+    renderNotifications();renderBugReports();loadSettings();applySettings();
+
     let ownerSession=false;
     try{ownerSession=sessionStorage.getItem("smgOwnerSession")==="yes";}catch(e){}
     if(ownerSession)renderOwner();
-    if(window.matchMedia("(max-width:700px)").matches){
+
+    const smallScreen=window.matchMedia("(max-width:900px)").matches;
+    if(smallScreen&&getSettings().welcome){
       let seen=false;
       try{seen=sessionStorage.getItem("smgMobileWelcomeSeen")==="yes";}catch(e){}
       if(!seen){
