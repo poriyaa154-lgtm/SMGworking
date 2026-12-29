@@ -71,8 +71,8 @@ main{min-width:0}
 .rank{--c:#e4b54e;position:relative;overflow:hidden;min-width:0;padding:9px;border-radius:12px;text-align:center;border:2px solid var(--c);background:linear-gradient(150deg,#fff,#f1f7fc 58%,#e6f0f7);box-shadow:0 5px 13px #49657a22,0 0 10px color-mix(in srgb,var(--c) 30%,transparent);transition:.25s}
 .rank:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--c)}
 .rankArt{height:150px;display:grid;place-items:center;position:relative;border-radius:9px;margin-bottom:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) 22%,white),transparent 68%),linear-gradient(145deg,#f8fcff,#e8f2f8);border:1px solid color-mix(in srgb,var(--c) 65%,#fff)}
-/* تصویر اصلی رنک‌ها و مختصات اسپریت بدون تغییر */
-.rankSprite{width:100%;height:100%;background-image:url("./%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%20%D9%86%D8%B4%D8%A7%D9%86_%D9%87%D8%A7%DB%8C%20%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C%20%D1%81%D0%B8%D1%8F%E2%9C%A8.png");background-repeat:no-repeat;background-size:500% 300%;background-position:center;filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c))}
+/* تصویر اختصاصی هر رنک */
+.rankSprite{width:100%;height:100%;object-fit:contain;display:block;padding:7px;filter:drop-shadow(0 5px 5px #526b7a44) drop-shadow(0 0 8px var(--c))}
 .rank h3{font-size:13px;margin:8px 0;color:#1e3547;font-weight:1000;overflow-wrap:anywhere}
 .price{font-size:11px;font-weight:900;margin:7px 0 9px;color:#28475d}
 .btn{position:relative;overflow:hidden;padding:10px 15px;border-radius:11px;font-size:11px;font-weight:900;background:linear-gradient(115deg,#216a3b,#43ad60);color:white;box-shadow:0 5px 14px #087d3b35;transition:transform .18s,filter .18s,box-shadow .18s;border:1px solid #ffffff50}
@@ -516,9 +516,7 @@ footer{text-align:center;color:#d7ead5;padding:22px;font-size:11px}
   window.addEventListener("error",unlock);
   window.addEventListener("unhandledrejection",unlock);
   setTimeout(unlock,4000);
-})();
-
-const STORAGE={
+})();const STORAGE={
   team:"smgTeam_v2",tickets:"smgTickets_v2",users:"smgUsers_v2",
   news:"smgNews_v2",session:"smgSession_v2",notifications:"smgNotifications_v2",
   bugs:"smgBugReports_v1",settings:"smgSettings_v1",visits:"smgVisits_v1"
@@ -536,9 +534,9 @@ const ranks=[
 ];
 
 const defaultTeam=[
-["P_A_R_S_A","OWNER"],["SAM88888SMG","CO_OWNER"],["QQQQPPPP","JR OWNER"],
+["SAM88888SMG","OWNER"],["P_A_R_S_A","CO_OWNER"],["QQQQPPPP","JR OWNER"],
 ["ARAZ","MANEGER"],["ALIBAD123","SENIOR ADMIN"],["ALI2121","SENIOR ADMIN"],
-["GORBA","ADMIN"],["RARAMANI","MOD"],["ARYA GAMER","TRIAL MOD"],
+["GORBA","ADMIN"],["RARAMANI","MOD"],["ARYA GAMER","MANEGER"],
 ["EMAD","JR HELPER"],["AMIR HOSEIN","HELPER"]
 ];
 
@@ -642,9 +640,9 @@ function renderRanks(){
     if(!rank[0].toLowerCase().includes(query))return;
     const card=document.createElement("article");
     card.className="rank";card.style.setProperty("--c",rank[2]);
-    const x=(index%5)*25,y=Math.floor(index/5)*50;
+    const imageName=rank[0].replace(/\s+/g,"_");
     card.innerHTML=`
-      <div class="rankArt"><div class="rankSprite" style="background-position:${x}% ${y}%"></div></div>
+      <div class="rankArt"><img class="rankSprite" src="./${imageName}.png" alt="${escapeHTML(rank[0])} rank" loading="lazy"></div>
       <h3>${escapeHTML(rank[0])}</h3>
       <div class="price">${rank[1].toLocaleString("en-US")} تومان</div>
       <button class="btn" onclick="buyRank('${escapeHTML(rank[0])}')">🛒 درخواست خرید</button>`;
