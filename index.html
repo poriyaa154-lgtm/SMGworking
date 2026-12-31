@@ -248,33 +248,30 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
 }
 @media(max-width:420px){.rankArt{height:105px}.rank{padding:6px}.heroActions button{min-width:125px}.userbox{padding:5px}}
 
-/* پس‌زمینه‌های سینمایی بخش‌ها */
+/* پس‌زمینه‌های سینمایی جداگانه برای بخش‌های SMG */
 .section{
- position:relative;
- isolation:isolate;
- overflow:hidden;
- padding:12px;
- border:1px solid #42618a88;
- border-radius:16px;
- background-color:#0a1020;
- background-size:cover;
- background-position:center;
- box-shadow:0 12px 35px #0007;
+ position:relative;isolation:isolate;overflow:hidden;padding:12px;
+ border:1px solid #6485b688;border-radius:16px;background-color:#0a1020;
+ background-size:cover;background-position:center;background-repeat:no-repeat;
+ box-shadow:0 12px 35px #0008;
 }
 .section::before{
- content:"";
- position:absolute;
- inset:0;
- z-index:-1;
- background:linear-gradient(135deg,#050b19e8,#0a1832d9,#050b19ed);
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(135deg,rgba(5,11,25,.57),rgba(7,18,38,.48),rgba(5,11,25,.66));
  pointer-events:none;
 }
-#home{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80')}
-#shop{background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1800&q=80')}
-#team{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80')}
-#ticket,#bugreport,#contact,#owner{background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80')}
-#news,#notifications{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80')}
-#account,#settings,#rules{background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=80')}
+#home{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85')}
+#shop{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85')}
+#team{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85')}
+#ticket{background-image:url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1800&q=85')}
+#bugreport{background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85')}
+#contact{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85')}
+#owner{background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85')}
+#news{background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85')}
+#notifications{background-image:url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1800&q=85')}
+#account{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85')}
+#settings{background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85')}
+#rules{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85')}
 .sectionHead,.card,.rank,.newsItem,.ticketItem{backdrop-filter:blur(7px)}
 .rank{box-shadow:0 8px 25px #0008,0 0 12px #48e5ff22}
 .rank:hover{box-shadow:0 12px 30px #000a,0 0 22px #48e5ff55}
@@ -573,8 +570,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
      <div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px">
       <a class="btn" href="https://rubika.ir/Ooopppaaarrrsssaaa" target="_blank" rel="noopener noreferrer" style="text-decoration:none">پیام در روبیکا ↗</a>
       <button class="btn secondary" onclick="copyRubikaId()">کپی آیدی</button>
-     </div>
-     <div id="contactCopyResult" class="muted" aria-live="polite" style="margin-top:12px"></div>
+     </div>     <div id="contactCopyResult" class="muted" aria-live="polite" style="margin-top:12px"></div>
     </div>
    </section>
 
@@ -591,7 +587,8 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
       <div class="notice">این پنل محلی است و رمز داخل کد سایت قابل مشاهده است؛ برای امنیت واقعی باید احراز هویت سمت سرور پیاده‌سازی شود.</div>
       <button class="btn danger" onclick="ownerLogout()">خروج از پنل</button>
       <div class="welcomeStrip">
-       <div class="welcomeStat"><strong id="ownerVisits">۰</strong><span>بازدیدهای این مرورگر</span></div>       <div class="welcomeStat"><strong id="ownerUsersCount">۰</strong><span>کاربران ثبت‌شده</span></div>
+       <div class="welcomeStat"><strong id="ownerVisits">۰</strong><span>بازدیدهای این مرورگر</span></div>
+       <div class="welcomeStat"><strong id="ownerUsersCount">۰</strong><span>کاربران ثبت‌شده</span></div>
        <div class="welcomeStat"><strong id="ownerTicketsCount">۰</strong><span>تیکت‌ها</span></div>
       </div>
       <div class="card" style="margin-top:12px"><h3>📢 انتشار اطلاعیه</h3><input id="ownerNewsTitle" maxlength="100" placeholder="عنوان اطلاعیه"><textarea id="ownerNewsText" maxlength="2000" placeholder="متن اطلاعیه"></textarea><button class="btn" onclick="addNews()">انتشار خبر</button></div>
