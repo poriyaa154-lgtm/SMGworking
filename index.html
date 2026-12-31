@@ -397,8 +397,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
  <div id="globalSearchResults" class="searchResults"></div>
 
  <div class="layout">
-  <aside class="panel menu">
-   <div class="panelTitle">▣ منوی اصلی</div>
+  <aside class="panel menu">   <div class="panelTitle">▣ منوی اصلی</div>
    <div class="navScrollControls">
     <button onclick="scrollMenu('mainMenuArea',-220)">▲ بالا</button>
     <button onclick="scrollMenu('mainMenuArea',220)">▼ پایین</button>
@@ -658,8 +657,7 @@ const defaultSettings={welcome:true};
 function readData(key,fallback){
  try{const value=JSON.parse(localStorage.getItem(key));return value===null?fallback:value;}
  catch(e){return fallback;}
-}
-function saveData(key,value){
+}function saveData(key,value){
  try{localStorage.setItem(key,JSON.stringify(value));return true;}
  catch(e){console.warn("Storage error:",e);return false;}
 }
